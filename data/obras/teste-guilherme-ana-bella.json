@@ -1,0 +1,629 @@
+{
+ "_id": "teste-guilherme-ana-bella",
+ "empreendimento": "TESTE GUILHERME 15/10/2026",
+ "tipoPessoa": "Jurídica",
+ "municipio": "Sorocaba",
+ "uf": "SP",
+ "concessionaria": "CPFL Piratininga",
+ "tipoEmpreendimento": "Loteamento",
+ "vaoBasico": 40,
+ "caboPrimario": "E70",
+ "caboSecundario": "50",
+ "lotesT1": 1000,
+ "atividadeT1": "Residencial (lotes acima de 500m²)",
+ "ligacaoT1": "bifasico",
+ "qtdT1": 52,
+ "qtdT2": 0,
+ "lotesTotais": 52,
+ "consumidoresEspeciais": "Estação Elevatória de Esgoto 15,00 kVA",
+ "luminaria": "ML100i",
+ "qtMaxSec": 3.5,
+ "qtMaxIP": 6,
+ "funcaoArred": "ARRED",
+ "casasDecimais": 1,
+ "respTecnico": "João Batista Rodrigues",
+ "impressao": "Folha sem timbre",
+ "gedKvas": "Anexo 1 — Previsão de consumo (kWh) por tipo de empreendimento",
+ "trafos": [
+  {
+   "id": "T1",
+   "ponto": "4",
+   "potencia": 75
+  },
+  {
+   "id": "T2",
+   "ponto": "22",
+   "potencia": 75
+  }
+ ],
+ "pontos": [
+  {
+   "id": "1",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0
+  },
+  {
+   "id": "2",
+   "consT1": 1,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "3",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "4",
+   "consT1": 4,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "5",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "6",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "7",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "8",
+   "consT1": 2,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "9",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "10",
+   "consT1": 2,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "11",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 15,
+   "ang12": 180
+  },
+  {
+   "id": "12",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "13",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 111,
+   "ang23": 69
+  },
+  {
+   "id": "14",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "15",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "16",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "17",
+   "consT1": 2,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "18",
+   "consT1": 2,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "19",
+   "consT1": 2,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "20",
+   "consT1": 2,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "21",
+   "consT1": 2,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "22",
+   "consT1": 2,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 53,
+   "ang23": 111
+  },
+  {
+   "id": "23",
+   "consT1": 1,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "24",
+   "consT1": 4,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "25",
+   "consT1": 4,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "26",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "27",
+   "consT1": 1,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "28",
+   "consT1": 4,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "29",
+   "consT1": 4,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0
+  },
+  {
+   "id": "30",
+   "consT1": 1,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "31",
+   "consT1": 4,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "32",
+   "consT1": 4,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "33",
+   "consT1": 4,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "FT",
+   "tipoPonto": "FT",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 0,
+   "lumT2": 0,
+   "cargaEspecial": 0
+  }
+ ],
+ "trechos": [
+  {
+   "trafo": "T1",
+   "de": "2",
+   "para": "1",
+   "comprimento": 33,
+   "classificacao": "P",
+   "bitola": "50"
+  },
+  {
+   "trafo": "T1",
+   "de": "FT",
+   "para": "2",
+   "comprimento": 21,
+   "classificacao": "P",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "3",
+   "para": "FT",
+   "comprimento": 11,
+   "classificacao": "P",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "4",
+   "para": "3",
+   "comprimento": 33,
+   "classificacao": "P",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "4",
+   "para": "5",
+   "comprimento": 26,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "5",
+   "para": "6",
+   "comprimento": 31,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "6",
+   "para": "7",
+   "comprimento": 40,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "7",
+   "para": "8",
+   "comprimento": 28,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "8",
+   "para": "9",
+   "comprimento": 32,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "9",
+   "para": "10",
+   "comprimento": 36,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "10",
+   "para": "11",
+   "comprimento": 40,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "",
+   "de": "11",
+   "para": "12",
+   "comprimento": 40,
+   "classificacao": "N",
+   "bitola": ""
+  },
+  {
+   "trafo": "T2",
+   "de": "13",
+   "para": "12",
+   "comprimento": 40,
+   "classificacao": "S",
+   "bitola": "35"
+  },
+  {
+   "trafo": "T2",
+   "de": "33",
+   "para": "13",
+   "comprimento": 33,
+   "classificacao": "S",
+   "bitola": "70"
+  },
+  {
+   "trafo": "T2",
+   "de": "13",
+   "para": "14",
+   "comprimento": 40,
+   "classificacao": "S",
+   "bitola": "35"
+  },
+  {
+   "trafo": "T2",
+   "de": "14",
+   "para": "15",
+   "comprimento": 40,
+   "classificacao": "S",
+   "bitola": "35"
+  },
+  {
+   "trafo": "T2",
+   "de": "15",
+   "para": "16",
+   "comprimento": 39,
+   "classificacao": "S",
+   "bitola": "35"
+  },
+  {
+   "trafo": "",
+   "de": "16",
+   "para": "17",
+   "comprimento": 39,
+   "classificacao": "N",
+   "bitola": ""
+  },
+  {
+   "trafo": "T2",
+   "de": "18",
+   "para": "17",
+   "comprimento": 40,
+   "classificacao": "S",
+   "bitola": "70"
+  },
+  {
+   "trafo": "T2",
+   "de": "19",
+   "para": "18",
+   "comprimento": 40,
+   "classificacao": "S",
+   "bitola": "70"
+  },
+  {
+   "trafo": "T2",
+   "de": "20",
+   "para": "19",
+   "comprimento": 37,
+   "classificacao": "S",
+   "bitola": "70"
+  },
+  {
+   "trafo": "T2",
+   "de": "21",
+   "para": "20",
+   "comprimento": 40,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T2",
+   "de": "22",
+   "para": "23",
+   "comprimento": 34,
+   "classificacao": "P",
+   "bitola": "50"
+  },
+  {
+   "trafo": "T2",
+   "de": "22",
+   "para": "30",
+   "comprimento": 24,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T2",
+   "de": "22",
+   "para": "21",
+   "comprimento": 40,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T2",
+   "de": "23",
+   "para": "24",
+   "comprimento": 34,
+   "classificacao": "P",
+   "bitola": "50"
+  },
+  {
+   "trafo": "",
+   "de": "24",
+   "para": "25",
+   "comprimento": 40,
+   "classificacao": "PR",
+   "bitola": ""
+  },
+  {
+   "trafo": "T1",
+   "de": "26",
+   "para": "25",
+   "comprimento": 38,
+   "classificacao": "P",
+   "bitola": "50"
+  },
+  {
+   "trafo": "T1",
+   "de": "FT",
+   "para": "26",
+   "comprimento": 11,
+   "classificacao": "P",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "FT",
+   "para": "27",
+   "comprimento": 29,
+   "classificacao": "P",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "27",
+   "para": "28",
+   "comprimento": 32,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "28",
+   "para": "29",
+   "comprimento": 40,
+   "classificacao": "S",
+   "bitola": "50"
+  },
+  {
+   "trafo": "T2",
+   "de": "30",
+   "para": "31",
+   "comprimento": 37,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T2",
+   "de": "31",
+   "para": "32",
+   "comprimento": 40,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T2",
+   "de": "32",
+   "para": "33",
+   "comprimento": 40,
+   "classificacao": "S",
+   "bitola": "70"
+  }
+ ]
+}

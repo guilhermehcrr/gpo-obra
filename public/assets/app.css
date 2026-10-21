@@ -277,3 +277,6 @@ tbody tr.fora:hover{background:var(--alert-soft);filter:brightness(.97)}
   body.com-aud .aud-tab{max-height:none;overflow:visible}
   body.com-aud .aud-passo{break-inside:avoid}
 }
+
+/* Célula de ponto com valor lançado (consumidor, luminária ou carga especial) */
+.tbl-wrap table td input.tem-valor{background:var(--accent-soft);border-color:var(--accent);color:var(--text);font-weight:600}
