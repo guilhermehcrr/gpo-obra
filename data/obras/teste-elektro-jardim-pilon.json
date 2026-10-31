@@ -1,0 +1,258 @@
+{
+ "_id": "teste-elektro-jardim-pilon",
+ "empreendimento": "TESTE ELEKTRO 31/10/2026 (planilha QT-TR, trafo 3)",
+ "municipio": "Cesário Lange",
+ "concessionaria": "Elektro",
+ "uf": "SP",
+ "tipoEmpreendimento": "Loteamento",
+ "tipoConsumidorElk": "B",
+ "fatorProjecao": 1.28,
+ "luminaria": "CL100i",
+ "caboSecundario": "50",
+ "qtMaxSec": 3.5,
+ "qtMaxIP": 6,
+ "vaoBasico": 35,
+ "trafos": [
+  {
+   "id": "T1",
+   "ponto": "T",
+   "potencia": 75
+  }
+ ],
+ "pontos": [
+  {
+   "id": "T",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "letra": ""
+  },
+  {
+   "id": "A",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "letra": "A"
+  },
+  {
+   "id": "C",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "letra": "C"
+  },
+  {
+   "id": "P12-13",
+   "consT1": 6,
+   "consT2": 0,
+   "lumT1": 2,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "letra": ""
+  },
+  {
+   "id": "D",
+   "consT1": 2,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "letra": "D"
+  },
+  {
+   "id": "P11-9",
+   "consT1": 15,
+   "consT2": 0,
+   "lumT1": 3,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "letra": ""
+  },
+  {
+   "id": "B",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "letra": "B"
+  },
+  {
+   "id": "E",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "letra": "E"
+  },
+  {
+   "id": "F",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "letra": "F"
+  },
+  {
+   "id": "P5-6",
+   "consT1": 8,
+   "consT2": 0,
+   "lumT1": 2,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "letra": ""
+  },
+  {
+   "id": "I",
+   "consT1": 5,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "letra": "I"
+  },
+  {
+   "id": "G",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "letra": "G"
+  },
+  {
+   "id": "P20",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "letra": ""
+  },
+  {
+   "id": "H",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "letra": "H"
+  }
+ ],
+ "trechos": [
+  {
+   "trafo": "T1",
+   "de": "T",
+   "para": "A",
+   "comprimento": 35,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "A",
+   "para": "C",
+   "comprimento": 35,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "C",
+   "para": "P12-13",
+   "comprimento": 49,
+   "classificacao": "S",
+   "bitola": "70"
+  },
+  {
+   "trafo": "T1",
+   "de": "P12-13",
+   "para": "D",
+   "comprimento": 49,
+   "classificacao": "S",
+   "bitola": "70"
+  },
+  {
+   "trafo": "T1",
+   "de": "A",
+   "para": "P11-9",
+   "comprimento": 60,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "P11-9",
+   "para": "B",
+   "comprimento": 59,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "C",
+   "para": "E",
+   "comprimento": 35,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "T",
+   "para": "F",
+   "comprimento": 35,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "F",
+   "para": "P5-6",
+   "comprimento": 44,
+   "classificacao": "S",
+   "bitola": "70"
+  },
+  {
+   "trafo": "T1",
+   "de": "P5-6",
+   "para": "I",
+   "comprimento": 45,
+   "classificacao": "S",
+   "bitola": "70"
+  },
+  {
+   "trafo": "T1",
+   "de": "F",
+   "para": "G",
+   "comprimento": 35,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "G",
+   "para": "P20",
+   "comprimento": 35,
+   "classificacao": "S",
+   "bitola": "35"
+  },
+  {
+   "trafo": "T1",
+   "de": "P20",
+   "para": "H",
+   "comprimento": 35,
+   "classificacao": "S",
+   "bitola": "35"
+  }
+ ],
+ "cliente": "Teste",
+ "tipoPessoa": "Jurídica"
+}

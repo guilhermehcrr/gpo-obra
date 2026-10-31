@@ -6,6 +6,13 @@
  * Lê os arquivos de data/ e grava no banco configurado. Roda quantas vezes for
  * preciso: cada chave é substituída, nada é duplicado. Use --forcar para
  * sobrescrever cadastros que já tenham sido editados dentro do sistema.
+ *
+ *   npm run seed -- --so=elektro,concessionarias --incluir
+ *
+ * --so=a,b      mexe só nesses cadastros.
+ * --incluir     num cadastro que já existe, acrescenta os registros do arquivo
+ *               que ainda não estão no banco (pelo nome, município, tipo ou
+ *               código) e mantém tudo o que já foi editado.
  */
 "use strict";
 const fs = require("fs");
@@ -24,6 +31,11 @@ const RAIZ = path.join(__dirname, "..");
 })();
 
 const forcar = process.argv.includes("--forcar");
+const incluir = process.argv.includes("--incluir");
+const argSo = process.argv.find((a) => a.startsWith("--so="));
+const so = argSo ? argSo.slice(5).split(",").map((x) => x.trim()).filter(Boolean) : null;
+const CHAVES = ["nome", "municipio", "tipo", "codigo", "modelo", "descricao"];
+const chaveDe = (x) => { for (const k of CHAVES) if (x && x[k] !== undefined && x[k] !== null && x[k] !== "") return k + ":" + String(x[k]); return null; };
 
 (async function () {
   const bd = banco();
@@ -33,11 +45,23 @@ const forcar = process.argv.includes("--forcar");
 
   for (const arq of fs.readdirSync(dir).filter((f) => f.endsWith(".json")).sort()) {
     const chave = path.basename(arq, ".json");
+    if (so && !so.includes(chave)) continue;
     const corpo = JSON.parse(fs.readFileSync(path.join(dir, arq), "utf8"));
     const qtd = Array.isArray(corpo.items) ? corpo.items.length
       : Object.values(corpo).filter(Array.isArray).reduce((n, a) => n + a.length, 0);
     total += qtd;
 
+    if (existentes[chave] && !forcar && incluir && Array.isArray(corpo.items) && Array.isArray(existentes[chave].items)) {
+      const atual = existentes[chave];
+      const tem = new Set(atual.items.map(chaveDe).filter(Boolean));
+      const novos = corpo.items.filter((x) => { const k = chaveDe(x); return k && !tem.has(k); });
+      if (!novos.length) { console.log(`  · ${chave.padEnd(24)} já tem todos os registros do arquivo`); pulados++; continue; }
+      atual.items = atual.items.concat(novos);
+      await bd.gravarCatalogo(chave, atual);
+      console.log(`  + ${chave.padEnd(24)} ${String(novos.length).padStart(5)} registro(s) incluído(s), os demais mantidos`);
+      gravados++;
+      continue;
+    }
     if (existentes[chave] && !forcar) {
       console.log(`  · ${chave.padEnd(24)} já existe, mantido (${qtd} registros no arquivo)`);
       pulados++;

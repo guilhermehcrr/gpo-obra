@@ -1,0 +1,116 @@
+{
+ "referencia": "DIS-NOR-012 Rev. 08 de 13/08/2025 (Neoenergia Elektro)",
+ "demanda": [
+  {
+   "qtd": 5,
+   "A": 1.23,
+   "B": 3.08,
+   "C": 7.6,
+   "D": 16.27
+  },
+  {
+   "qtd": 10,
+   "A": 0.97,
+   "B": 2.43,
+   "C": 6.01,
+   "D": 12.92
+  },
+  {
+   "qtd": 15,
+   "A": 0.84,
+   "B": 2.1,
+   "C": 5.21,
+   "D": 11.2
+  },
+  {
+   "qtd": 20,
+   "A": 0.75,
+   "B": 1.87,
+   "C": 4.65,
+   "D": 10
+  },
+  {
+   "qtd": 25,
+   "A": 0.67,
+   "B": 1.69,
+   "C": 4.22,
+   "D": 9.05
+  },
+  {
+   "qtd": 30,
+   "A": 0.62,
+   "B": 1.55,
+   "C": 3.85,
+   "D": 8.31
+  },
+  {
+   "qtd": 40,
+   "A": 0.57,
+   "B": 1.42,
+   "C": 3.55,
+   "D": 7.6
+  },
+  {
+   "qtd": 41,
+   "A": 0.5,
+   "B": 1.25,
+   "C": 3.13,
+   "D": 6.7
+  },
+  {
+   "qtd": 1000,
+   "A": 0.5,
+   "B": 1.25,
+   "C": 3.13,
+   "D": 6.7
+  }
+ ],
+ "trafos": [
+  {
+   "potencia": 30,
+   "limite": 32
+  },
+  {
+   "potencia": 45,
+   "limite": 48
+  },
+  {
+   "potencia": 75,
+   "limite": 79
+  },
+  {
+   "potencia": 112.5,
+   "limite": 118
+  }
+ ],
+ "cabos": [
+  {
+   "bitola": "35",
+   "formacao": "3x1x35+35",
+   "coef": 0.22
+  },
+  {
+   "bitola": "50",
+   "formacao": "3x1x50+50",
+   "coef": 0.1491
+  },
+  {
+   "bitola": "70",
+   "formacao": "3x1x70+50",
+   "coef": 0.1054
+  },
+  {
+   "bitola": "120",
+   "formacao": "3x1x120+70",
+   "coef": 0.0633
+  }
+ ],
+ "origem": "QT-TR01_E_TR02.xlsx, aba Tabelas (planilha de queda da Elektro enviada pelo João em 31/10/26)",
+ "nota": "Tabela 17 (pág. 41): demanda diversificada por unidade residencial, em kVA. Tabela 19 (pág. 42): limite de potência do transformador. Tabela 26 parcial (pág. 51): condutores multiplexados de BT, queda unitária em % por kVA × 100 m.",
+ "revisao": {
+  "versao": "DIS-NOR-012 REV. 08",
+  "data": "2025-08-13",
+  "atualizadoEm": null,
+  "atualizadoPor": "Carga inicial"
+ }
+}

@@ -1,5 +1,5 @@
 /**
- * Servidor do GPO Obra.
+ * Servidor do GPO RDAS.
  *
  * Node puro, sem dependências: serve a interface em public/ e expõe a API em /api.
  * Porta e banco vêm do ambiente (ver .env.example).
@@ -143,7 +143,7 @@ async function api(req, res, url) {
   }
 
   if (rec === "catalogo" && m === "PUT") {
-    const NORMATIVAS = ["anexo1", "cabos_qt", "trafos", "luminarias", "empreendimentos", "estruturas", "tracao", "postes", "estruturas_rc", "cintas_estruturas", "estruturas_sec", "normas", "padroes", "especificacoes", "fornecedores_aprovados", "ged", "ged3738", "cintas", "cabos"];
+    const NORMATIVAS = ["elektro", "anexo1", "cabos_qt", "trafos", "luminarias", "empreendimentos", "estruturas", "tracao", "postes", "estruturas_rc", "cintas_estruturas", "estruturas_sec", "normas", "padroes", "especificacoes", "fornecedores_aprovados", "ged", "ged3738", "cintas", "cabos"];
     const perm = NORMATIVAS.includes(id) ? "norm.edit" : "cad.edit";
     if (!pode(s, perm)) return json(res, 403, { erro: "Sem permissão." });
     await bd.gravarCatalogo(id, await lerCorpo(req));
@@ -237,5 +237,5 @@ http.createServer(async (req, res) => {
     json(res, 500, { erro: "Erro interno: " + e.message });
   }
 }).listen(PORTA, () => {
-  console.log("[gpo] GPO Obra em http://localhost:" + PORTA);
+  console.log("[gpo] GPO RDAS em http://localhost:" + PORTA);
 });
