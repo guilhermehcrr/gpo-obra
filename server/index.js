@@ -9,6 +9,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const zlib = require("zlib");
 const { banco } = require("./store");
 
 const RAIZ = path.join(__dirname, "..");
@@ -72,8 +73,12 @@ const TIPOS = { ".html":"text/html; charset=utf-8", ".css":"text/css; charset=ut
   ".svg":"image/svg+xml", ".ico":"image/x-icon", ".png":"image/png", ".woff2":"font/woff2" };
 
 function json(res, codigo, corpo) {
-  const b = Buffer.from(JSON.stringify(corpo));
-  res.writeHead(codigo, { "Content-Type": "application/json; charset=utf-8", "Content-Length": b.length });
+  let b = Buffer.from(JSON.stringify(corpo));
+  const cab = { "Content-Type": "application/json; charset=utf-8" };
+  // As tabelas da lista de materiais deixaram o estado inicial com mais de 1 MB: vai comprimido.
+  if (res.aceitaGzip && b.length > 8192) { b = zlib.gzipSync(b); cab["Content-Encoding"] = "gzip"; cab["Vary"] = "Accept-Encoding"; }
+  cab["Content-Length"] = b.length;
+  res.writeHead(codigo, cab);
   res.end(b);
 }
 function lerCorpo(req) {
@@ -92,6 +97,7 @@ async function api(req, res, url) {
   const id = p[1] ? decodeURIComponent(p[1]) : null;
   const m = req.method;
   const s = sessaoDe(req);
+  res.aceitaGzip = /\bgzip\b/.test(String(req.headers["accept-encoding"] || ""));
 
   if (rec === "estado" && m === "GET") {
     const usuarios = await bd.lerUsuarios();
@@ -143,7 +149,7 @@ async function api(req, res, url) {
   }
 
   if (rec === "catalogo" && m === "PUT") {
-    const NORMATIVAS = ["elektro", "anexo1", "cabos_qt", "trafos", "luminarias", "empreendimentos", "estruturas", "tracao", "postes", "estruturas_rc", "cintas_estruturas", "estruturas_sec", "normas", "padroes", "especificacoes", "fornecedores_aprovados", "ged", "ged3738", "cintas", "cabos"];
+    const NORMATIVAS = ["composicao", "lista_modelo", "lista_tabelas", "elektro", "anexo1", "cabos_qt", "trafos", "luminarias", "empreendimentos", "estruturas", "tracao", "postes", "estruturas_rc", "cintas_estruturas", "estruturas_sec", "normas", "padroes", "especificacoes", "fornecedores_aprovados", "ged", "ged3738", "cintas", "cabos"];
     const perm = NORMATIVAS.includes(id) ? "norm.edit" : "cad.edit";
     if (!pode(s, perm)) return json(res, 403, { erro: "Sem permissão." });
     await bd.gravarCatalogo(id, await lerCorpo(req));

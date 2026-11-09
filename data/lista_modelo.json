@@ -1,0 +1,3157 @@
+{
+ "origem": "GPO.OBRA.cliente.xlsx (versão congelada, cláusula 4.10)",
+ "aba": "LISTA DE MATERIAIS",
+ "colunas": "A:J",
+ "regra": "ordem, seção e origem da quantidade de cada material da lista; a quantidade para cotação é a de projeto mais a margem do grupo, arredondada para cima",
+ "revisao": {
+  "versao": "",
+  "data": null,
+  "atualizadoEm": null,
+  "atualizadoPor": null
+ },
+ "margemCotacao": {
+  "DIVERSOS": 0.1,
+  "CABOS SEC.": 0.05,
+  "CABOS PRIM.": 0.5,
+  "POSTES": 0.1,
+  "TRAFOS": 0.7
+ },
+ "nota": "Uma linha por material. As linhas repetidas da planilha (mesmo material com outro fornecedor) ficam de fora: o fornecedor é escolhido na cotação.",
+ "items": [
+  {
+   "ordem": 1,
+   "material": "Abraçad. plást. PT 7,6x390mm (poliam. resist. a UV)",
+   "secao": "Rede de distribuição",
+   "linha": 8,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 2,
+   "material": "Abraçad. plást. PT 8,8x1000mm (poliam. resist. a UV)",
+   "secao": "Rede de distribuição",
+   "linha": 10,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 3,
+   "material": "Alça pref. distr. 1/0AWG CA (amarelo)",
+   "secao": "Rede de distribuição",
+   "linha": 12,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "tabSec",
+     "col": "alca10"
+    }
+   ]
+  },
+  {
+   "ordem": 4,
+   "material": "Alça pref. distr. 35mm² (vermelho)",
+   "secao": "Rede de distribuição",
+   "linha": 13,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "tabSec",
+     "col": "alca35"
+    }
+   ]
+  },
+  {
+   "ordem": 5,
+   "material": "Alça pref. distr. 50mm² (verde)",
+   "secao": "Rede de distribuição",
+   "linha": 14,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "tabSec",
+     "col": "alca50"
+    }
+   ]
+  },
+  {
+   "ordem": 6,
+   "material": "Alça pref. distr. 70mm² (preto)",
+   "secao": "Rede de distribuição",
+   "linha": 15,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "tabSec",
+     "col": "alca70"
+    }
+   ]
+  },
+  {
+   "ordem": 7,
+   "material": "Alça pref. estai 1/4\" (6,4MR - amarela)",
+   "secao": "Rede de distribuição",
+   "linha": 16,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 8,
+   "material": "Alça pref. estai 3/8\" (9,5MR - laranja)",
+   "secao": "Rede de distribuição",
+   "linha": 17,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 9,
+   "material": "Anel elast. 160mm p/ isol. de pino polim.15/25kV VM",
+   "secao": "Rede de distribuição",
+   "linha": 18,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 10,
+   "material": "Arame aço zincado 4 BWG",
+   "secao": "Rede de distribuição",
+   "linha": 19,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 11,
+   "material": "Areia grossa",
+   "secao": "Rede de distribuição",
+   "linha": 20,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 12,
+   "material": "Armação secundária de 1 estribo",
+   "secao": "Rede de distribuição",
+   "linha": 21,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 13,
+   "material": "Arruela quadrada 50mm x 3mm furo Ø 18mm",
+   "secao": "Rede de distribuição",
+   "linha": 22,
+   "composicao": true,
+   "arred": true,
+   "extras": [
+    {
+     "t": "trafos",
+     "ate": 75,
+     "fator": 8
+    },
+    {
+     "t": "trafos",
+     "acima": 75,
+     "fator": 12
+    }
+   ]
+  },
+  {
+   "ordem": 14,
+   "material": "Arruela redonda de pressão M10 de aço inox",
+   "secao": "Rede de distribuição",
+   "linha": 23,
+   "composicao": true,
+   "arred": false,
+   "extras": [
+    {
+     "t": "terminal",
+     "col": "M10"
+    }
+   ]
+  },
+  {
+   "ordem": 15,
+   "material": "Arruela redonda de pressão M6 de aço inox",
+   "secao": "Rede de distribuição",
+   "linha": 24,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 16,
+   "material": "Arruela redonda lisa M10 de aço inox",
+   "secao": "Rede de distribuição",
+   "linha": 25,
+   "composicao": true,
+   "arred": false,
+   "extras": [
+    {
+     "t": "terminal",
+     "col": "M10"
+    }
+   ]
+  },
+  {
+   "ordem": 17,
+   "material": "Arruela redonda lisa M6 de aço inox",
+   "secao": "Rede de distribuição",
+   "linha": 26,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 18,
+   "material": "Braço anti-balanço kV",
+   "secao": "Rede de distribuição",
+   "linha": 27,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 19,
+   "material": "Braço tipo C kV",
+   "secao": "Rede de distribuição",
+   "linha": 28,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 20,
+   "material": "Braço tipo L kV",
+   "secao": "Rede de distribuição",
+   "linha": 29,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 21,
+   "material": "Cabo alumínio multiplex. 3x120mm²+70mm² 0,6/1kV",
+   "secao": "Rede de distribuição",
+   "linha": 30,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cabo",
+     "bitola": "120"
+    }
+   ]
+  },
+  {
+   "ordem": 22,
+   "material": "Cabo alumínio multiplex. 3x35mm²+35mm² 0,6/1kV",
+   "secao": "Rede de distribuição",
+   "linha": 31,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cabo",
+     "bitola": "35"
+    }
+   ]
+  },
+  {
+   "ordem": 23,
+   "material": "Cabo alumínio multiplex. 3x50mm²+50mm² 0,6/1kV",
+   "secao": "Rede de distribuição",
+   "linha": 32,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cabo",
+     "bitola": "50"
+    }
+   ]
+  },
+  {
+   "ordem": 24,
+   "material": "Cabo alumínio multiplex. 3x70mm²+70mm² 0,6/1kV",
+   "secao": "Rede de distribuição",
+   "linha": 33,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cabo",
+     "bitola": "70"
+    }
+   ]
+  },
+  {
+   "ordem": 25,
+   "material": "Cabo alumínio nú 1/0 CA",
+   "secao": "Rede de distribuição",
+   "linha": 34,
+   "composicao": false,
+   "arred": true,
+   "extras": [
+    {
+     "t": "neutroKg",
+     "fator": 0.1457
+    }
+   ]
+  },
+  {
+   "ordem": 26,
+   "material": "Cabo de alumínio protegido XLPE 70mm² kV",
+   "secao": "Rede de distribuição",
+   "linha": 35,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "primario"
+    }
+   ]
+  },
+  {
+   "ordem": 27,
+   "material": "Cabo de cobre coberto XLPE 16mm² 15kV",
+   "secao": "Rede de distribuição",
+   "linha": 41,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 28,
+   "material": "Cabo de cobre flexível 10mm² 0,6/1kV PT",
+   "secao": "Rede de distribuição",
+   "linha": 42,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 29,
+   "material": "Cabo de cobre flexível 120mm² 0,6/1kV AZCL",
+   "secao": "Rede de distribuição",
+   "linha": 43,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cobreSub"
+    }
+   ]
+  },
+  {
+   "ordem": 30,
+   "material": "Cabo de cobre flexível 120mm² 0,6/1kV PT",
+   "secao": "Rede de distribuição",
+   "linha": 44,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cobreSub"
+    }
+   ]
+  },
+  {
+   "ordem": 31,
+   "material": "Cabo de cobre flexível 150mm² 0,6/1kV AZCL",
+   "secao": "Rede de distribuição",
+   "linha": 45,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cobreSub"
+    }
+   ]
+  },
+  {
+   "ordem": 32,
+   "material": "Cabo de cobre flexível 150mm² 0,6/1kV PT",
+   "secao": "Rede de distribuição",
+   "linha": 46,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cobreSub"
+    }
+   ]
+  },
+  {
+   "ordem": 33,
+   "material": "Cabo de cobre flexível 185mm² 0,6/1kV AZCL",
+   "secao": "Rede de distribuição",
+   "linha": 47,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cobreSub"
+    }
+   ]
+  },
+  {
+   "ordem": 34,
+   "material": "Cabo de cobre flexível 185mm² 0,6/1kV PT",
+   "secao": "Rede de distribuição",
+   "linha": 48,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cobreSub"
+    }
+   ]
+  },
+  {
+   "ordem": 35,
+   "material": "Cabo de cobre flexível 240mm² 0,6/1kV AZCL",
+   "secao": "Rede de distribuição",
+   "linha": 49,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cobreSub"
+    }
+   ]
+  },
+  {
+   "ordem": 36,
+   "material": "Cabo de cobre flexível 240mm² 0,6/1kV PT",
+   "secao": "Rede de distribuição",
+   "linha": 50,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cobreSub"
+    }
+   ]
+  },
+  {
+   "ordem": 37,
+   "material": "Cabo de cobre flexível 300mm² 0,6/1kV AZCL",
+   "secao": "Rede de distribuição",
+   "linha": 51,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cobreSub"
+    }
+   ]
+  },
+  {
+   "ordem": 38,
+   "material": "Cabo de cobre flexível 300mm² 0,6/1kV PT",
+   "secao": "Rede de distribuição",
+   "linha": 52,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cobreSub"
+    }
+   ]
+  },
+  {
+   "ordem": 39,
+   "material": "Cabo de cobre flexível 400mm² 0,6/1kV AZCL",
+   "secao": "Rede de distribuição",
+   "linha": 53,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cobreSub"
+    }
+   ]
+  },
+  {
+   "ordem": 40,
+   "material": "Cabo de cobre flexível 400mm² 0,6/1kV PT",
+   "secao": "Rede de distribuição",
+   "linha": 54,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cobreSub"
+    }
+   ]
+  },
+  {
+   "ordem": 41,
+   "material": "Cabo de cobre flexível 50mm² 0,6/1kV AZCL",
+   "secao": "Rede de distribuição",
+   "linha": 55,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cobreSub"
+    }
+   ]
+  },
+  {
+   "ordem": 42,
+   "material": "Cabo de cobre flexível 50mm² 0,6/1kV PT",
+   "secao": "Rede de distribuição",
+   "linha": 56,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cobreSub"
+    }
+   ]
+  },
+  {
+   "ordem": 43,
+   "material": "Cabo de cobre flexível 70mm² 0,6/1kV AZCL",
+   "secao": "Rede de distribuição",
+   "linha": 57,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cobreSub"
+    }
+   ]
+  },
+  {
+   "ordem": 44,
+   "material": "Cabo de cobre flexível 70mm² 0,6/1kV PT",
+   "secao": "Rede de distribuição",
+   "linha": 58,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cobreSub"
+    }
+   ]
+  },
+  {
+   "ordem": 45,
+   "material": "Cabo de cobre flexível 95mm² 0,6/1kV AZCL",
+   "secao": "Rede de distribuição",
+   "linha": 59,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cobreSub"
+    }
+   ]
+  },
+  {
+   "ordem": 46,
+   "material": "Cabo de cobre flexível 95mm² 0,6/1kV PT",
+   "secao": "Rede de distribuição",
+   "linha": 60,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cobreSub"
+    }
+   ]
+  },
+  {
+   "ordem": 47,
+   "material": "Cantoneira auxiliar para braço C",
+   "secao": "Rede de distribuição",
+   "linha": 61,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 48,
+   "material": "Cartucho metálico azul",
+   "secao": "Rede de distribuição",
+   "linha": 62,
+   "composicao": true,
+   "arred": false,
+   "extras": [
+    {
+     "t": "tabSec",
+     "col": "CN10"
+    },
+    {
+     "t": "cunhaRamal",
+     "cn": "CN10"
+    },
+    {
+     "t": "rabicho",
+     "fator": 0.3333333333333333
+    }
+   ]
+  },
+  {
+   "ordem": 49,
+   "material": "Cartucho metálico vermelho",
+   "secao": "Rede de distribuição",
+   "linha": 63,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "tabSec",
+     "col": "CN13"
+    },
+    {
+     "t": "cunhaRamal",
+     "cn": "CN13"
+    }
+   ]
+  },
+  {
+   "ordem": 50,
+   "material": "Chapa para fixação de isolador de pino",
+   "secao": "Rede de distribuição",
+   "linha": 64,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 51,
+   "material": "Chave fusível 300A base C loadbuster kV",
+   "secao": "Rede de distribuição",
+   "linha": 65,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 52,
+   "material": "Chave seccionadora de faca unipolar 630A base C loadbuster kV",
+   "secao": "Rede de distribuição",
+   "linha": 66,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 53,
+   "material": "Cimento saco 50kg",
+   "secao": "Rede de distribuição",
+   "linha": 67,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 54,
+   "material": "Cinta para poste seção circular Ø 140mm (c/ parafusos",
+   "secao": "Rede de distribuição",
+   "linha": 68,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cinta",
+     "diametro": 140
+    }
+   ]
+  },
+  {
+   "ordem": 55,
+   "material": "Cinta para poste seção circular Ø 150mm (c/ parafusos",
+   "secao": "Rede de distribuição",
+   "linha": 69,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cinta",
+     "diametro": 150
+    }
+   ]
+  },
+  {
+   "ordem": 56,
+   "material": "Cinta para poste seção circular Ø 160mm (c/ parafusos",
+   "secao": "Rede de distribuição",
+   "linha": 70,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cinta",
+     "diametro": 160
+    }
+   ]
+  },
+  {
+   "ordem": 57,
+   "material": "Cinta para poste seção circular Ø 170mm (c/ parafusos",
+   "secao": "Rede de distribuição",
+   "linha": 71,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cinta",
+     "diametro": 170
+    }
+   ]
+  },
+  {
+   "ordem": 58,
+   "material": "Cinta para poste seção circular Ø 180mm (c/ parafusos",
+   "secao": "Rede de distribuição",
+   "linha": 72,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cinta",
+     "diametro": 180
+    }
+   ]
+  },
+  {
+   "ordem": 59,
+   "material": "Cinta para poste seção circular Ø 190mm (c/ parafusos",
+   "secao": "Rede de distribuição",
+   "linha": 73,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cinta",
+     "diametro": 190
+    }
+   ]
+  },
+  {
+   "ordem": 60,
+   "material": "Cinta para poste seção circular Ø 200mm (c/ parafusos",
+   "secao": "Rede de distribuição",
+   "linha": 74,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cinta",
+     "diametro": 200
+    }
+   ]
+  },
+  {
+   "ordem": 61,
+   "material": "Cinta para poste seção circular Ø 210mm (c/ parafusos",
+   "secao": "Rede de distribuição",
+   "linha": 75,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cinta",
+     "diametro": 210
+    }
+   ]
+  },
+  {
+   "ordem": 62,
+   "material": "Cinta para poste seção circular Ø 220mm (c/ parafusos",
+   "secao": "Rede de distribuição",
+   "linha": 76,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cinta",
+     "diametro": 220
+    }
+   ]
+  },
+  {
+   "ordem": 63,
+   "material": "Cinta para poste seção circular Ø 230mm (c/ parafusos",
+   "secao": "Rede de distribuição",
+   "linha": 77,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cinta",
+     "diametro": 230
+    }
+   ]
+  },
+  {
+   "ordem": 64,
+   "material": "Cinta para poste seção circular Ø 240mm (c/ parafusos",
+   "secao": "Rede de distribuição",
+   "linha": 78,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cinta",
+     "diametro": 240
+    }
+   ]
+  },
+  {
+   "ordem": 65,
+   "material": "Cinta para poste seção circular Ø 250mm (c/ parafusos",
+   "secao": "Rede de distribuição",
+   "linha": 79,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cinta",
+     "diametro": 250
+    }
+   ]
+  },
+  {
+   "ordem": 66,
+   "material": "Cinta para poste seção circular Ø 260mm (c/ parafusos",
+   "secao": "Rede de distribuição",
+   "linha": 80,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cinta",
+     "diametro": 260
+    }
+   ]
+  },
+  {
+   "ordem": 67,
+   "material": "Cinta para poste seção circular Ø 270mm (c/ parafusos",
+   "secao": "Rede de distribuição",
+   "linha": 81,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cinta",
+     "diametro": 270
+    }
+   ]
+  },
+  {
+   "ordem": 68,
+   "material": "Cinta para poste seção circular Ø 280mm (c/ parafusos",
+   "secao": "Rede de distribuição",
+   "linha": 82,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cinta",
+     "diametro": 280
+    }
+   ]
+  },
+  {
+   "ordem": 69,
+   "material": "Cinta para poste seção circular Ø 290mm (c/ parafusos",
+   "secao": "Rede de distribuição",
+   "linha": 83,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cinta",
+     "diametro": 290
+    }
+   ]
+  },
+  {
+   "ordem": 70,
+   "material": "Cinta para poste seção circular Ø 300mm (c/ parafusos",
+   "secao": "Rede de distribuição",
+   "linha": 84,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cinta",
+     "diametro": 300
+    }
+   ]
+  },
+  {
+   "ordem": 71,
+   "material": "Cinta para poste seção circular Ø 310mm (c/ parafusos",
+   "secao": "Rede de distribuição",
+   "linha": 85,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cinta",
+     "diametro": 310
+    }
+   ]
+  },
+  {
+   "ordem": 72,
+   "material": "Cinta para poste seção circular Ø 320mm (c/ parafusos",
+   "secao": "Rede de distribuição",
+   "linha": 86,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cinta",
+     "diametro": 320
+    }
+   ]
+  },
+  {
+   "ordem": 73,
+   "material": "Cinta para poste seção circular Ø 330mm (c/ parafusos",
+   "secao": "Rede de distribuição",
+   "linha": 87,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cinta",
+     "diametro": 330
+    }
+   ]
+  },
+  {
+   "ordem": 74,
+   "material": "Cinta para poste seção circular Ø 340mm (c/ parafusos",
+   "secao": "Rede de distribuição",
+   "linha": 88,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cinta",
+     "diametro": 340
+    }
+   ]
+  },
+  {
+   "ordem": 75,
+   "material": "Cinta para poste seção circular Ø 350mm (c/ parafusos",
+   "secao": "Rede de distribuição",
+   "linha": 89,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cinta",
+     "diametro": 350
+    }
+   ]
+  },
+  {
+   "ordem": 76,
+   "material": "Cinta para poste seção circular Ø 360mm (c/ parafusos",
+   "secao": "Rede de distribuição",
+   "linha": 90,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cinta",
+     "diametro": 360
+    }
+   ]
+  },
+  {
+   "ordem": 77,
+   "material": "Cinta para poste seção circular Ø 370mm (c/ parafusos",
+   "secao": "Rede de distribuição",
+   "linha": 91,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "cinta",
+     "diametro": 370
+    }
+   ]
+  },
+  {
+   "ordem": 78,
+   "material": "Cobertura para conector cunha 200x400mm",
+   "secao": "Rede de distribuição",
+   "linha": 92,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 79,
+   "material": "Conector cunha alumínio CN10",
+   "secao": "Rede de distribuição",
+   "linha": 93,
+   "composicao": true,
+   "arred": false,
+   "extras": [
+    {
+     "t": "tabSec",
+     "col": "CN10"
+    },
+    {
+     "t": "cunhaRamal",
+     "cn": "CN10"
+    },
+    {
+     "t": "rabicho",
+     "fator": 0.3333333333333333
+    }
+   ]
+  },
+  {
+   "ordem": 80,
+   "material": "Conector cunha alumínio CN13",
+   "secao": "Rede de distribuição",
+   "linha": 94,
+   "composicao": true,
+   "arred": false,
+   "extras": [
+    {
+     "t": "tabSec",
+     "col": "CN13"
+    },
+    {
+     "t": "cunhaRamal",
+     "cn": "CN13"
+    }
+   ]
+  },
+  {
+   "ordem": 81,
+   "material": "Conector cunha alumínio CN6",
+   "secao": "Rede de distribuição",
+   "linha": 95,
+   "composicao": true,
+   "arred": false,
+   "extras": [
+    {
+     "t": "tabSec",
+     "col": "CN6"
+    }
+   ]
+  },
+  {
+   "ordem": 82,
+   "material": "Conector garra de linha viva P 4-1/0 D 6-2/0 100A",
+   "secao": "Rede de distribuição",
+   "linha": 100,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 83,
+   "material": "Conector parafuso fendido de cobre 35mm²",
+   "secao": "Rede de distribuição",
+   "linha": 101,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 84,
+   "material": "Conector perfuração 120mm² / 120mm²",
+   "secao": "Rede de distribuição",
+   "linha": 102,
+   "composicao": true,
+   "arred": false,
+   "extras": [
+    {
+     "t": "tabSec",
+     "col": "perf120"
+    },
+    {
+     "t": "rabicho",
+     "fator": 1
+    }
+   ]
+  },
+  {
+   "ordem": 85,
+   "material": "Conector perfuração 16-70mm² / 1,5-6mm²",
+   "secao": "Rede de distribuição",
+   "linha": 103,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "perfIP",
+     "fator": 2
+    }
+   ]
+  },
+  {
+   "ordem": 86,
+   "material": "Conector perfuração 35 a 120mm² - 4 saídas",
+   "secao": "Rede de distribuição",
+   "linha": 104,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "conector4",
+     "so": "conector"
+    }
+   ]
+  },
+  {
+   "ordem": 87,
+   "material": "Conector terminal pressão estrang. KL03",
+   "secao": "Rede de distribuição",
+   "linha": 108,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "terminal",
+     "col": "KL3"
+    },
+    {
+     "t": "terminalSub",
+     "col": "KL3"
+    }
+   ],
+   "linhas": [
+    108,
+    109
+   ]
+  },
+  {
+   "ordem": 88,
+   "material": "Conector terminal pressão estrang. KL04",
+   "secao": "Rede de distribuição",
+   "linha": 110,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "terminal",
+     "col": "KL4"
+    },
+    {
+     "t": "terminalSub",
+     "col": "KL4"
+    }
+   ],
+   "linhas": [
+    110,
+    111
+   ]
+  },
+  {
+   "ordem": 89,
+   "material": "Conector terminal pressão estrang. KL05",
+   "secao": "Rede de distribuição",
+   "linha": 112,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "terminal",
+     "col": "KL5"
+    },
+    {
+     "t": "terminalSub",
+     "col": "KL5"
+    }
+   ],
+   "linhas": [
+    112,
+    113
+   ]
+  },
+  {
+   "ordem": 90,
+   "material": "Conector terminal pressão estrang. KL06",
+   "secao": "Rede de distribuição",
+   "linha": 114,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "terminalSub",
+     "col": "KL6"
+    }
+   ]
+  },
+  {
+   "ordem": 91,
+   "material": "Conector terminal pressão estrang. KL07",
+   "secao": "Rede de distribuição",
+   "linha": 115,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "terminalSub",
+     "col": "KL7"
+    }
+   ]
+  },
+  {
+   "ordem": 92,
+   "material": "Conector terminal pressão estrang. KL08",
+   "secao": "Rede de distribuição",
+   "linha": 116,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "terminalSub",
+     "col": "KL8"
+    }
+   ]
+  },
+  {
+   "ordem": 93,
+   "material": "Conector terminal pressão estrang. KL09",
+   "secao": "Rede de distribuição",
+   "linha": 117,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "terminalSub",
+     "col": "KL9"
+    }
+   ]
+  },
+  {
+   "ordem": 94,
+   "material": "Conector terminal pressão estrang. KLOK BAR T4",
+   "secao": "Rede de distribuição",
+   "linha": 118,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "terminal",
+     "col": "KLOK4"
+    }
+   ]
+  },
+  {
+   "ordem": 95,
+   "material": "Conector terminal pressão estrang. KLOK BAR T5",
+   "secao": "Rede de distribuição",
+   "linha": 120,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "terminal",
+     "col": "KLOK5"
+    }
+   ]
+  },
+  {
+   "ordem": 96,
+   "material": "Cordoalha de aço zincado 1/4\"",
+   "secao": "Rede de distribuição",
+   "linha": 122,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 97,
+   "material": "Cordoalha de aço zincado 3/8\"",
+   "secao": "Rede de distribuição",
+   "linha": 123,
+   "composicao": true,
+   "arred": true,
+   "extras": [
+    {
+     "t": "primario",
+     "fator": 0.3333333333333333
+    }
+   ]
+  },
+  {
+   "ordem": 98,
+   "material": "Cruzeta de aço perfil U (8mm) 102x49x2800mm",
+   "secao": "Rede de distribuição",
+   "linha": 124,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 99,
+   "material": "Cruzeta polimérica 90x90x2000mm",
+   "secao": "Rede de distribuição",
+   "linha": 125,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 100,
+   "material": "Cruzeta polimérica 90x90x2400mm",
+   "secao": "Rede de distribuição",
+   "linha": 126,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 101,
+   "material": "Elo fusível 1H",
+   "secao": "Rede de distribuição",
+   "linha": 127,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "elo",
+     "numero": 1
+    },
+    {
+     "t": "eloTrafo"
+    }
+   ]
+  },
+  {
+   "ordem": 102,
+   "material": "Elo fusível 2H",
+   "secao": "Rede de distribuição",
+   "linha": 128,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "elo",
+     "numero": 2
+    },
+    {
+     "t": "eloTrafo"
+    }
+   ]
+  },
+  {
+   "ordem": 103,
+   "material": "Elo fusível 3H",
+   "secao": "Rede de distribuição",
+   "linha": 129,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "elo",
+     "numero": 3
+    },
+    {
+     "t": "eloTrafo"
+    }
+   ]
+  },
+  {
+   "ordem": 104,
+   "material": "Elo fusível 5H",
+   "secao": "Rede de distribuição",
+   "linha": 130,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "elo",
+     "numero": 5
+    },
+    {
+     "t": "eloTrafo"
+    }
+   ]
+  },
+  {
+   "ordem": 105,
+   "material": "Elo fusível 6K",
+   "secao": "Rede de distribuição",
+   "linha": 131,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "elo",
+     "numero": 6
+    },
+    {
+     "t": "eloTrafo"
+    }
+   ]
+  },
+  {
+   "ordem": 106,
+   "material": "Elo fusível 8K",
+   "secao": "Rede de distribuição",
+   "linha": 132,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "elo",
+     "numero": 8
+    },
+    {
+     "t": "eloTrafo"
+    }
+   ]
+  },
+  {
+   "ordem": 107,
+   "material": "Elo fusível 10K",
+   "secao": "Rede de distribuição",
+   "linha": 133,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "elo",
+     "numero": 10
+    },
+    {
+     "t": "eloTrafo"
+    }
+   ]
+  },
+  {
+   "ordem": 108,
+   "material": "Elo fusível 12K",
+   "secao": "Rede de distribuição",
+   "linha": 134,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "elo",
+     "numero": 12
+    },
+    {
+     "t": "eloTrafo"
+    }
+   ]
+  },
+  {
+   "ordem": 109,
+   "material": "Elo fusível 15K",
+   "secao": "Rede de distribuição",
+   "linha": 135,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "elo",
+     "numero": 15
+    },
+    {
+     "t": "eloTrafo"
+    }
+   ]
+  },
+  {
+   "ordem": 110,
+   "material": "Elo fusível 20K",
+   "secao": "Rede de distribuição",
+   "linha": 136,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "elo",
+     "numero": 20
+    },
+    {
+     "t": "eloTrafo"
+    }
+   ]
+  },
+  {
+   "ordem": 111,
+   "material": "Elo fusível 25K",
+   "secao": "Rede de distribuição",
+   "linha": 137,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "elo",
+     "numero": 25
+    },
+    {
+     "t": "eloTrafo"
+    }
+   ]
+  },
+  {
+   "ordem": 112,
+   "material": "Elo fusível 40K",
+   "secao": "Rede de distribuição",
+   "linha": 138,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "elo",
+     "numero": 40
+    },
+    {
+     "t": "eloTrafo"
+    }
+   ]
+  },
+  {
+   "ordem": 113,
+   "material": "Elo fusível 65K",
+   "secao": "Rede de distribuição",
+   "linha": 139,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "elo",
+     "numero": 65
+    },
+    {
+     "t": "eloTrafo"
+    }
+   ]
+  },
+  {
+   "ordem": 114,
+   "material": "Espaçador losangular polimérico com garras kV",
+   "secao": "Rede de distribuição",
+   "linha": 148,
+   "composicao": true,
+   "arred": true,
+   "extras": [
+    {
+     "t": "espacadores"
+    }
+   ]
+  },
+  {
+   "ordem": 115,
+   "material": "Estribo de cobre estanh. Ø 6,5 x 86 x 131mm (soldado)",
+   "secao": "Rede de distribuição",
+   "linha": 149,
+   "composicao": true,
+   "arred": false,
+   "extras": []
+  },
+  {
+   "ordem": 116,
+   "material": "Estribo para braço \"L\"",
+   "secao": "Rede de distribuição",
+   "linha": 150,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 117,
+   "material": "Fio de alumínio coberto XLPE 10mm² para amarração",
+   "secao": "Rede de distribuição",
+   "linha": 151,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 118,
+   "material": "Fio de cobre nú 16mm² (meio dura)",
+   "secao": "Rede de distribuição",
+   "linha": 152,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 119,
+   "material": "Fita isolante auto aglomerante 10mt",
+   "secao": "Rede de distribuição",
+   "linha": 153,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 120,
+   "material": "Fita isolante azul 20mt",
+   "secao": "Rede de distribuição",
+   "linha": 154,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 121,
+   "material": "Fita isolante branca 20mt",
+   "secao": "Rede de distribuição",
+   "linha": 155,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 122,
+   "material": "Fita isolante preta 20mt",
+   "secao": "Rede de distribuição",
+   "linha": 156,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 123,
+   "material": "Fita isolante vermelha 20mt",
+   "secao": "Rede de distribuição",
+   "linha": 157,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 124,
+   "material": "Frete: Entrega com descarga em",
+   "secao": "Rede de distribuição",
+   "linha": 158,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 125,
+   "material": "Grampo de ancoragem polimérico cabo kV",
+   "secao": "Rede de distribuição",
+   "linha": 159,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 126,
+   "material": "Haste aterramento aço cantoneira 2400x25x25x5mm",
+   "secao": "Rede de distribuição",
+   "linha": 160,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 127,
+   "material": "Isolador castanha de porcelana 90x85mm",
+   "secao": "Rede de distribuição",
+   "linha": 161,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 128,
+   "material": "Isolador de ancoragem polimérico kV",
+   "secao": "Rede de distribuição",
+   "linha": 162,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 129,
+   "material": "Isolador de pino polimérico kV",
+   "secao": "Rede de distribuição",
+   "linha": 163,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 130,
+   "material": "Isolador roldana 2 leitos",
+   "secao": "Rede de distribuição",
+   "linha": 164,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 131,
+   "material": "Laço preformado estai 3/8\"",
+   "secao": "Rede de distribuição",
+   "linha": 165,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 132,
+   "material": "Laço preformado roldana 1/0AWG CA (amarelo)",
+   "secao": "Rede de distribuição",
+   "linha": 167,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "tabSec",
+     "col": "laco10"
+    }
+   ]
+  },
+  {
+   "ordem": 133,
+   "material": "Laço preformado roldana 35mm² (púrpura)",
+   "secao": "Rede de distribuição",
+   "linha": 168,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "tabSec",
+     "col": "laco35"
+    }
+   ]
+  },
+  {
+   "ordem": 134,
+   "material": "Laço preformado roldana 50mm² (amarelo)",
+   "secao": "Rede de distribuição",
+   "linha": 169,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "tabSec",
+     "col": "laco50"
+    }
+   ]
+  },
+  {
+   "ordem": 135,
+   "material": "Laço preformado roldana 70mm² (azul)",
+   "secao": "Rede de distribuição",
+   "linha": 170,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "tabSec",
+     "col": "laco70"
+    }
+   ]
+  },
+  {
+   "ordem": 136,
+   "material": "Lamina desligadora de cobre 300A kV",
+   "secao": "Rede de distribuição",
+   "linha": 171,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "lamina"
+    }
+   ]
+  },
+  {
+   "ordem": 137,
+   "material": "Manilha sapatilha",
+   "secao": "Rede de distribuição",
+   "linha": 172,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 138,
+   "material": "Mão francesa perfilada 1534x38mm",
+   "secao": "Rede de distribuição",
+   "linha": 173,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 139,
+   "material": "Mão francesa perfilada 1971x48mm",
+   "secao": "Rede de distribuição",
+   "linha": 174,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 140,
+   "material": "Mão francesa perfilada 993x38mm",
+   "secao": "Rede de distribuição",
+   "linha": 175,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 141,
+   "material": "Mão francesa plana c/ furo oblongo 1053x32x5mm",
+   "secao": "Rede de distribuição",
+   "linha": 176,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 142,
+   "material": "Mão francesa plana c/ furo oblongo 619x32x5mm",
+   "secao": "Rede de distribuição",
+   "linha": 177,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 143,
+   "material": "Mão francesa plana c/ furo oblongo 726x32x5mm",
+   "secao": "Rede de distribuição",
+   "linha": 178,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 144,
+   "material": "Massa calafetadora",
+   "secao": "Rede de distribuição",
+   "linha": 179,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 145,
+   "material": "Numeração adesiva autorefletiva 55mmx65mm 0",
+   "secao": "Rede de distribuição",
+   "linha": 180,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 146,
+   "material": "Numeração adesiva autorefletiva 55mmx65mm 1",
+   "secao": "Rede de distribuição",
+   "linha": 181,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 147,
+   "material": "Numeração adesiva autorefletiva 55mmx65mm 2",
+   "secao": "Rede de distribuição",
+   "linha": 182,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 148,
+   "material": "Numeração adesiva autorefletiva 55mmx65mm 3",
+   "secao": "Rede de distribuição",
+   "linha": 183,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 149,
+   "material": "Numeração adesiva autorefletiva 55mmx65mm 4",
+   "secao": "Rede de distribuição",
+   "linha": 184,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 150,
+   "material": "Numeração adesiva autorefletiva 55mmx65mm 5",
+   "secao": "Rede de distribuição",
+   "linha": 185,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 151,
+   "material": "Numeração adesiva autorefletiva 55mmx65mm 6 / 9",
+   "secao": "Rede de distribuição",
+   "linha": 186,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 152,
+   "material": "Numeração adesiva autorefletiva 55mmx65mm 7",
+   "secao": "Rede de distribuição",
+   "linha": 187,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 153,
+   "material": "Numeração adesiva autorefletiva 55mmx65mm 8",
+   "secao": "Rede de distribuição",
+   "linha": 188,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 154,
+   "material": "Olhal p/ parafuso",
+   "secao": "Rede de distribuição",
+   "linha": 189,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 155,
+   "material": "Parafuso cabeça abaulada M16 x 100mm",
+   "secao": "Rede de distribuição",
+   "linha": 190,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 156,
+   "material": "Parafuso cabeça abaulada M16 x 150mm",
+   "secao": "Rede de distribuição",
+   "linha": 191,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 157,
+   "material": "Parafuso cabeça abaulada M16 x 45mm",
+   "secao": "Rede de distribuição",
+   "linha": 192,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 158,
+   "material": "Parafuso cabeça abaulada M16 x 70mm",
+   "secao": "Rede de distribuição",
+   "linha": 193,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 159,
+   "material": "Parafuso cabeça quadrada M16 x 125mm",
+   "secao": "Rede de distribuição",
+   "linha": 194,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 160,
+   "material": "Parafuso cabeça quadrada M16 x 150mm",
+   "secao": "Rede de distribuição",
+   "linha": 195,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 161,
+   "material": "Parafuso cabeça quadrada M16 x 50mm",
+   "secao": "Rede de distribuição",
+   "linha": 196,
+   "composicao": true,
+   "arred": true,
+   "extras": [
+    {
+     "t": "trafos",
+     "acima": 75,
+     "fator": 4
+    }
+   ]
+  },
+  {
+   "ordem": 162,
+   "material": "Parafuso cabeça quadrada M16 x 75mm",
+   "secao": "Rede de distribuição",
+   "linha": 197,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 163,
+   "material": "Parafuso cabeça sextavada aço inox M10 x 45mm",
+   "secao": "Rede de distribuição",
+   "linha": 198,
+   "composicao": true,
+   "arred": true,
+   "extras": [
+    {
+     "t": "terminal",
+     "col": "M10X45"
+    }
+   ]
+  },
+  {
+   "ordem": 164,
+   "material": "Parafuso cabeça sextavada aço inox M10 x 60mm",
+   "secao": "Rede de distribuição",
+   "linha": 199,
+   "composicao": true,
+   "arred": true,
+   "extras": [
+    {
+     "t": "terminal",
+     "col": "M10X60"
+    }
+   ]
+  },
+  {
+   "ordem": 165,
+   "material": "Parafuso cabeça sextavada aço inox M10 x 75mm",
+   "secao": "Rede de distribuição",
+   "linha": 200,
+   "composicao": true,
+   "arred": true,
+   "extras": [
+    {
+     "t": "terminal",
+     "col": "M10X75"
+    }
+   ]
+  },
+  {
+   "ordem": 166,
+   "material": "Parafuso cabeça sextavada aço inox M6 x 15mm",
+   "secao": "Rede de distribuição",
+   "linha": 201,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 167,
+   "material": "Parafuso espaçador M16 x 550mm rosca total 04 porcas",
+   "secao": "Rede de distribuição",
+   "linha": 202,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 168,
+   "material": "Pára-raios distrib. polimérico kV",
+   "secao": "Rede de distribuição",
+   "linha": 203,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 169,
+   "material": "Pedra brita nº 1",
+   "secao": "Rede de distribuição",
+   "linha": 204,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 170,
+   "material": "Perfil U 38 x 76 x 900mm",
+   "secao": "Rede de distribuição",
+   "linha": 205,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 171,
+   "material": "Pino haste aço p/ isol. - cruzeta aço",
+   "secao": "Rede de distribuição",
+   "linha": 206,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 172,
+   "material": "Pino haste aço p/ isol. - cruzeta madeira",
+   "secao": "Rede de distribuição",
+   "linha": 207,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 173,
+   "material": "Placa de aço carb. 1008 (zincado) bit. 28GSG 95x400mm",
+   "secao": "Rede de distribuição",
+   "linha": 208,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 174,
+   "material": "Porca olhal M16",
+   "secao": "Rede de distribuição",
+   "linha": 209,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 175,
+   "material": "Porca sextavada M10 de latão",
+   "secao": "Rede de distribuição",
+   "linha": 210,
+   "composicao": true,
+   "arred": true,
+   "extras": [
+    {
+     "t": "terminal",
+     "col": "M10"
+    }
+   ]
+  },
+  {
+   "ordem": 176,
+   "material": "Porca sextavada M6 de aço inox",
+   "secao": "Rede de distribuição",
+   "linha": 211,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 177,
+   "material": "Poste de concreto circular 11/1000 daN",
+   "secao": "Rede de distribuição",
+   "linha": 212,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "poste",
+     "poste": "11/10"
+    }
+   ]
+  },
+  {
+   "ordem": 178,
+   "material": "Poste de concreto circular 11/1500 daN",
+   "secao": "Rede de distribuição",
+   "linha": 213,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "poste",
+     "poste": "11/15"
+    }
+   ]
+  },
+  {
+   "ordem": 179,
+   "material": "Poste de concreto circular 11/200 daN",
+   "secao": "Rede de distribuição",
+   "linha": 214,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "poste",
+     "poste": "11/2"
+    }
+   ]
+  },
+  {
+   "ordem": 180,
+   "material": "Poste de concreto circular 11/400 daN",
+   "secao": "Rede de distribuição",
+   "linha": 215,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "poste",
+     "poste": "11/4"
+    }
+   ]
+  },
+  {
+   "ordem": 181,
+   "material": "Poste de concreto circular 11/600 daN",
+   "secao": "Rede de distribuição",
+   "linha": 216,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "poste",
+     "poste": "11/6"
+    }
+   ]
+  },
+  {
+   "ordem": 182,
+   "material": "Poste de concreto circular 12/1000 daN",
+   "secao": "Rede de distribuição",
+   "linha": 217,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "poste",
+     "poste": "12/10"
+    }
+   ]
+  },
+  {
+   "ordem": 183,
+   "material": "Poste de concreto circular 12/1200 daN",
+   "secao": "Rede de distribuição",
+   "linha": 218,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "poste",
+     "poste": "12/12"
+    }
+   ]
+  },
+  {
+   "ordem": 184,
+   "material": "Poste de concreto circular 12/1500 daN",
+   "secao": "Rede de distribuição",
+   "linha": 219,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "poste",
+     "poste": "12/15"
+    }
+   ]
+  },
+  {
+   "ordem": 185,
+   "material": "Poste de concreto circular 12/400 daN",
+   "secao": "Rede de distribuição",
+   "linha": 220,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "poste",
+     "poste": "12/4"
+    }
+   ]
+  },
+  {
+   "ordem": 186,
+   "material": "Poste de concreto circular 12/600 daN",
+   "secao": "Rede de distribuição",
+   "linha": 221,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "poste",
+     "poste": "12/6"
+    }
+   ]
+  },
+  {
+   "ordem": 187,
+   "material": "Poste de concreto circular 9/1000 daN",
+   "secao": "Rede de distribuição",
+   "linha": 222,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "poste",
+     "poste": "9/10"
+    }
+   ]
+  },
+  {
+   "ordem": 188,
+   "material": "Poste de concreto circular 9/200 daN",
+   "secao": "Rede de distribuição",
+   "linha": 223,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "poste",
+     "poste": "9/2"
+    }
+   ]
+  },
+  {
+   "ordem": 189,
+   "material": "Poste de concreto circular 9/400 daN",
+   "secao": "Rede de distribuição",
+   "linha": 224,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "poste",
+     "poste": "9/4"
+    }
+   ]
+  },
+  {
+   "ordem": 190,
+   "material": "Poste de concreto circular 9/600 daN",
+   "secao": "Rede de distribuição",
+   "linha": 225,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "poste",
+     "poste": "9/6"
+    }
+   ]
+  },
+  {
+   "ordem": 191,
+   "material": "Presilha para cabo mensageiro",
+   "secao": "Rede de distribuição",
+   "linha": 226,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 192,
+   "material": "Protetor de bucha equipamentos - trafos e pára-raios",
+   "secao": "Rede de distribuição",
+   "linha": 227,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 193,
+   "material": "Sapatilha de aço",
+   "secao": "Rede de distribuição",
+   "linha": 228,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 194,
+   "material": "Sela p/ cruzeta 116 x 110mm",
+   "secao": "Rede de distribuição",
+   "linha": 229,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 195,
+   "material": "Sela p/ cruzeta 94 x 110mm",
+   "secao": "Rede de distribuição",
+   "linha": 230,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 196,
+   "material": "Separador vertical polimérico kV",
+   "secao": "Rede de distribuição",
+   "linha": 231,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 197,
+   "material": "Suporte afastador horizontal 65x65x6x1650mm",
+   "secao": "Rede de distribuição",
+   "linha": 232,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 198,
+   "material": "Suporte equip. poste concreto seção circular 240mm",
+   "secao": "Rede de distribuição",
+   "linha": 233,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "suporte",
+     "diametro": 240
+    }
+   ]
+  },
+  {
+   "ordem": 199,
+   "material": "Suporte equip. poste concreto seção circular 255mm",
+   "secao": "Rede de distribuição",
+   "linha": 234,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "suporte",
+     "diametro": 255
+    }
+   ]
+  },
+  {
+   "ordem": 200,
+   "material": "Suporte equip. poste concreto seção circular 285mm",
+   "secao": "Rede de distribuição",
+   "linha": 235,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "suporte",
+     "diametro": 285
+    }
+   ]
+  },
+  {
+   "ordem": 201,
+   "material": "Suporte equip. poste concreto seção circular 350mm",
+   "secao": "Rede de distribuição",
+   "linha": 236,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "suporte",
+     "diametro": 350
+    }
+   ]
+  },
+  {
+   "ordem": 202,
+   "material": "Suporte equip. poste concreto seção circular 380mm",
+   "secao": "Rede de distribuição",
+   "linha": 237,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "suporte",
+     "diametro": 380
+    }
+   ]
+  },
+  {
+   "ordem": 203,
+   "material": "Suporte horizontal kV",
+   "secao": "Rede de distribuição",
+   "linha": 238,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 204,
+   "material": "Suporte horizontal p/ chave faca kV",
+   "secao": "Rede de distribuição",
+   "linha": 239,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 205,
+   "material": "Suporte inclinado p/ chave faca kV",
+   "secao": "Rede de distribuição",
+   "linha": 240,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 206,
+   "material": "Suporte L para fixação de chave fusível em cruzeta",
+   "secao": "Rede de distribuição",
+   "linha": 241,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 207,
+   "material": "Suporte Z",
+   "secao": "Rede de distribuição",
+   "linha": 242,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 208,
+   "material": "Terminal compr. cobre estanh. s/ janela 16mm²",
+   "secao": "Rede de distribuição",
+   "linha": 243,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 209,
+   "material": "Tora de madeira preservada Ø 150mm x 1m",
+   "secao": "Rede de distribuição",
+   "linha": 244,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "tora",
+     "nota": "multiplicada por zero na planilha"
+    }
+   ]
+  },
+  {
+   "ordem": 210,
+   "material": "Transf. trif. 15kVA-kV-",
+   "secao": "Rede de distribuição",
+   "linha": 245,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "trafo",
+     "potencia": 15.0
+    }
+   ]
+  },
+  {
+   "ordem": 211,
+   "material": "Transf. trif. 30kVA-kV-",
+   "secao": "Rede de distribuição",
+   "linha": 246,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "trafo",
+     "potencia": 30.0
+    }
+   ]
+  },
+  {
+   "ordem": 212,
+   "material": "Transf. trif. 45kVA-kV-",
+   "secao": "Rede de distribuição",
+   "linha": 247,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "trafo",
+     "potencia": 45.0
+    }
+   ]
+  },
+  {
+   "ordem": 213,
+   "material": "Transf. trif. 75kVA-kV-",
+   "secao": "Rede de distribuição",
+   "linha": 248,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "trafo",
+     "potencia": 75.0
+    }
+   ]
+  },
+  {
+   "ordem": 214,
+   "material": "Transf. trif. 112,5kVA-kV-",
+   "secao": "Rede de distribuição",
+   "linha": 249,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "trafo",
+     "potencia": 112.5
+    }
+   ]
+  },
+  {
+   "ordem": 215,
+   "material": "Transf. trif. 150kVA-kV-",
+   "secao": "Rede de distribuição",
+   "linha": 250,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "trafo",
+     "potencia": 150.0
+    }
+   ]
+  },
+  {
+   "ordem": 216,
+   "material": "Transf. trif. 225kVA-kV-",
+   "secao": "Rede de distribuição",
+   "linha": 251,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "trafo",
+     "potencia": 225.0
+    }
+   ]
+  },
+  {
+   "ordem": 217,
+   "material": "Transf. trif. 300kVA-kV-",
+   "secao": "Rede de distribuição",
+   "linha": 252,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "trafo",
+     "potencia": 300.0
+    }
+   ]
+  },
+  {
+   "ordem": 218,
+   "material": "Base para relê fotoelétrico",
+   "secao": "Iluminação pública",
+   "linha": 254,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 219,
+   "material": "Braço p/ ilumin. públ. Ø 33,5mm Ph 1991mm (curto)",
+   "secao": "Iluminação pública",
+   "linha": 255,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 220,
+   "material": "Braço p/ ilumin. públ. Ø 48mm Ph 2369mm (médio)",
+   "secao": "Iluminação pública",
+   "linha": 256,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 221,
+   "material": "Braço p/ ilumin. públ. Ø 48mm Ph 3519mm (longo)",
+   "secao": "Iluminação pública",
+   "linha": 257,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 222,
+   "material": "Cabo de cobre torcido 2x1,5mm² 750V PT e BC",
+   "secao": "Iluminação pública",
+   "linha": 258,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 223,
+   "material": "Cabo de cobre 2,5mm² 0,6/1kV VD",
+   "secao": "Iluminação pública",
+   "linha": 259,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 224,
+   "material": "Cabo de cobre 3x1,5mm² 0,6/1kV",
+   "secao": "Iluminação pública",
+   "linha": 260,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 225,
+   "material": "Conector isolado torção para condutor de cobre",
+   "secao": "Iluminação pública",
+   "linha": 263,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 226,
+   "material": "Conector cunha ramal tipo III",
+   "secao": "Iluminação pública",
+   "linha": 264,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 227,
+   "material": "Haste cobre cilíndrica c/ conec. alta camada 1/2\"x 1,5m",
+   "secao": "Iluminação pública",
+   "linha": 266,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 228,
+   "material": "Kit removível 100W-220V",
+   "secao": "Iluminação pública",
+   "linha": 268,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 229,
+   "material": "Kit removível 150W-220V",
+   "secao": "Iluminação pública",
+   "linha": 269,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 230,
+   "material": "Kit removível 250W-220V",
+   "secao": "Iluminação pública",
+   "linha": 270,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 231,
+   "material": "Lâmpada V.S. alta pressão 100W-220V-E40",
+   "secao": "Iluminação pública",
+   "linha": 271,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 232,
+   "material": "Lâmpada V.S. alta pressão 150W-220V-E40",
+   "secao": "Iluminação pública",
+   "linha": 272,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 233,
+   "material": "Lâmpada V.S. alta pressão 250W-220V-E40",
+   "secao": "Iluminação pública",
+   "linha": 273,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 234,
+   "material": "Luminária fechada V.S. 100W-220V-E40",
+   "secao": "Iluminação pública",
+   "linha": 274,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 235,
+   "material": "Luminária fechada V.S. 150W-220V-E40",
+   "secao": "Iluminação pública",
+   "linha": 275,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 236,
+   "material": "Luminária fechada V.S. 250W-220V-E40",
+   "secao": "Iluminação pública",
+   "linha": 276,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 237,
+   "material": "Luminária integrada V.S. 100W-220V-E40",
+   "secao": "Iluminação pública",
+   "linha": 277,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 238,
+   "material": "Luminária integrada V.S. 150W-220V-E40",
+   "secao": "Iluminação pública",
+   "linha": 278,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 239,
+   "material": "Luminária integrada V.S. 250W-220V-E40",
+   "secao": "Iluminação pública",
+   "linha": 279,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 240,
+   "material": "Luminária LED 80W-220V",
+   "secao": "Iluminação pública",
+   "linha": 280,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 241,
+   "material": "Luminária LED 100W-220V",
+   "secao": "Iluminação pública",
+   "linha": 281,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 242,
+   "material": "Luminária LED 150W-220V",
+   "secao": "Iluminação pública",
+   "linha": 282,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 243,
+   "material": "Reator externo V.S. alta pressão 100W - 220V",
+   "secao": "Iluminação pública",
+   "linha": 283,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 244,
+   "material": "Reator externo V.S. alta pressão 150W - 220V",
+   "secao": "Iluminação pública",
+   "linha": 284,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 245,
+   "material": "Reator externo V.S. alta pressão 250W - 220V",
+   "secao": "Iluminação pública",
+   "linha": 285,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 246,
+   "material": "Relé fotoeletrônico NF - 220V",
+   "secao": "Iluminação pública",
+   "linha": 286,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 247,
+   "material": "Cabo isolado para o mergulho 01",
+   "secao": "Mergulho primário",
+   "linha": 288,
+   "composicao": true,
+   "arred": false,
+   "extras": [
+    {
+     "t": "mergulho"
+    }
+   ]
+  },
+  {
+   "ordem": 248,
+   "material": "Cabo isolado para o mergulho 02",
+   "secao": "Mergulho primário",
+   "linha": 289,
+   "composicao": true,
+   "arred": false,
+   "extras": [
+    {
+     "t": "mergulho"
+    }
+   ]
+  },
+  {
+   "ordem": 249,
+   "material": "Cabo isolado para o mergulho 03",
+   "secao": "Mergulho primário",
+   "linha": 290,
+   "composicao": true,
+   "arred": false,
+   "extras": [
+    {
+     "t": "mergulho"
+    }
+   ]
+  },
+  {
+   "ordem": 250,
+   "material": "Cabo isolado para o mergulho 04",
+   "secao": "Mergulho primário",
+   "linha": 291,
+   "composicao": true,
+   "arred": false,
+   "extras": [
+    {
+     "t": "mergulho"
+    }
+   ]
+  },
+  {
+   "ordem": 251,
+   "material": "Cabo de cobre flexível PVC 35mm² 750V VD",
+   "secao": "Mergulho primário",
+   "linha": 292,
+   "composicao": true,
+   "arred": true,
+   "extras": [
+    {
+     "t": "mergulho"
+    }
+   ]
+  },
+  {
+   "ordem": 252,
+   "material": "Caixa de concreto CS2 520x1070x1100mm",
+   "secao": "Mergulho primário",
+   "linha": 293,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 253,
+   "material": "Curva de PVC 4\"x90°",
+   "secao": "Mergulho primário",
+   "linha": 294,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 254,
+   "material": "Duto PEAD 4\"",
+   "secao": "Mergulho primário",
+   "linha": 295,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "mergulho"
+    }
+   ]
+  },
+  {
+   "ordem": 255,
+   "material": "Eletroduto de aço galv. 4\"x3m NBR5598 rosca BSP",
+   "secao": "Mergulho primário",
+   "linha": 296,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 256,
+   "material": "Abraçadeira especial p/ fixação de cabos Ø 20,5-32mm",
+   "secao": "Mergulho primário",
+   "linha": 297,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 257,
+   "material": "Tampa de ferro articulada s/ recobrimento p/ caixa CS2",
+   "secao": "Mergulho primário",
+   "linha": 298,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 258,
+   "material": "Terminação contrátil a frio ext. 16-95mm²",
+   "secao": "Mergulho primário",
+   "linha": 299,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "mergulho"
+    }
+   ]
+  },
+  {
+   "ordem": 259,
+   "material": "Terminal para o mergulho 1",
+   "secao": "Mergulho primário",
+   "linha": 300,
+   "composicao": true,
+   "arred": true,
+   "extras": [
+    {
+     "t": "mergulho"
+    }
+   ]
+  },
+  {
+   "ordem": 260,
+   "material": "Terminal para o mergulho 2",
+   "secao": "Mergulho primário",
+   "linha": 301,
+   "composicao": true,
+   "arred": true,
+   "extras": [
+    {
+     "t": "mergulho"
+    }
+   ]
+  },
+  {
+   "ordem": 261,
+   "material": "Terminal para o mergulho 3",
+   "secao": "Mergulho primário",
+   "linha": 302,
+   "composicao": true,
+   "arred": true,
+   "extras": [
+    {
+     "t": "mergulho"
+    }
+   ]
+  },
+  {
+   "ordem": 262,
+   "material": "Terminal para o mergulho 4",
+   "secao": "Mergulho primário",
+   "linha": 303,
+   "composicao": true,
+   "arred": true,
+   "extras": [
+    {
+     "t": "mergulho"
+    }
+   ]
+  },
+  {
+   "ordem": 263,
+   "material": "Terminal dupla compr. cobre estanh. s/ janela 35mm²",
+   "secao": "Mergulho primário",
+   "linha": 304,
+   "composicao": false,
+   "arred": false,
+   "extras": [
+    {
+     "t": "mergulho"
+    }
+   ]
+  },
+  {
+   "ordem": 264,
+   "material": "Fita de aço inox 304 1/2\"x0,6mm",
+   "secao": "Mergulho primário",
+   "linha": 305,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 265,
+   "material": "Fecho de aço inox 304 p/ fita de 1/2\"",
+   "secao": "Mergulho primário",
+   "linha": 306,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  }
+ ]
+}

@@ -1,0 +1,10686 @@
+{
+ "origem": "GPO.OBRA.cliente.xlsx (versão congelada, cláusula 4.10)",
+ "aba": "TABELAS",
+ "regra": "tabelas da planilha que dão os materiais que não vêm da composição das estruturas: ferragens do secundário por estrutura e cabos, terminais do transformador, cunha do ramal, espaçadores, engastamento e elo do transformador",
+ "revisao": {
+  "versao": "",
+  "data": null,
+  "atualizadoEm": null,
+  "atualizadoPor": null
+ },
+ "nota": "Ferragens do secundário: colunas MT:NL. Terminais do trafo: DI:DU. Cunha do ramal: MD:ME. Espaçadores: S60:T102 e M93:N99. Engastamento: R138:S154, da versão em uso (GPO.RAB.tm2vpl.00, Residencial Ana Bella), que separa SC1 e SC2; na versão congelada todos os postes de 400 daN para cima eram SC. Elo do trafo: L1:O10. Terminal do ramal subterrâneo: BV16:BW25.",
+ "secundario": [
+  {
+   "chave": "IF30",
+   "estrutura": null,
+   "v1": 30,
+   "v2": "",
+   "v3": "",
+   "v4": "",
+   "codificacao": "I0",
+   "qtd": {
+    "alca35": 1
+   }
+  },
+  {
+   "chave": "IF50",
+   "estrutura": null,
+   "v1": 50,
+   "v2": "",
+   "v3": "",
+   "v4": "",
+   "codificacao": "I0",
+   "qtd": {
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "IF70",
+   "estrutura": null,
+   "v1": 70,
+   "v2": "",
+   "v3": "",
+   "v4": "",
+   "codificacao": "I0",
+   "qtd": {
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IF120",
+   "estrutura": null,
+   "v1": 120,
+   "v2": "",
+   "v3": "",
+   "v4": "",
+   "codificacao": "I0",
+   "qtd": {
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IFN",
+   "estrutura": null,
+   "v1": "N",
+   "v2": "",
+   "v3": "",
+   "v4": "",
+   "codificacao": "N",
+   "qtd": {
+    "alca10": 1
+   }
+  },
+  {
+   "chave": "ITA30",
+   "estrutura": null,
+   "v1": 30,
+   "v2": "",
+   "v3": "",
+   "v4": null,
+   "codificacao": "I0",
+   "qtd": {
+    "alca35": 1
+   }
+  },
+  {
+   "chave": "ITA50",
+   "estrutura": null,
+   "v1": 50,
+   "v2": "",
+   "v3": "",
+   "v4": null,
+   "codificacao": "I0",
+   "qtd": {
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITA70",
+   "estrutura": null,
+   "v1": 70,
+   "v2": "",
+   "v3": "",
+   "v4": null,
+   "codificacao": "I0",
+   "qtd": {
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA120",
+   "estrutura": null,
+   "v1": 120,
+   "v2": "",
+   "v3": "",
+   "v4": null,
+   "codificacao": "I0",
+   "qtd": {
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITAN",
+   "estrutura": null,
+   "v1": "N",
+   "v2": "",
+   "v3": "",
+   "v4": null,
+   "codificacao": "N",
+   "qtd": {
+    "alca10": 1
+   }
+  },
+  {
+   "chave": "IT3131",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 31,
+   "v3": "",
+   "v4": "",
+   "codificacao": "I1I1",
+   "qtd": {
+    "laco35": 1
+   }
+  },
+  {
+   "chave": "IT5151",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 51,
+   "v3": "",
+   "v4": "",
+   "codificacao": "I1I1",
+   "qtd": {
+    "laco50": 1
+   }
+  },
+  {
+   "chave": "IT7171",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 71,
+   "v3": "",
+   "v4": "",
+   "codificacao": "I1I1",
+   "qtd": {
+    "laco70": 1
+   }
+  },
+  {
+   "chave": "IT121121",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 121,
+   "v3": "",
+   "v4": "",
+   "codificacao": "I1I1",
+   "qtd": {
+    "laco70": 1
+   }
+  },
+  {
+   "chave": "ITNN",
+   "estrutura": null,
+   "v1": "N",
+   "v2": "N",
+   "v3": "",
+   "v4": "",
+   "codificacao": "NN",
+   "qtd": {
+    "laco10": 1
+   }
+  },
+  {
+   "chave": "ITF3151",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 51,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITF3171",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 71,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF31121",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 121,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF5131",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 31,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITF5171",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 71,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF51121",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 121,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF7131",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 31,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF7151",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 51,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF71121",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 121,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF12131",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 31,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF12151",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 51,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF12171",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 71,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF3131",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 31,
+   "v3": "",
+   "v4": "",
+   "codificacao": "I1I1",
+   "qtd": {
+    "alca35": 2
+   }
+  },
+  {
+   "chave": "ITF5151",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 51,
+   "v3": "",
+   "v4": "",
+   "codificacao": "I1I1",
+   "qtd": {
+    "alca50": 2
+   }
+  },
+  {
+   "chave": "ITF7171",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 71,
+   "v3": "",
+   "v4": "",
+   "codificacao": "I1I1",
+   "qtd": {
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF121121",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 121,
+   "v3": "",
+   "v4": "",
+   "codificacao": "I1I1",
+   "qtd": {
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "IF.IF.0120120",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 120,
+   "v3": "",
+   "v4": "",
+   "codificacao": "I0I0",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "IF.IF.012030",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 30,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D0D0",
+   "qtd": {
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IF.IF.012050",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 50,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D0D0",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IF.IF.012070",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 70,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D0D0",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "IF.IF.0120N",
+   "estrutura": null,
+   "v1": 120,
+   "v2": "N",
+   "v3": "",
+   "v4": "",
+   "codificacao": "I0N",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IF.IF.030120",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 120,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D0D0",
+   "qtd": {
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IF.IF.03030",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 30,
+   "v3": "",
+   "v4": "",
+   "codificacao": "I0I0",
+   "qtd": {
+    "CN13": 1,
+    "alca35": 2
+   }
+  },
+  {
+   "chave": "IF.IF.03050",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 50,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D0D0",
+   "qtd": {
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "IF.IF.03070",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 70,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D0D0",
+   "qtd": {
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IF.IF.030N",
+   "estrutura": null,
+   "v1": 30,
+   "v2": "N",
+   "v3": "",
+   "v4": "",
+   "codificacao": "I0N",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca35": 1
+   }
+  },
+  {
+   "chave": "IF.IF.050120",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 120,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D0D0",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IF.IF.05030",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 30,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D0D0",
+   "qtd": {
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "IF.IF.05050",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 50,
+   "v3": "",
+   "v4": "",
+   "codificacao": "I0I0",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 2
+   }
+  },
+  {
+   "chave": "IF.IF.05070",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 70,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D0D0",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IF.IF.050N",
+   "estrutura": null,
+   "v1": 50,
+   "v2": "N",
+   "v3": "",
+   "v4": "",
+   "codificacao": "I0N",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "IF.IF.070120",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 120,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D0D0",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "IF.IF.07030",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 30,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D0D0",
+   "qtd": {
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IF.IF.07050",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 50,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D0D0",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IF.IF.07070",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 70,
+   "v3": "",
+   "v4": "",
+   "codificacao": "I0I0",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "IF.IF.070N",
+   "estrutura": null,
+   "v1": 70,
+   "v2": "N",
+   "v3": "",
+   "v4": "",
+   "codificacao": "I0N",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IF.IF.0N120",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 120,
+   "v3": "",
+   "v4": "",
+   "codificacao": "NI0",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IF.IF.0N30",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 30,
+   "v3": "",
+   "v4": "",
+   "codificacao": "NI0",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca35": 1
+   }
+  },
+  {
+   "chave": "IF.IF.0N50",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 50,
+   "v3": "",
+   "v4": "",
+   "codificacao": "NI0",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "IF.IF.0N70",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 70,
+   "v3": "",
+   "v4": "",
+   "codificacao": "NI0",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IF.IF.0NN",
+   "estrutura": null,
+   "v1": "N",
+   "v2": "N",
+   "v3": "",
+   "v4": "",
+   "codificacao": "NN",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 2
+   }
+  },
+  {
+   "chave": "IF.IF.112131",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 31,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IF.IF.112151",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 51,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IF.IF.112171",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 71,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "IF.IF.131121",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 121,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IF.IF.13151",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 51,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "IF.IF.13171",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 71,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IF.IF.151121",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 121,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IF.IF.15131",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 31,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "IF.IF.15171",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 71,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IF.IF.171121",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 121,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "IF.IF.17131",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 31,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IF.IF.17151",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 51,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IF.IF.C121121",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 121,
+   "v3": "",
+   "v4": "",
+   "codificacao": "I1I1",
+   "qtd": {
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "IF.IF.C3131",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 31,
+   "v3": "",
+   "v4": "",
+   "codificacao": "I1I1",
+   "qtd": {
+    "alca35": 2
+   }
+  },
+  {
+   "chave": "IF.IF.C5151",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 51,
+   "v3": "",
+   "v4": "",
+   "codificacao": "I1I1",
+   "qtd": {
+    "alca50": 2
+   }
+  },
+  {
+   "chave": "IF.IF.C7171",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 71,
+   "v3": "",
+   "v4": "",
+   "codificacao": "I1I1",
+   "qtd": {
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "IA3131",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 31,
+   "v3": "",
+   "v4": "",
+   "codificacao": "I1I1",
+   "qtd": {
+    "alca35": 2
+   }
+  },
+  {
+   "chave": "IA5151",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 51,
+   "v3": "",
+   "v4": "",
+   "codificacao": "I1I1",
+   "qtd": {
+    "alca50": 2
+   }
+  },
+  {
+   "chave": "IA7171",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 71,
+   "v3": "",
+   "v4": "",
+   "codificacao": "I1I1",
+   "qtd": {
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "IA121121",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 121,
+   "v3": "",
+   "v4": "",
+   "codificacao": "I1I1",
+   "qtd": {
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "IANN",
+   "estrutura": null,
+   "v1": "N",
+   "v2": "N",
+   "v3": "",
+   "v4": "",
+   "codificacao": "NN",
+   "qtd": {
+    "alca10": 2
+   }
+  },
+  {
+   "chave": "ITA3030",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 30,
+   "v3": "",
+   "v4": "",
+   "codificacao": "I0I0",
+   "qtd": {
+    "CN13": 1,
+    "alca35": 2
+   }
+  },
+  {
+   "chave": "ITA3050",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 50,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D0D0",
+   "qtd": {
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITA3070",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 70,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D0D0",
+   "qtd": {
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA30120",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 120,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D0D0",
+   "qtd": {
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA30N",
+   "estrutura": null,
+   "v1": 30,
+   "v2": "N",
+   "v3": "",
+   "v4": "",
+   "codificacao": "I0N",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca35": 1
+   }
+  },
+  {
+   "chave": "ITA5030",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 30,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D0D0",
+   "qtd": {
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITA5050",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 50,
+   "v3": "",
+   "v4": "",
+   "codificacao": "I0I0",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 2
+   }
+  },
+  {
+   "chave": "ITA5070",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 70,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D0D0",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA50120",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 120,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D0D0",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA50N",
+   "estrutura": null,
+   "v1": 50,
+   "v2": "N",
+   "v3": "",
+   "v4": "",
+   "codificacao": "I0N",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITA7030",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 30,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D0D0",
+   "qtd": {
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA7050",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 50,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D0D0",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA7070",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 70,
+   "v3": "",
+   "v4": "",
+   "codificacao": "I0I0",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA70120",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 120,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D0D0",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA70N",
+   "estrutura": null,
+   "v1": 70,
+   "v2": "N",
+   "v3": "",
+   "v4": "",
+   "codificacao": "I0N",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA12030",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 30,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D0D0",
+   "qtd": {
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA12050",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 50,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D0D0",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA12070",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 70,
+   "v3": "",
+   "v4": "",
+   "codificacao": "D0D0",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA120120",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 120,
+   "v3": "",
+   "v4": "",
+   "codificacao": "I0I0",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA120N",
+   "estrutura": null,
+   "v1": 120,
+   "v2": "N",
+   "v3": "",
+   "v4": "",
+   "codificacao": "I0N",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITAN30",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 30,
+   "v3": "",
+   "v4": "",
+   "codificacao": "NI0",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca35": 1
+   }
+  },
+  {
+   "chave": "ITAN50",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 50,
+   "v3": "",
+   "v4": "",
+   "codificacao": "NI0",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITAN70",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 70,
+   "v3": "",
+   "v4": "",
+   "codificacao": "NI0",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITAN120",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 120,
+   "v3": "",
+   "v4": "",
+   "codificacao": "NI0",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IA.IF303131",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 31,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I0I1I1",
+   "qtd": {
+    "CN13": 1,
+    "alca35": 3
+   }
+  },
+  {
+   "chave": "IA.IF305151",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 51,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D0I1I1",
+   "qtd": {
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 2
+   }
+  },
+  {
+   "chave": "IA.IF307171",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 71,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D0I1I1",
+   "qtd": {
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "IA.IF30121121",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 121,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D0I1I1",
+   "qtd": {
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "IA.IF30NN",
+   "estrutura": null,
+   "v1": 30,
+   "v2": "N",
+   "v3": "N",
+   "v4": "",
+   "codificacao": "I0NN",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 2,
+    "alca35": 1
+   }
+  },
+  {
+   "chave": "IA.IF313130",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 31,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "I1I1I0",
+   "qtd": {
+    "CN13": 1,
+    "alca35": 3
+   }
+  },
+  {
+   "chave": "IA.IF313150",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 31,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "I1I1D0",
+   "qtd": {
+    "CN13": 1,
+    "alca35": 2,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "IA.IF313170",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 31,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "I1I1D0",
+   "qtd": {
+    "CN10": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IA.IF3131120",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 31,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "I1I1D0",
+   "qtd": {
+    "CN10": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IA.IF3131N",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 31,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "I1I1N",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca35": 2
+   }
+  },
+  {
+   "chave": "IA.IF503131",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 31,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D0I1I1",
+   "qtd": {
+    "CN13": 1,
+    "alca35": 2,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "IA.IF505151",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 51,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I0I1I1",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 3
+   }
+  },
+  {
+   "chave": "IA.IF507171",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 71,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D0I1I1",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "IA.IF50121121",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 121,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D0I1I1",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "IA.IF50NN",
+   "estrutura": null,
+   "v1": 50,
+   "v2": "N",
+   "v3": "N",
+   "v4": "",
+   "codificacao": "I0NN",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 2,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "IA.IF515130",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 51,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "I1I1D0",
+   "qtd": {
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 2
+   }
+  },
+  {
+   "chave": "IA.IF515150",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 51,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "I1I1I0",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 3
+   }
+  },
+  {
+   "chave": "IA.IF515170",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 51,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "I1I1D0",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IA.IF5151120",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 51,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "I1I1D0",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IA.IF5151N",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 51,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "I1I1N",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca50": 2
+   }
+  },
+  {
+   "chave": "IA.IF703131",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 31,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D0I1I1",
+   "qtd": {
+    "CN10": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IA.IF705151",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 51,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D0I1I1",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IA.IF707171",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 71,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I0I1I1",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "IA.IF70121121",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 121,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D0I1I1",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "IA.IF70NN",
+   "estrutura": null,
+   "v1": 70,
+   "v2": "N",
+   "v3": "N",
+   "v4": "",
+   "codificacao": "I0NN",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IA.IF717130",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 71,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "I1I1D0",
+   "qtd": {
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "IA.IF717150",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 71,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "I1I1D0",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "IA.IF717170",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 71,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "I1I1I0",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "IA.IF7171120",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 71,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "I1I1D0",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "IA.IF7171N",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 71,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "I1I1N",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "IA.IF1203131",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 31,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D0I1I1",
+   "qtd": {
+    "CN10": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IA.IF1205151",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 51,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D0I1I1",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IA.IF1207171",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 71,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D0I1I1",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "IA.IF120121121",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 121,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I0I1I1",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "IA.IF120NN",
+   "estrutura": null,
+   "v1": 120,
+   "v2": "N",
+   "v3": "N",
+   "v4": "",
+   "codificacao": "I0NN",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IA.IF12112130",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 121,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "I1I1D0",
+   "qtd": {
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "IA.IF12112150",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 121,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "I1I1D0",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "IA.IF12112170",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 121,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "I1I1D0",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "IA.IF121121120",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 121,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "I1I1I0",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "IA.IF121121N",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 121,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "I1I1N",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "IA.IFN3131",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 31,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "NI1I1",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca35": 2
+   }
+  },
+  {
+   "chave": "IA.IFN5151",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 51,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "NI1I1",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca50": 2
+   }
+  },
+  {
+   "chave": "IA.IFN7171",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 71,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "NI1I1",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "IA.IFN121121",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 121,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "NI1I1",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "IA.IFNN30",
+   "estrutura": null,
+   "v1": "N",
+   "v2": "N",
+   "v3": 30,
+   "v4": "",
+   "codificacao": "NNI0",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 2,
+    "alca35": 1
+   }
+  },
+  {
+   "chave": "IA.IFNN50",
+   "estrutura": null,
+   "v1": "N",
+   "v2": "N",
+   "v3": 50,
+   "v4": "",
+   "codificacao": "NNI0",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 2,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "IA.IFNN70",
+   "estrutura": null,
+   "v1": "N",
+   "v2": "N",
+   "v3": 70,
+   "v4": "",
+   "codificacao": "NNI0",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IA.IFNN120",
+   "estrutura": null,
+   "v1": "N",
+   "v2": "N",
+   "v3": 120,
+   "v4": "",
+   "codificacao": "NNI0",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "IA.IFNNN",
+   "estrutura": null,
+   "v1": "N",
+   "v2": "N",
+   "v3": "N",
+   "v4": "",
+   "codificacao": "NNN",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 3
+   }
+  },
+  {
+   "chave": "ID313131",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 31,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I1I1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN13": 1,
+    "alca35": 1,
+    "laco35": 1
+   }
+  },
+  {
+   "chave": "ID315131",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 51,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN13": 1,
+    "alca50": 1,
+    "laco35": 1
+   }
+  },
+  {
+   "chave": "ID317131",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 71,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca70": 1,
+    "laco35": 1
+   }
+  },
+  {
+   "chave": "ID3112131",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 121,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca70": 1,
+    "laco35": 1
+   }
+  },
+  {
+   "chave": "ID513151",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 31,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN13": 1,
+    "alca35": 1,
+    "laco50": 1
+   }
+  },
+  {
+   "chave": "ID515151",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 51,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I1I1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca50": 1,
+    "laco50": 1
+   }
+  },
+  {
+   "chave": "ID517151",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 71,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca70": 1,
+    "laco50": 1
+   }
+  },
+  {
+   "chave": "ID5112151",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 121,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca70": 1,
+    "laco50": 1
+   }
+  },
+  {
+   "chave": "ID713171",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 31,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca35": 1,
+    "laco70": 1
+   }
+  },
+  {
+   "chave": "ID715171",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 51,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca50": 1,
+    "laco70": 1
+   }
+  },
+  {
+   "chave": "ID717171",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 71,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I1I1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "alca70": 1,
+    "laco70": 1
+   }
+  },
+  {
+   "chave": "ID7112171",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 121,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "alca70": 1,
+    "laco70": 1
+   }
+  },
+  {
+   "chave": "ID12131121",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 31,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca35": 1,
+    "laco70": 1
+   }
+  },
+  {
+   "chave": "ID12151121",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 51,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca50": 1,
+    "laco70": 1
+   }
+  },
+  {
+   "chave": "ID12171121",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 71,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "alca70": 1,
+    "laco70": 1
+   }
+  },
+  {
+   "chave": "ID121121121",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 121,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I1I1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "alca70": 1,
+    "laco70": 1
+   }
+  },
+  {
+   "chave": "IDO313131",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 31,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I1I1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN13": 1,
+    "alca35": 1,
+    "laco35": 1
+   }
+  },
+  {
+   "chave": "IDO315131",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 51,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN13": 1,
+    "alca50": 1,
+    "laco35": 1
+   }
+  },
+  {
+   "chave": "IDO317131",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 71,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca70": 1,
+    "laco35": 1
+   }
+  },
+  {
+   "chave": "IDO3112131",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 121,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca70": 1,
+    "laco35": 1
+   }
+  },
+  {
+   "chave": "IDO513151",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 31,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN13": 1,
+    "alca35": 1,
+    "laco50": 1
+   }
+  },
+  {
+   "chave": "IDO515151",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 51,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I1I1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca50": 1,
+    "laco50": 1
+   }
+  },
+  {
+   "chave": "IDO517151",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 71,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca70": 1,
+    "laco50": 1
+   }
+  },
+  {
+   "chave": "IDO5112151",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 121,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca70": 1,
+    "laco50": 1
+   }
+  },
+  {
+   "chave": "IDO713171",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 31,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca35": 1,
+    "laco70": 1
+   }
+  },
+  {
+   "chave": "IDO715171",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 51,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca50": 1,
+    "laco70": 1
+   }
+  },
+  {
+   "chave": "IDO717171",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 71,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I1I1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "alca70": 1,
+    "laco70": 1
+   }
+  },
+  {
+   "chave": "IDO7112171",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 121,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "alca70": 1,
+    "laco70": 1
+   }
+  },
+  {
+   "chave": "IDO12131121",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 31,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca35": 1,
+    "laco70": 1
+   }
+  },
+  {
+   "chave": "IDO12151121",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 51,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca50": 1,
+    "laco70": 1
+   }
+  },
+  {
+   "chave": "IDO12171121",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 71,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "alca70": 1,
+    "laco70": 1
+   }
+  },
+  {
+   "chave": "IDO121121121",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 121,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I1I1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "alca70": 1,
+    "laco70": 1
+   }
+  },
+  {
+   "chave": "IT.IF313031",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 30,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I1I0I1",
+   "qtd": {
+    "CN13": 1,
+    "alca35": 1,
+    "laco35": 1
+   }
+  },
+  {
+   "chave": "IT.IF315031",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 50,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I1D0I1",
+   "qtd": {
+    "CN13": 1,
+    "alca50": 1,
+    "laco35": 1
+   }
+  },
+  {
+   "chave": "IT.IF317031",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 70,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I1D0I1",
+   "qtd": {
+    "CN10": 1,
+    "alca70": 1,
+    "laco35": 1
+   }
+  },
+  {
+   "chave": "IT.IF3112031",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 120,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I1D0I1",
+   "qtd": {
+    "CN10": 1,
+    "alca70": 1,
+    "laco35": 1
+   }
+  },
+  {
+   "chave": "IT.IF31N31",
+   "estrutura": null,
+   "v1": 31,
+   "v2": "N",
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I1NI1",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "laco35": 1
+   }
+  },
+  {
+   "chave": "IT.IF513051",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 30,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I1D0I1",
+   "qtd": {
+    "CN13": 1,
+    "alca35": 1,
+    "laco50": 1
+   }
+  },
+  {
+   "chave": "IT.IF515051",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 50,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I1I0I1",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 1,
+    "laco50": 1
+   }
+  },
+  {
+   "chave": "IT.IF517051",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 70,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I1D0I1",
+   "qtd": {
+    "CN10": 1,
+    "alca70": 1,
+    "laco50": 1
+   }
+  },
+  {
+   "chave": "IT.IF5112051",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 120,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I1D0I1",
+   "qtd": {
+    "CN10": 1,
+    "alca70": 1,
+    "laco50": 1
+   }
+  },
+  {
+   "chave": "IT.IF51N51",
+   "estrutura": null,
+   "v1": 51,
+   "v2": "N",
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I1NI1",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "laco50": 1
+   }
+  },
+  {
+   "chave": "IT.IF713071",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 30,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I1D0I1",
+   "qtd": {
+    "CN10": 1,
+    "alca35": 1,
+    "laco70": 1
+   }
+  },
+  {
+   "chave": "IT.IF715071",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 50,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I1D0I1",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 1,
+    "laco70": 1
+   }
+  },
+  {
+   "chave": "IT.IF717071",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 70,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I1I0I1",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 1,
+    "laco70": 1
+   }
+  },
+  {
+   "chave": "IT.IF7112071",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 120,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I1D0I1",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 1,
+    "laco70": 1
+   }
+  },
+  {
+   "chave": "IT.IF71N71",
+   "estrutura": null,
+   "v1": 71,
+   "v2": "N",
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I1NI1",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "laco70": 1
+   }
+  },
+  {
+   "chave": "IT.IF12130121",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 30,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I1D0I1",
+   "qtd": {
+    "CN10": 1,
+    "alca35": 1,
+    "laco70": 1
+   }
+  },
+  {
+   "chave": "IT.IF12150121",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 50,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I1D0I1",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 1,
+    "laco70": 1
+   }
+  },
+  {
+   "chave": "IT.IF12170121",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 70,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I1D0I1",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 1,
+    "laco70": 1
+   }
+  },
+  {
+   "chave": "IT.IF121120121",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 120,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I1I0I1",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 1,
+    "laco70": 1
+   }
+  },
+  {
+   "chave": "IT.IF121N121",
+   "estrutura": null,
+   "v1": 121,
+   "v2": "N",
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I1NI1",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "laco70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF303030",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 30,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "I0I0I0",
+   "qtd": {
+    "CN13": 2,
+    "alca35": 3
+   }
+  },
+  {
+   "chave": "ITA.IF303050",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 30,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "I0I0D0",
+   "qtd": {
+    "CN13": 2,
+    "alca35": 2,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITA.IF303070",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 30,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "I0I0D0",
+   "qtd": {
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF3030120",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 30,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "I0I0D0",
+   "qtd": {
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF3030N",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 30,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "I0I0N",
+   "qtd": {
+    "CN10": 1,
+    "CN13": 1,
+    "alca10": 1,
+    "alca35": 2
+   }
+  },
+  {
+   "chave": "ITA.IF305030",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 50,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "I0D0I0",
+   "qtd": {
+    "CN13": 2,
+    "alca35": 2,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITA.IF305050",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 50,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "D0I0I0",
+   "qtd": {
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 2
+   }
+  },
+  {
+   "chave": "ITA.IF305070",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 50,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "D0D0D0",
+   "qtd": {
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF3050120",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 50,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "D0D0D0",
+   "qtd": {
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF3050N",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 50,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "D0D0N",
+   "qtd": {
+    "CN10": 1,
+    "CN13": 1,
+    "alca10": 1,
+    "alca35": 1,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITA.IF307030",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 70,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "I0D0I0",
+   "qtd": {
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF307050",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 70,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "D0D0D0",
+   "qtd": {
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF307070",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 70,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "D0I0I0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF3070120",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 70,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "D0D0D0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF3070N",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 70,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "D0D0N",
+   "qtd": {
+    "CN10": 2,
+    "alca10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF3012030",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 120,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "I0D0I0",
+   "qtd": {
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF3012050",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 120,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "D0D0D0",
+   "qtd": {
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF3012070",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 120,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "D0D0D0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF30120120",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 120,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "D0I0I0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF30120N",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 120,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "D0D0N",
+   "qtd": {
+    "CN10": 2,
+    "alca10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF30N30",
+   "estrutura": null,
+   "v1": 30,
+   "v2": "N",
+   "v3": 30,
+   "v4": "",
+   "codificacao": "I0NI0",
+   "qtd": {
+    "CN10": 1,
+    "CN13": 1,
+    "alca10": 1,
+    "alca35": 2
+   }
+  },
+  {
+   "chave": "ITA.IF30N50",
+   "estrutura": null,
+   "v1": 30,
+   "v2": "N",
+   "v3": 50,
+   "v4": "",
+   "codificacao": "D0ND0",
+   "qtd": {
+    "CN10": 1,
+    "CN13": 1,
+    "alca10": 1,
+    "alca35": 1,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITA.IF30N70",
+   "estrutura": null,
+   "v1": 30,
+   "v2": "N",
+   "v3": 70,
+   "v4": "",
+   "codificacao": "D0ND0",
+   "qtd": {
+    "CN10": 2,
+    "alca10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF30N120",
+   "estrutura": null,
+   "v1": 30,
+   "v2": "N",
+   "v3": 120,
+   "v4": "",
+   "codificacao": "D0ND0",
+   "qtd": {
+    "CN10": 2,
+    "alca10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF30NN",
+   "estrutura": null,
+   "v1": 30,
+   "v2": "N",
+   "v3": "N",
+   "v4": "",
+   "codificacao": "I0NN",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 2,
+    "alca35": 1
+   }
+  },
+  {
+   "chave": "ITA.IF503030",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 30,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "D0I0I0",
+   "qtd": {
+    "CN13": 2,
+    "alca35": 2,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITA.IF503050",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 30,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "I0D0I0",
+   "qtd": {
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 2
+   }
+  },
+  {
+   "chave": "ITA.IF503070",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 30,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "D0D0D0",
+   "qtd": {
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF5030120",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 30,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "D0D0D0",
+   "qtd": {
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF5030N",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 30,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "D0D0N",
+   "qtd": {
+    "CN10": 1,
+    "CN13": 1,
+    "alca10": 1,
+    "alca35": 1,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITA.IF505030",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 50,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "I0I0D0",
+   "qtd": {
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 2
+   }
+  },
+  {
+   "chave": "ITA.IF505050",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 50,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "I0I0I0",
+   "qtd": {
+    "CN10": 2,
+    "alca50": 3
+   }
+  },
+  {
+   "chave": "ITA.IF505070",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 50,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "I0I0D0",
+   "qtd": {
+    "CN10": 2,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF5050120",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 50,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "I0I0D0",
+   "qtd": {
+    "CN10": 2,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF5050N",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 50,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "I0I0N",
+   "qtd": {
+    "CN10": 2,
+    "alca10": 1,
+    "alca50": 2
+   }
+  },
+  {
+   "chave": "ITA.IF507030",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 70,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "D0D0D0",
+   "qtd": {
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF507050",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 70,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "I0D0I0",
+   "qtd": {
+    "CN10": 2,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF507070",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 70,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "D0I0I0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF5070120",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 70,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "D0D0D0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF5070N",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 70,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "D0D0N",
+   "qtd": {
+    "CN10": 2,
+    "alca10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF5012030",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 120,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "D0D0D0",
+   "qtd": {
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF5012050",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 120,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "I0D0I0",
+   "qtd": {
+    "CN10": 2,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF5012070",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 120,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "D0D0D0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF50120120",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 120,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "D0I0I0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF50120N",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 120,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "D0D0N",
+   "qtd": {
+    "CN10": 2,
+    "alca10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF50N30",
+   "estrutura": null,
+   "v1": 50,
+   "v2": "N",
+   "v3": 30,
+   "v4": "",
+   "codificacao": "D0ND0",
+   "qtd": {
+    "CN10": 1,
+    "CN13": 1,
+    "alca10": 1,
+    "alca35": 1,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITA.IF50N50",
+   "estrutura": null,
+   "v1": 50,
+   "v2": "N",
+   "v3": 50,
+   "v4": "",
+   "codificacao": "I0NI0",
+   "qtd": {
+    "CN10": 2,
+    "alca10": 1,
+    "alca50": 2
+   }
+  },
+  {
+   "chave": "ITA.IF50N70",
+   "estrutura": null,
+   "v1": 50,
+   "v2": "N",
+   "v3": 70,
+   "v4": "",
+   "codificacao": "D0ND0",
+   "qtd": {
+    "CN10": 2,
+    "alca10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF50N120",
+   "estrutura": null,
+   "v1": 50,
+   "v2": "N",
+   "v3": 120,
+   "v4": "",
+   "codificacao": "D0ND0",
+   "qtd": {
+    "CN10": 2,
+    "alca10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF50NN",
+   "estrutura": null,
+   "v1": 50,
+   "v2": "N",
+   "v3": "N",
+   "v4": "",
+   "codificacao": "I0NN",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 2,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITA.IF703030",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 30,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "D0I0I0",
+   "qtd": {
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF703050",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 30,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "D0D0D0",
+   "qtd": {
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF703070",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 30,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "I0D0I0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF7030120",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 30,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "D0D0D0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF7030N",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 30,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "D0D0N",
+   "qtd": {
+    "CN10": 2,
+    "alca10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF705030",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 50,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "D0D0D0",
+   "qtd": {
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF705050",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 50,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "D0I0I0",
+   "qtd": {
+    "CN10": 2,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF705070",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 50,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "I0D0I0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF7050120",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 50,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "D0D0D0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF7050N",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 50,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "D0D0N",
+   "qtd": {
+    "CN10": 2,
+    "alca10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF707030",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 70,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "I0I0D0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF707050",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 70,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "I0I0D0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF707070",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 70,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "I0I0I0",
+   "qtd": {
+    "CN6": 2,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITA.IF7070120",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 70,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "I0I0D0",
+   "qtd": {
+    "CN6": 2,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITA.IF7070N",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 70,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "I0I0N",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF7012030",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 120,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "D0D0D0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF7012050",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 120,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "D0D0D0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF7012070",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 120,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "I0D0I0",
+   "qtd": {
+    "CN6": 2,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITA.IF70120120",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 120,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "D0I0I0",
+   "qtd": {
+    "CN6": 2,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITA.IF70120N",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 120,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "D0D0N",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF70N30",
+   "estrutura": null,
+   "v1": 70,
+   "v2": "N",
+   "v3": 30,
+   "v4": "",
+   "codificacao": "D0ND0",
+   "qtd": {
+    "CN10": 2,
+    "alca10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF70N50",
+   "estrutura": null,
+   "v1": 70,
+   "v2": "N",
+   "v3": 50,
+   "v4": "",
+   "codificacao": "D0ND0",
+   "qtd": {
+    "CN10": 2,
+    "alca10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF70N70",
+   "estrutura": null,
+   "v1": 70,
+   "v2": "N",
+   "v3": 70,
+   "v4": "",
+   "codificacao": "I0NI0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF70N120",
+   "estrutura": null,
+   "v1": 70,
+   "v2": "N",
+   "v3": 120,
+   "v4": "",
+   "codificacao": "D0ND0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF70NN",
+   "estrutura": null,
+   "v1": 70,
+   "v2": "N",
+   "v3": "N",
+   "v4": "",
+   "codificacao": "I0NN",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF1203030",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 30,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "D0I0I0",
+   "qtd": {
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF1203050",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 30,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "D0D0D0",
+   "qtd": {
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF1203070",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 30,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "D0D0D0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF12030120",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 30,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "I0D0I0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF12030N",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 30,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "D0D0N",
+   "qtd": {
+    "CN10": 2,
+    "alca10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF1205030",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 50,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "D0D0D0",
+   "qtd": {
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF1205050",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 50,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "D0I0I0",
+   "qtd": {
+    "CN10": 2,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF1205070",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 50,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "D0D0D0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF12050120",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 50,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "I0D0I0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF12050N",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 50,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "D0D0N",
+   "qtd": {
+    "CN10": 2,
+    "alca10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF1207030",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 70,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "D0D0D0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF1207050",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 70,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "D0D0D0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF1207070",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 70,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "D0I0I0",
+   "qtd": {
+    "CN6": 2,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITA.IF12070120",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 70,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "I0D0I0",
+   "qtd": {
+    "CN6": 2,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITA.IF12070N",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 70,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "D0D0N",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF12012030",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 120,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "I0I0D0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF12012050",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 120,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "I0I0D0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF12012070",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 120,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "I0I0D0",
+   "qtd": {
+    "CN6": 2,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITA.IF120120120",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 120,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "I0I0I0",
+   "qtd": {
+    "CN6": 2,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITA.IF120120N",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 120,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "I0I0N",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF120N30",
+   "estrutura": null,
+   "v1": 120,
+   "v2": "N",
+   "v3": 30,
+   "v4": "",
+   "codificacao": "D0ND0",
+   "qtd": {
+    "CN10": 2,
+    "alca10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF120N50",
+   "estrutura": null,
+   "v1": 120,
+   "v2": "N",
+   "v3": 50,
+   "v4": "",
+   "codificacao": "D0ND0",
+   "qtd": {
+    "CN10": 2,
+    "alca10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IF120N70",
+   "estrutura": null,
+   "v1": 120,
+   "v2": "N",
+   "v3": 70,
+   "v4": "",
+   "codificacao": "D0ND0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF120N120",
+   "estrutura": null,
+   "v1": 120,
+   "v2": "N",
+   "v3": 120,
+   "v4": "",
+   "codificacao": "I0NI0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IF120NN",
+   "estrutura": null,
+   "v1": 120,
+   "v2": "N",
+   "v3": "N",
+   "v4": "",
+   "codificacao": "I0NN",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IFN3030",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 30,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "NI0I0",
+   "qtd": {
+    "CN10": 1,
+    "CN13": 1,
+    "alca10": 1,
+    "alca35": 2
+   }
+  },
+  {
+   "chave": "ITA.IFN3050",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 30,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "ND0D0",
+   "qtd": {
+    "CN10": 1,
+    "CN13": 1,
+    "alca10": 1,
+    "alca35": 1,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITA.IFN3070",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 30,
+   "v3": 70,
+   "v4": null,
+   "codificacao": "ND0D0",
+   "qtd": {
+    "CN10": 2,
+    "alca10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IFN30120",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 30,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "ND0D0",
+   "qtd": {
+    "CN10": 2,
+    "alca10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IFN30N",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 30,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "NI0N",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 2,
+    "alca35": 1
+   }
+  },
+  {
+   "chave": "ITA.IFN5030",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 50,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "ND0D0",
+   "qtd": {
+    "CN10": 1,
+    "CN13": 1,
+    "alca10": 1,
+    "alca35": 1,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITA.IFN5050",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 50,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "NI0I0",
+   "qtd": {
+    "CN10": 2,
+    "alca10": 1,
+    "alca50": 2
+   }
+  },
+  {
+   "chave": "ITA.IFN5070",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 50,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "ND0D0",
+   "qtd": {
+    "CN10": 2,
+    "alca10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IFN50120",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 50,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "ND0D0",
+   "qtd": {
+    "CN10": 2,
+    "alca10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IFN50N",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 50,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "NI0N",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 2,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITA.IFN7030",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 70,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "ND0D0",
+   "qtd": {
+    "CN10": 2,
+    "alca10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IFN7050",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 70,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "ND0D0",
+   "qtd": {
+    "CN10": 2,
+    "alca10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IFN7070",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 70,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "NI0I0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IFN70120",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 70,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "ND0D0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IFN70N",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 70,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "NI0N",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IFN12030",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 120,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "ND0D0",
+   "qtd": {
+    "CN10": 2,
+    "alca10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IFN12050",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 120,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "ND0D0",
+   "qtd": {
+    "CN10": 2,
+    "alca10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IFN12070",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 120,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "ND0D0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IFN120120",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 120,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "NI0I0",
+   "qtd": {
+    "CN6": 1,
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITA.IFN120N",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 120,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "NI0N",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IFNN30",
+   "estrutura": null,
+   "v1": "N",
+   "v2": "N",
+   "v3": 30,
+   "v4": "",
+   "codificacao": "NNI0",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 2,
+    "alca35": 1
+   }
+  },
+  {
+   "chave": "ITA.IFNN50",
+   "estrutura": null,
+   "v1": "N",
+   "v2": "N",
+   "v3": 50,
+   "v4": "",
+   "codificacao": "NNI0",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 2,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITA.IFNN70",
+   "estrutura": null,
+   "v1": "N",
+   "v2": "N",
+   "v3": 70,
+   "v4": "",
+   "codificacao": "NNI0",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IFNN120",
+   "estrutura": null,
+   "v1": "N",
+   "v2": "N",
+   "v3": 120,
+   "v4": "",
+   "codificacao": "NNI0",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITA.IFNNN",
+   "estrutura": null,
+   "v1": "N",
+   "v2": "N",
+   "v3": "N",
+   "v4": "",
+   "codificacao": "NNN",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.0303131",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 31,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I0I1I1",
+   "qtd": {
+    "CN13": 1,
+    "alca35": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.0305151",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 51,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D0I1I1",
+   "qtd": {
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.0307171",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 71,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D0I1I1",
+   "qtd": {
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.030121121",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 121,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D0I1I1",
+   "qtd": {
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.0313031",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 30,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I1I0I1",
+   "qtd": {
+    "CN13": 1,
+    "alca35": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.0313130",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 31,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "I1I1I0",
+   "qtd": {
+    "CN13": 1,
+    "alca35": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.0313150",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 31,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "I1I1D0",
+   "qtd": {
+    "CN13": 1,
+    "alca35": 2,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.0313170",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 31,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "I1I1D0",
+   "qtd": {
+    "CN10": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.03131120",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 31,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "I1I1D0",
+   "qtd": {
+    "CN10": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.03131N",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 31,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "I1I1N",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca35": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.0315031",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 50,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I1D0I1",
+   "qtd": {
+    "CN13": 1,
+    "alca35": 2,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.0317031",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 70,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I1D0I1",
+   "qtd": {
+    "CN10": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.03112031",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 120,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I1D0I1",
+   "qtd": {
+    "CN10": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.031N31",
+   "estrutura": null,
+   "v1": 31,
+   "v2": "N",
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I1NI1",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca35": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.0503131",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 31,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D0I1I1",
+   "qtd": {
+    "CN13": 1,
+    "alca35": 2,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.0505151",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 51,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I0I1I1",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.0507171",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 71,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D0I1I1",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.050121121",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 121,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D0I1I1",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.0513051",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 30,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I1D0I1",
+   "qtd": {
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.0515051",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 50,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I1I0I1",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.0515130",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 51,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "I1I1D0",
+   "qtd": {
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.0515150",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 51,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "I1I1I0",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.0515170",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 51,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "I1I1D0",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.05151120",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 51,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "I1I1D0",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.05151N",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 51,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "I1I1N",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca50": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.0517051",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 70,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I1D0I1",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.05112051",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 120,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I1D0I1",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.051N51",
+   "estrutura": null,
+   "v1": 51,
+   "v2": "N",
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I1NI1",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca50": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.0703131",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 31,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D0I1I1",
+   "qtd": {
+    "CN10": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.0705151",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 51,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D0I1I1",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.0707171",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 71,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I0I1I1",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.070121121",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 121,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D0I1I1",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.0713071",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 30,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I1D0I1",
+   "qtd": {
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.0715071",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 50,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I1D0I1",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.0717071",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 70,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I1I0I1",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.0717130",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 71,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "I1I1D0",
+   "qtd": {
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.0717150",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 71,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "I1I1D0",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.0717170",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 71,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "I1I1I0",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.07171120",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 71,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "I1I1D0",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.07171N",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 71,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "I1I1N",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.07112071",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 120,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I1D0I1",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.071N71",
+   "estrutura": null,
+   "v1": 71,
+   "v2": "N",
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I1NI1",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.01203131",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 31,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D0I1I1",
+   "qtd": {
+    "CN10": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.01205151",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 51,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D0I1I1",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.01207171",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 71,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D0I1I1",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.0120121121",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 121,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I0I1I1",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.012130121",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 30,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I1D0I1",
+   "qtd": {
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.012150121",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 50,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I1D0I1",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.012170121",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 70,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I1D0I1",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.0121120121",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 120,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I1I0I1",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.012112130",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 121,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "I1I1D0",
+   "qtd": {
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.012112150",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 121,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "I1I1D0",
+   "qtd": {
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.012112170",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 121,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "I1I1D0",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.0121121120",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 121,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "I1I1I0",
+   "qtd": {
+    "CN6": 1,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.0121121N",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 121,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "I1I1N",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.0121N121",
+   "estrutura": null,
+   "v1": 121,
+   "v2": "N",
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I1NI1",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.0N3131",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 31,
+   "v3": 31,
+   "v4": null,
+   "codificacao": "NI1I1",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca35": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.0N5151",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 51,
+   "v3": 51,
+   "v4": null,
+   "codificacao": "NI1I1",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca50": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.0N7171",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 71,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "NI1I1",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.0N121121",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 121,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "NI1I1",
+   "qtd": {
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.1303151",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 31,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I0I1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN13": 2,
+    "alca35": 2,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1303171",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 31,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I0I1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.13031121",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 31,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I0I1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1305131",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 51,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I0D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN13": 2,
+    "alca35": 2,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1305171",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 51,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D0D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.13051121",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 51,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D0D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1307131",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 71,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I0D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1307151",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 71,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D0D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.13071121",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 71,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D0D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.13012131",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 121,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I0D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.13012151",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 121,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D0D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.13012171",
+   "estrutura": null,
+   "v1": 30,
+   "v2": 121,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D0D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.1313051",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 30,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I1I0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN13": 2,
+    "alca35": 2,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1313071",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 30,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I1I0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.13130121",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 30,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I1I0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1313131",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 31,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I1I1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN13": 1,
+    "alca35": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.1313151",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 31,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I1I1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN13": 1,
+    "alca35": 2,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1313171",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 31,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I1I1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.13131121",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 31,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I1I1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1315051",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 50,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D1I0I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.1315071",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 50,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D1D0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.13150121",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 50,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D1D0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1315130",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 51,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "I1D1I0",
+   "qtd": {
+    "perf120": 3,
+    "CN13": 2,
+    "alca35": 2,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1315131",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 51,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN13": 1,
+    "alca35": 2,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1315150",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 51,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "D1I1I0",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.1315151",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 51,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D1I1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.1315170",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 51,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "D1D1D0",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.13151120",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 51,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "D1D1D0",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.13151N",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 51,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "D1D1N",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca10": 1,
+    "alca35": 1,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1317051",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 70,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D1D0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1317071",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 70,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D1I0I1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.13170121",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 70,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D1D0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.1317130",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 71,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "I1D1I0",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1317131",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 71,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1317150",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 71,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "D1D1D0",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1317170",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 71,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "D1I1I0",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.1317171",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 71,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D1I1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.13171120",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 71,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "D1D1D0",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.13171N",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 71,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "D1D1N",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.13112051",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 120,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D1D0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.13112071",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 120,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D1D0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.131120121",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 120,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D1I0I1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.13112130",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 121,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "I1D1I0",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.13112131",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 121,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.13112150",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 121,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "D1D1D0",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.13112170",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 121,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "D1D1D0",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.131121120",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 121,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "D1I1I0",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.131121121",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 121,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D1I1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.131121N",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 121,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "D1D1N",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.131N51",
+   "estrutura": null,
+   "v1": 31,
+   "v2": "N",
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D1ND1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca10": 1,
+    "alca35": 1,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.131N71",
+   "estrutura": null,
+   "v1": 31,
+   "v2": "N",
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D1ND1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.131N121",
+   "estrutura": null,
+   "v1": 31,
+   "v2": "N",
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D1ND1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1503151",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 31,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I0D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.1503171",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 31,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D0D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.15031121",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 31,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D0D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1505131",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 51,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I0I1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.1505171",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 51,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I0I1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.15051121",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 51,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I0I1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1507131",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 71,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D0D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1507151",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 71,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I0D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.15071121",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 71,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D0D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.15012131",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 121,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D0D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.15012151",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 121,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I0D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.15012171",
+   "estrutura": null,
+   "v1": 50,
+   "v2": 121,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D0D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.1513031",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 30,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D1I0I1",
+   "qtd": {
+    "perf120": 3,
+    "CN13": 2,
+    "alca35": 2,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1513071",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 30,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D1D0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.15130121",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 30,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D1D0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1513130",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 31,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "D1I1I0",
+   "qtd": {
+    "perf120": 3,
+    "CN13": 2,
+    "alca35": 2,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1513131",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 31,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D1I1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN13": 1,
+    "alca35": 2,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1513150",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 31,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "I1D1I0",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.1513151",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 31,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.1513170",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 31,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "D1D1D0",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.15131120",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 31,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "D1D1D0",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.15131N",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 31,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "D1D1N",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca10": 1,
+    "alca35": 1,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1515031",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 50,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I1I0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.1515071",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 50,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I1I0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.15150121",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 50,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I1I0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1515131",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 51,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I1I1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.1515151",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 51,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I1I1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca50": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.1515171",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 51,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I1I1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.15151121",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 51,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I1I1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1517031",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 70,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D1D0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1517071",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 70,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D1I0I1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.15170121",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 70,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D1D0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.1517130",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 71,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "D1D1D0",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1517150",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 71,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "I1D1I0",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1517151",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 71,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1517170",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 71,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "D1I1I0",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.1517171",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 71,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D1I1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.15171120",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 71,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "D1D1D0",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.15171N",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 71,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "D1D1N",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.15112031",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 120,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D1D0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.15112071",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 120,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D1D0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.151120121",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 120,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D1I0I1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.15112130",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 121,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "D1D1D0",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.15112150",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 121,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "I1D1I0",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.15112151",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 121,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.15112170",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 121,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "D1D1D0",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.151121120",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 121,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "D1I1I0",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.151121121",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 121,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D1I1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.151121N",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 121,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "D1D1N",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.151N31",
+   "estrutura": null,
+   "v1": 51,
+   "v2": "N",
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D1ND1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca10": 1,
+    "alca35": 1,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.151N71",
+   "estrutura": null,
+   "v1": 51,
+   "v2": "N",
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D1ND1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.151N121",
+   "estrutura": null,
+   "v1": 51,
+   "v2": "N",
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D1ND1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1703151",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 31,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D0D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1703171",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 31,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I0D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.17031121",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 31,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D0D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.1705131",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 51,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D0D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1705171",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 51,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I0D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.17051121",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 51,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D0D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.1707131",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 71,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I0I1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.1707151",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 71,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I0I1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.17071121",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 71,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I0I1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 2,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.17012131",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 121,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D0D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.17012151",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 121,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D0D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.17012171",
+   "estrutura": null,
+   "v1": 70,
+   "v2": 121,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I0D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 2,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.1713031",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 30,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D1I0I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1713051",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 30,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D1D0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.17130121",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 30,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D1D0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.1713130",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 31,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "D1I1I0",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1713131",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 31,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D1I1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1713150",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 31,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "D1D1D0",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1713170",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 31,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "I1D1I0",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.1713171",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 31,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.17131120",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 31,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "D1D1D0",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.17131N",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 31,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "D1D1N",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1715031",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 50,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D1D0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1715051",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 50,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D1I0I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.17150121",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 50,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D1D0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.1715130",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 51,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "D1D1D0",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1715150",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 51,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "D1I1I0",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1715151",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 51,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D1I1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1715170",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 51,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "I1D1I0",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.1715171",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 51,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.17151120",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 51,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "D1D1D0",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.17151N",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 51,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "D1D1N",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1717031",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 70,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I1I0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.1717051",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 70,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I1I0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.17170121",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 70,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I1I0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 2,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.1717131",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 71,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I1I1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.1717151",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 71,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I1I1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.1717171",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 71,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I1I1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.17171121",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 71,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I1I1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.17112031",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 120,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D1D0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.17112051",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 120,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D1D0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.171120121",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 120,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D1I0I1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 2,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.17112130",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 121,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "D1D1D0",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.17112150",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 121,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "D1D1D0",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.17112170",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 121,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "I1D1I0",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 2,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.17112171",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 121,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.171121120",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 121,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "D1I1I0",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 2,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.171121121",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 121,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D1I1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.171121N",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 121,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "D1D1N",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.171N31",
+   "estrutura": null,
+   "v1": 71,
+   "v2": "N",
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D1ND1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.171N51",
+   "estrutura": null,
+   "v1": 71,
+   "v2": "N",
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D1ND1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.171N121",
+   "estrutura": null,
+   "v1": 71,
+   "v2": "N",
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D1ND1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.11203151",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 31,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D0D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.11203171",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 31,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D0D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.112031121",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 31,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I0D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.11205131",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 51,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D0D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.11205171",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 51,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D0D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.112051121",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 51,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I0D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.11207131",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 71,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D0D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.11207151",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 71,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D0D1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.112071121",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 71,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I0D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 2,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.112012131",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 121,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I0I1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.112012151",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 121,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I0I1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.112012171",
+   "estrutura": null,
+   "v1": 120,
+   "v2": 121,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I0I1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 2,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.11213031",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 30,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D1I0I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.11213051",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 30,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D1D0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.11213071",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 30,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D1D0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.11213130",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 31,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "D1I1I0",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.11213131",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 31,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D1I1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca35": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.11213150",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 31,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "D1D1D0",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.11213170",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 31,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "D1D1D0",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.112131120",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 31,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "I1D1I0",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.112131121",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 31,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.112131N",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 31,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "D1D1N",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.11215031",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 50,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D1D0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.11215051",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 50,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D1I0I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.11215071",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 50,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D1D0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.11215130",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 51,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "D1D1D0",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.11215150",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 51,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "D1I1I0",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.11215151",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 51,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D1I1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca50": 2,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.11215170",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 51,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "D1D1D0",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.112151120",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 51,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "I1D1I0",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.112151121",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 51,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.112151N",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 51,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "D1D1N",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.11217031",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 70,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D1D0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.11217051",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 70,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D1D0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.11217071",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 70,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D1I0I1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 2,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.11217130",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 71,
+   "v3": 30,
+   "v4": "",
+   "codificacao": "D1D1D0",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.11217150",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 71,
+   "v3": 50,
+   "v4": "",
+   "codificacao": "D1D1D0",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.11217170",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 71,
+   "v3": 70,
+   "v4": "",
+   "codificacao": "D1I1I0",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 2,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.11217171",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 71,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D1I1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.112171120",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 71,
+   "v3": 120,
+   "v4": "",
+   "codificacao": "I1D1I0",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 2,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.112171121",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 71,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I1D1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.112171N",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 71,
+   "v3": "N",
+   "v4": "",
+   "codificacao": "D1D1N",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.112112031",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 120,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I1I0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.112112051",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 120,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I1I0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.112112071",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 120,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I1I0D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 2,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.112112131",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 121,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "I1I1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.112112151",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 121,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "I1I1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.112112171",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 121,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "I1I1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.1121121121",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 121,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "I1I1I1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "alca70": 3
+   }
+  },
+  {
+   "chave": "ITF.IF.1121N31",
+   "estrutura": null,
+   "v1": 121,
+   "v2": "N",
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D1ND1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1121N51",
+   "estrutura": null,
+   "v1": 121,
+   "v2": "N",
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D1ND1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1121N71",
+   "estrutura": null,
+   "v1": 121,
+   "v2": "N",
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D1ND1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.1N3151",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 31,
+   "v3": 51,
+   "v4": null,
+   "codificacao": "ND1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca10": 1,
+    "alca35": 1,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1N3171",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 31,
+   "v3": 71,
+   "v4": null,
+   "codificacao": "ND1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1N31121",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 31,
+   "v3": 121,
+   "v4": null,
+   "codificacao": "ND1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1N5131",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 51,
+   "v3": 31,
+   "v4": null,
+   "codificacao": "ND1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 1,
+    "CN13": 1,
+    "alca10": 1,
+    "alca35": 1,
+    "alca50": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1N5171",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 51,
+   "v3": 71,
+   "v4": null,
+   "codificacao": "ND1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1N51121",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 51,
+   "v3": 121,
+   "v4": null,
+   "codificacao": "ND1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1N7131",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 71,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "ND1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1N7151",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 71,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "ND1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1N71121",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 71,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "ND1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.1N12131",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 121,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "ND1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca10": 1,
+    "alca35": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1N12151",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 121,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "ND1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN10": 2,
+    "alca10": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.1N12171",
+   "estrutura": null,
+   "v1": "N",
+   "v2": 121,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "ND1D1",
+   "qtd": {
+    "perf120": 3,
+    "CN6": 1,
+    "CN10": 1,
+    "alca10": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.2315171",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 51,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D1D1D1",
+   "qtd": {
+    "perf120": 6,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.23151121",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 51,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D1D1D1",
+   "qtd": {
+    "perf120": 6,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.2317151",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 71,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D1D1D1",
+   "qtd": {
+    "perf120": 6,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.23171121",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 71,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D1D1D1",
+   "qtd": {
+    "perf120": 6,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.23112151",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 121,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D1D1D1",
+   "qtd": {
+    "perf120": 6,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.23112171",
+   "estrutura": null,
+   "v1": 31,
+   "v2": 121,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D1D1D1",
+   "qtd": {
+    "perf120": 6,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.2513171",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 31,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D1D1D1",
+   "qtd": {
+    "perf120": 6,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.25131121",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 31,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D1D1D1",
+   "qtd": {
+    "perf120": 6,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.2517131",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 71,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D1D1D1",
+   "qtd": {
+    "perf120": 6,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.25171121",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 71,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D1D1D1",
+   "qtd": {
+    "perf120": 6,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.25112131",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 121,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D1D1D1",
+   "qtd": {
+    "perf120": 6,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.25112171",
+   "estrutura": null,
+   "v1": 51,
+   "v2": 121,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D1D1D1",
+   "qtd": {
+    "perf120": 6,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.2713151",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 31,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D1D1D1",
+   "qtd": {
+    "perf120": 6,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.27131121",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 31,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D1D1D1",
+   "qtd": {
+    "perf120": 6,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.2715131",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 51,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D1D1D1",
+   "qtd": {
+    "perf120": 6,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.27151121",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 51,
+   "v3": 121,
+   "v4": "",
+   "codificacao": "D1D1D1",
+   "qtd": {
+    "perf120": 6,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.27112131",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 121,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D1D1D1",
+   "qtd": {
+    "perf120": 6,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.27112151",
+   "estrutura": null,
+   "v1": 71,
+   "v2": 121,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D1D1D1",
+   "qtd": {
+    "perf120": 6,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.21213151",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 31,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D1D1D1",
+   "qtd": {
+    "perf120": 6,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.21213171",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 31,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D1D1D1",
+   "qtd": {
+    "perf120": 6,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.21215131",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 51,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D1D1D1",
+   "qtd": {
+    "perf120": 6,
+    "CN10": 1,
+    "CN13": 1,
+    "alca35": 1,
+    "alca50": 1,
+    "alca70": 1
+   }
+  },
+  {
+   "chave": "ITF.IF.21215171",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 51,
+   "v3": 71,
+   "v4": "",
+   "codificacao": "D1D1D1",
+   "qtd": {
+    "perf120": 6,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.21217131",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 71,
+   "v3": 31,
+   "v4": "",
+   "codificacao": "D1D1D1",
+   "qtd": {
+    "perf120": 6,
+    "CN6": 1,
+    "CN10": 1,
+    "alca35": 1,
+    "alca70": 2
+   }
+  },
+  {
+   "chave": "ITF.IF.21217151",
+   "estrutura": null,
+   "v1": 121,
+   "v2": 71,
+   "v3": 51,
+   "v4": "",
+   "codificacao": "D1D1D1",
+   "qtd": {
+    "perf120": 6,
+    "CN6": 1,
+    "CN10": 1,
+    "alca50": 1,
+    "alca70": 2
+   }
+  }
+ ],
+ "terminais": [
+  {
+   "chave": "1A1/00300500700120",
+   "v1": "A1/0",
+   "v2": null,
+   "v3": null,
+   "v4": null,
+   "qtd": {
+    "KL4": 1,
+    "M10X45": 1,
+    "M10X60": 1
+   }
+  },
+  {
+   "chave": "0A1/01300500700120",
+   "v1": 30,
+   "v2": null,
+   "v3": null,
+   "v4": null,
+   "qtd": {
+    "KL3": 4,
+    "M10X45": 4
+   }
+  },
+  {
+   "chave": "0A1/00301500700120",
+   "v1": 50,
+   "v2": null,
+   "v3": null,
+   "v4": null,
+   "qtd": {
+    "KL3": 3,
+    "KL4": 1,
+    "M10X45": 4,
+    "M10X60": 1
+   }
+  },
+  {
+   "chave": "0A1/00300501700120",
+   "v1": 70,
+   "v2": null,
+   "v3": null,
+   "v4": null,
+   "qtd": {
+    "KL4": 4,
+    "M10X45": 4,
+    "M10X60": 4
+   }
+  },
+  {
+   "chave": "0A1/00300500701120",
+   "v1": 120,
+   "v2": null,
+   "v3": null,
+   "v4": null,
+   "qtd": {
+    "KL4": 1,
+    "KL5": 3,
+    "M10X45": 4,
+    "M10X60": 4
+   }
+  },
+  {
+   "chave": "2A1/00300500700120",
+   "v1": "A1/0",
+   "v2": "A1/0",
+   "v3": null,
+   "v4": null,
+   "qtd": {
+    "KL4": 2,
+    "M10X60": 1,
+    "M10X75": 1
+   }
+  },
+  {
+   "chave": "0A1/02300500700120",
+   "v1": 30,
+   "v2": 30,
+   "v3": null,
+   "v4": null,
+   "qtd": {
+    "KL3": 8,
+    "M10X75": 4
+   }
+  },
+  {
+   "chave": "0A1/00302500700120",
+   "v1": 50,
+   "v2": 50,
+   "v3": null,
+   "v4": null,
+   "qtd": {
+    "KL3": 6,
+    "KL4": 2,
+    "M10X60": 1,
+    "M10X75": 4
+   }
+  },
+  {
+   "chave": "0A1/00300502700120",
+   "v1": 70,
+   "v2": 70,
+   "v3": null,
+   "v4": null,
+   "qtd": {
+    "KL4": 8,
+    "M10X60": 4,
+    "M10X75": 4
+   }
+  },
+  {
+   "chave": "0A1/00300500702120",
+   "v1": 120,
+   "v2": 120,
+   "v3": null,
+   "v4": null,
+   "qtd": {
+    "KL4": 2,
+    "KL5": 6,
+    "M10X60": 4,
+    "M10X75": 4
+   }
+  },
+  {
+   "chave": "1A1/00300500701120",
+   "v1": "A1/0",
+   "v2": 120,
+   "v3": null,
+   "v4": null,
+   "qtd": {
+    "KL4": 1,
+    "KL5": 3,
+    "M10X45": 3,
+    "M10X60": 4,
+    "M10X75": 1
+   }
+  },
+  {
+   "chave": "1A1/01300500700120",
+   "v1": "A1/0",
+   "v2": 30,
+   "v3": null,
+   "v4": null,
+   "qtd": {
+    "KL3": 4,
+    "M10X45": 5,
+    "M10X60": 1
+   }
+  },
+  {
+   "chave": "1A1/00301500700120",
+   "v1": "A1/0",
+   "v2": 50,
+   "v3": null,
+   "v4": null,
+   "qtd": {
+    "KL3": 3,
+    "KL4": 1,
+    "M10X45": 3,
+    "M10X60": 1,
+    "M10X75": 1
+   }
+  },
+  {
+   "chave": "1A1/00300501700120",
+   "v1": "A1/0",
+   "v2": 70,
+   "v3": null,
+   "v4": null,
+   "qtd": {
+    "KL4": 5,
+    "M10X45": 3,
+    "M10X60": 4,
+    "M10X75": 1
+   }
+  },
+  {
+   "chave": "0A1/01300500701120",
+   "v1": 120,
+   "v2": 30,
+   "v3": null,
+   "v4": null,
+   "qtd": {
+    "KL3": 4,
+    "KL4": 1,
+    "KL5": 3,
+    "M10X60": 4,
+    "M10X75": 4
+   }
+  },
+  {
+   "chave": "0A1/00301500701120",
+   "v1": 120,
+   "v2": 50,
+   "v3": null,
+   "v4": null,
+   "qtd": {
+    "KL3": 3,
+    "KL4": 2,
+    "KL5": 3,
+    "M10X60": 4,
+    "M10X75": 4
+   }
+  },
+  {
+   "chave": "0A1/00300501701120",
+   "v1": 120,
+   "v2": 70,
+   "v3": null,
+   "v4": null,
+   "qtd": {
+    "KL4": 5,
+    "KL5": 3,
+    "M10X60": 4,
+    "M10X75": 4
+   }
+  },
+  {
+   "chave": "0A1/01301500700120",
+   "v1": 30,
+   "v2": 50,
+   "v3": null,
+   "v4": null,
+   "qtd": {
+    "KL3": 7,
+    "KL4": 1,
+    "M10X60": 1,
+    "M10X75": 4
+   }
+  },
+  {
+   "chave": "0A1/01300501700120",
+   "v1": 30,
+   "v2": 70,
+   "v3": null,
+   "v4": null,
+   "qtd": {
+    "KL3": 4,
+    "KL4": 4,
+    "M10X60": 4,
+    "M10X75": 4
+   }
+  },
+  {
+   "chave": "0A1/00301501700120",
+   "v1": 50,
+   "v2": 70,
+   "v3": null,
+   "v4": null,
+   "qtd": {
+    "KL3": 3,
+    "KL4": 5,
+    "M10X60": 4,
+    "M10X75": 4
+   }
+  },
+  {
+   "chave": "3A1/00300500700120",
+   "v1": "A1/0",
+   "v2": "A1/0",
+   "v3": "A1/0",
+   "v4": null,
+   "qtd": {
+    "KL4": 1,
+    "KLOK4": 1,
+    "M10X60": 2,
+    "M10X75": 1
+   }
+  },
+  {
+   "chave": "0A1/00303500700120",
+   "v1": 50,
+   "v2": 50,
+   "v3": 50,
+   "v4": null,
+   "qtd": {
+    "KL3": 3,
+    "KL4": 1,
+    "KLOK4": 4,
+    "M10X45": 3,
+    "M10X60": 5,
+    "M10X75": 4
+   }
+  },
+  {
+   "chave": "0A1/00300503700120",
+   "v1": 70,
+   "v2": 70,
+   "v3": 70,
+   "v4": null,
+   "qtd": {
+    "KL4": 4,
+    "KLOK4": 4,
+    "M10X60": 8,
+    "M10X75": 4
+   }
+  },
+  {
+   "chave": "0A1/00300500703120",
+   "v1": 120,
+   "v2": 120,
+   "v3": 120,
+   "v4": null,
+   "qtd": {
+    "KL4": 1,
+    "KL5": 3,
+    "KLOK4": 1,
+    "KLOK5": 3,
+    "M10X60": 8,
+    "M10X75": 4
+   }
+  },
+  {
+   "chave": "2A1/01300500700120",
+   "v1": "A1/0",
+   "v2": "A1/0",
+   "v3": 30,
+   "v4": null,
+   "qtd": {
+    "KL3": 4,
+    "KLOK4": 1,
+    "M10X45": 4,
+    "M10X60": 1,
+    "M10X75": 1
+   }
+  },
+  {
+   "chave": "2A1/00301500700120",
+   "v1": "A1/0",
+   "v2": "A1/0",
+   "v3": 50,
+   "v4": null,
+   "qtd": {
+    "KL3": 3,
+    "KL4": 1,
+    "KLOK4": 1,
+    "M10X45": 3,
+    "M10X60": 2,
+    "M10X75": 1
+   }
+  },
+  {
+   "chave": "2A1/00300501700120",
+   "v1": "A1/0",
+   "v2": "A1/0",
+   "v3": 70,
+   "v4": null,
+   "qtd": {
+    "KL4": 4,
+    "KLOK4": 1,
+    "M10X45": 3,
+    "M10X60": 5,
+    "M10X75": 1
+   }
+  },
+  {
+   "chave": "2A1/00300500701120",
+   "v1": "A1/0",
+   "v2": "A1/0",
+   "v3": 120,
+   "v4": null,
+   "qtd": {
+    "KL4": 1,
+    "KL5": 3,
+    "KLOK4": 1,
+    "M10X45": 3,
+    "M10X60": 5,
+    "M10X75": 1
+   }
+  },
+  {
+   "chave": "1A1/00302500700120",
+   "v1": 50,
+   "v2": 50,
+   "v3": "A1/0",
+   "v4": null,
+   "qtd": {
+    "KL4": 1,
+    "KLOK4": 4,
+    "M10X45": 3,
+    "M10X60": 8,
+    "M10X75": 1
+   }
+  },
+  {
+   "chave": "0A1/01302500700120",
+   "v1": 50,
+   "v2": 50,
+   "v3": 30,
+   "v4": null,
+   "qtd": {
+    "KL3": 4,
+    "KLOK4": 4,
+    "M10X45": 4,
+    "M10X60": 4,
+    "M10X75": 4
+   }
+  },
+  {
+   "chave": "0A1/00302501700120",
+   "v1": 50,
+   "v2": 50,
+   "v3": 70,
+   "v4": null,
+   "qtd": {
+    "KL4": 4,
+    "KLOK4": 4,
+    "M10X60": 8,
+    "M10X75": 4
+   }
+  },
+  {
+   "chave": "0A1/00302500701120",
+   "v1": 50,
+   "v2": 50,
+   "v3": 120,
+   "v4": null,
+   "qtd": {
+    "KL4": 1,
+    "KL5": 3,
+    "KLOK4": 4,
+    "M10X60": 8,
+    "M10X75": 4
+   }
+  },
+  {
+   "chave": "0A1/00301501701120",
+   "v1": 50,
+   "v2": 70,
+   "v3": 120,
+   "v4": null,
+   "qtd": {
+    "KL4": 1,
+    "KL5": 3,
+    "KLOK4": 4,
+    "M10X60": 8,
+    "M10X75": 4
+   }
+  },
+  {
+   "chave": "0A1/01301501700120",
+   "v1": 30,
+   "v2": 50,
+   "v3": 70,
+   "v4": null,
+   "qtd": {
+    "KL3": 4,
+    "KLOK4": 4,
+    "M10X60": 8,
+    "M10X75": 4
+   }
+  },
+  {
+   "chave": "1A1/01301500700120",
+   "v1": 30,
+   "v2": "A1/0",
+   "v3": 50,
+   "v4": null,
+   "qtd": {
+    "KL3": 7,
+    "KLOK4": 1,
+    "M10X60": 8,
+    "M10X75": 1
+   }
+  },
+  {
+   "chave": "1A1/01300501700120",
+   "v1": 30,
+   "v2": "A1/0",
+   "v3": 70,
+   "v4": null,
+   "qtd": {
+    "KL3": 4,
+    "KL4": 3,
+    "KLOK4": 1,
+    "M10X60": 8,
+    "M10X75": 1
+   }
+  },
+  {
+   "chave": "1A1/01300500701120",
+   "v1": 30,
+   "v2": "A1/0",
+   "v3": 120,
+   "v4": null,
+   "qtd": {
+    "KL3": 4,
+    "KL5": 3,
+    "KLOK4": 1,
+    "M10X60": 8,
+    "M10X75": 1
+   }
+  },
+  {
+   "chave": "1A1/00300502700120",
+   "v1": 70,
+   "v2": 70,
+   "v3": "A1/0",
+   "v4": null,
+   "qtd": {
+    "KL4": 1,
+    "KLOK4": 4,
+    "M10X45": 3,
+    "M10X60": 8,
+    "M10X75": 1
+   }
+  },
+  {
+   "chave": "0A1/01300502700120",
+   "v1": 70,
+   "v2": 70,
+   "v3": 30,
+   "v4": null,
+   "qtd": {
+    "KL3": 4,
+    "KLOK4": 4,
+    "M10X45": 4,
+    "M10X60": 4,
+    "M10X75": 4
+   }
+  },
+  {
+   "chave": "0A1/00301502700120",
+   "v1": 70,
+   "v2": 70,
+   "v3": 50,
+   "v4": null,
+   "qtd": {
+    "KL3": 3,
+    "KL4": 1,
+    "KLOK4": 4,
+    "M10X45": 3,
+    "M10X60": 5,
+    "M10X75": 4
+   }
+  },
+  {
+   "chave": "0A1/00300502701120",
+   "v1": 70,
+   "v2": 70,
+   "v3": 120,
+   "v4": null,
+   "qtd": {
+    "KL4": 1,
+    "KL5": 3,
+    "KLOK4": 4,
+    "M10X60": 8,
+    "M10X75": 4
+   }
+  },
+  {
+   "chave": "1A1/00300500702120",
+   "v1": 120,
+   "v2": 120,
+   "v3": "A1/0",
+   "v4": null,
+   "qtd": {
+    "KL4": 1,
+    "KLOK4": 1,
+    "KLOK5": 3,
+    "M10X45": 3,
+    "M10X60": 8,
+    "M10X75": 1
+   }
+  },
+  {
+   "chave": "0A1/01300500702120",
+   "v1": 120,
+   "v2": 120,
+   "v3": 30,
+   "v4": null,
+   "qtd": {
+    "KL3": 4,
+    "KLOK4": 1,
+    "KLOK5": 3,
+    "M10X45": 4,
+    "M10X60": 4,
+    "M10X75": 4
+   }
+  },
+  {
+   "chave": "0A1/00301500702120",
+   "v1": 120,
+   "v2": 120,
+   "v3": 50,
+   "v4": null,
+   "qtd": {
+    "KL3": 3,
+    "KL4": 1,
+    "KLOK4": 1,
+    "KLOK5": 3,
+    "M10X45": 3,
+    "M10X60": 5,
+    "M10X75": 4
+   }
+  },
+  {
+   "chave": "0A1/00300501702120",
+   "v1": 120,
+   "v2": 120,
+   "v3": 70,
+   "v4": null,
+   "qtd": {
+    "KL4": 4,
+    "KLOK4": 1,
+    "KLOK5": 3,
+    "M10X60": 8,
+    "M10X75": 4
+   }
+  },
+  {
+   "chave": "4A1/00300500700120",
+   "v1": "A1/0",
+   "v2": "A1/0",
+   "v3": "A1/0",
+   "v4": "A1/0",
+   "qtd": {
+    "KLOK4": 2,
+    "M10X60": 1,
+    "M10X75": 2
+   }
+  },
+  {
+   "chave": "0A1/00304500700120",
+   "v1": 50,
+   "v2": 50,
+   "v3": 50,
+   "v4": 50,
+   "qtd": {
+    "KLOK4": 8,
+    "M10X60": 4,
+    "M10X75": 8
+   }
+  },
+  {
+   "chave": "0A1/00300504700120",
+   "v1": 70,
+   "v2": 70,
+   "v3": 70,
+   "v4": 70,
+   "qtd": {
+    "KLOK4": 8,
+    "M10X60": 4,
+    "M10X75": 8
+   }
+  },
+  {
+   "chave": "0A1/00300500704120",
+   "v1": 120,
+   "v2": 120,
+   "v3": 120,
+   "v4": 120,
+   "qtd": {
+    "KLOK4": 2,
+    "KLOK5": 6,
+    "M10X60": 4,
+    "M10X75": 8
+   }
+  },
+  {
+   "chave": "3A1/00301500700120",
+   "v1": "A1/0",
+   "v2": "A1/0",
+   "v3": "A1/0",
+   "v4": 50,
+   "qtd": {
+    "KL3": 3,
+    "KLOK4": 2,
+    "M10X45": 3,
+    "M10X60": 1,
+    "M10X75": 2
+   }
+  },
+  {
+   "chave": "3A1/00300501700120",
+   "v1": "A1/0",
+   "v2": "A1/0",
+   "v3": "A1/0",
+   "v4": 70,
+   "qtd": {
+    "KL4": 3,
+    "KLOK4": 2,
+    "M10X45": 3,
+    "M10X60": 4,
+    "M10X75": 2
+   }
+  },
+  {
+   "chave": "3A1/00300500701120",
+   "v1": "A1/0",
+   "v2": "A1/0",
+   "v3": "A1/0",
+   "v4": 120,
+   "qtd": {
+    "KL5": 3,
+    "KLOK4": 2,
+    "M10X45": 3,
+    "M10X60": 4,
+    "M10X75": 2
+   }
+  },
+  {
+   "chave": "2A1/00302500700120",
+   "v1": "A1/0",
+   "v2": "A1/0",
+   "v3": 50,
+   "v4": 50,
+   "qtd": {
+    "KLOK4": 5,
+    "M10X45": 3,
+    "M10X60": 7,
+    "M10X75": 2
+   }
+  },
+  {
+   "chave": "2A1/00300502700120",
+   "v1": "A1/0",
+   "v2": "A1/0",
+   "v3": 70,
+   "v4": 70,
+   "qtd": {
+    "KLOK4": 5,
+    "M10X45": 3,
+    "M10X60": 7,
+    "M10X75": 2
+   }
+  },
+  {
+   "chave": "2A1/00300500702120",
+   "v1": "A1/0",
+   "v2": "A1/0",
+   "v3": 120,
+   "v4": 120,
+   "qtd": {
+    "KLOK4": 2,
+    "KLOK5": 3,
+    "M10X45": 3,
+    "M10X60": 7,
+    "M10X75": 2
+   }
+  },
+  {
+   "chave": "1A1/00303500700120",
+   "v1": "A1/0",
+   "v2": 50,
+   "v3": 50,
+   "v4": 50,
+   "qtd": {
+    "KLOK4": 4,
+    "M10X60": 2,
+    "M10X75": 4
+   }
+  },
+  {
+   "chave": "1A1/00302501700120",
+   "v1": "A1/0",
+   "v2": 50,
+   "v3": 50,
+   "v4": 70,
+   "qtd": {
+    "KL4": 3,
+    "KLOK4": 5,
+    "M10X60": 7,
+    "M10X75": 9
+   }
+  },
+  {
+   "chave": "1A1/00302500701120",
+   "v1": "A1/0",
+   "v2": 50,
+   "v3": 50,
+   "v4": 120,
+   "qtd": {
+    "KL5": 3,
+    "KLOK4": 5,
+    "M10X60": 7,
+    "M10X75": 9
+   }
+  },
+  {
+   "chave": "1A1/00300503700120",
+   "v1": "A1/0",
+   "v2": 70,
+   "v3": 70,
+   "v4": 70,
+   "qtd": {
+    "KL4": 3,
+    "KLOK4": 5,
+    "M10X60": 7,
+    "M10X75": 9
+   }
+  },
+  {
+   "chave": "1A1/00301502700120",
+   "v1": "A1/0",
+   "v2": 70,
+   "v3": 70,
+   "v4": 50,
+   "qtd": {
+    "KL3": 3,
+    "KLOK4": 5,
+    "M10X45": 3,
+    "M10X60": 4,
+    "M10X75": 5
+   }
+  },
+  {
+   "chave": "1A1/00300502701120",
+   "v1": "A1/0",
+   "v2": 70,
+   "v3": 70,
+   "v4": 120,
+   "qtd": {
+    "KL5": 3,
+    "KLOK4": 5,
+    "M10X60": 7,
+    "M10X75": 9
+   }
+  },
+  {
+   "chave": "1A1/00300500703120",
+   "v1": "A1/0",
+   "v2": 120,
+   "v3": 120,
+   "v4": 120,
+   "qtd": {
+    "KL5": 3,
+    "KLOK4": 2,
+    "KLOK5": 3,
+    "M10X60": 7,
+    "M10X75": 5
+   }
+  },
+  {
+   "chave": "1A1/00301500702120",
+   "v1": "A1/0",
+   "v2": 120,
+   "v3": 120,
+   "v4": 50,
+   "qtd": {
+    "KL3": 3,
+    "KLOK4": 2,
+    "KLOK5": 3,
+    "M10X45": 3,
+    "M10X60": 7,
+    "M10X75": 2
+   }
+  },
+  {
+   "chave": "1A1/00300501702120",
+   "v1": "A1/0",
+   "v2": 120,
+   "v3": 120,
+   "v4": 70,
+   "qtd": {
+    "KL4": 3,
+    "KLOK4": 2,
+    "KLOK5": 3,
+    "M10X60": 7,
+    "M10X75": 5
+   }
+  },
+  {
+   "chave": "0A1/00303501700120",
+   "v1": 50,
+   "v2": 50,
+   "v3": 50,
+   "v4": 70,
+   "qtd": {
+    "KLOK4": 8,
+    "M10X60": 4,
+    "M10X75": 8
+   }
+  },
+  {
+   "chave": "0A1/00302502700120",
+   "v1": 50,
+   "v2": 50,
+   "v3": 70,
+   "v4": 70,
+   "qtd": {
+    "KLOK4": 8,
+    "M10X60": 4,
+    "M10X75": 8
+   }
+  },
+  {
+   "chave": "0A1/00302500702120",
+   "v1": 50,
+   "v2": 50,
+   "v3": 120,
+   "v4": 120,
+   "qtd": {
+    "KLOK4": 5,
+    "KLOK5": 3,
+    "M10X60": 4,
+    "M10X75": 8
+   }
+  },
+  {
+   "chave": "0A1/00301503700120",
+   "v1": 50,
+   "v2": 70,
+   "v3": 70,
+   "v4": 70,
+   "qtd": {
+    "KLOK4": 8,
+    "M10X60": 4,
+    "M10X75": 8
+   }
+  },
+  {
+   "chave": "0A1/00301501702120",
+   "v1": 50,
+   "v2": 120,
+   "v3": 120,
+   "v4": 70,
+   "qtd": {
+    "KLOK4": 5,
+    "KLOK5": 3,
+    "M10X60": 4,
+    "M10X75": 8
+   }
+  },
+  {
+   "chave": "0A1/00300502702120",
+   "v1": 70,
+   "v2": 70,
+   "v3": 120,
+   "v4": 120,
+   "qtd": {
+    "KLOK4": 5,
+    "KLOK5": 3,
+    "M10X60": 4,
+    "M10X75": 8
+   }
+  }
+ ],
+ "cunhaRamal": [
+  {
+   "bitola": 30,
+   "conector": "CN13"
+  },
+  {
+   "bitola": 31,
+   "conector": "CN13"
+  },
+  {
+   "bitola": 50,
+   "conector": "CN13"
+  },
+  {
+   "bitola": 51,
+   "conector": "CN13"
+  },
+  {
+   "bitola": 70,
+   "conector": "CN10"
+  },
+  {
+   "bitola": 71,
+   "conector": "CN10"
+  },
+  {
+   "bitola": 120,
+   "conector": "CN10"
+  },
+  {
+   "bitola": 121,
+   "conector": "CN10"
+  }
+ ],
+ "espacadores": [
+  {
+   "distancia": 1,
+   "espacadores": 0
+  },
+  {
+   "distancia": 2,
+   "espacadores": 0
+  },
+  {
+   "distancia": 3,
+   "espacadores": 0
+  },
+  {
+   "distancia": 4,
+   "espacadores": 0
+  },
+  {
+   "distancia": 5,
+   "espacadores": 0
+  },
+  {
+   "distancia": 6,
+   "espacadores": 0
+  },
+  {
+   "distancia": 7,
+   "espacadores": 0
+  },
+  {
+   "distancia": 8,
+   "espacadores": 1
+  },
+  {
+   "distancia": 9,
+   "espacadores": 1
+  },
+  {
+   "distancia": 10,
+   "espacadores": 1
+  },
+  {
+   "distancia": 11,
+   "espacadores": 1
+  },
+  {
+   "distancia": 12,
+   "espacadores": 1
+  },
+  {
+   "distancia": 13,
+   "espacadores": 1
+  },
+  {
+   "distancia": 14,
+   "espacadores": 1
+  },
+  {
+   "distancia": 15,
+   "espacadores": 2
+  },
+  {
+   "distancia": 16,
+   "espacadores": 2
+  },
+  {
+   "distancia": 17,
+   "espacadores": 2
+  },
+  {
+   "distancia": 18,
+   "espacadores": 2
+  },
+  {
+   "distancia": 19,
+   "espacadores": 2
+  },
+  {
+   "distancia": 20,
+   "espacadores": 2
+  },
+  {
+   "distancia": 21,
+   "espacadores": 2
+  },
+  {
+   "distancia": 22,
+   "espacadores": 3
+  },
+  {
+   "distancia": 23,
+   "espacadores": 3
+  },
+  {
+   "distancia": 24,
+   "espacadores": 3
+  },
+  {
+   "distancia": 25,
+   "espacadores": 3
+  },
+  {
+   "distancia": 26,
+   "espacadores": 3
+  },
+  {
+   "distancia": 27,
+   "espacadores": 3
+  },
+  {
+   "distancia": 28,
+   "espacadores": 3
+  },
+  {
+   "distancia": 29,
+   "espacadores": 4
+  },
+  {
+   "distancia": 30,
+   "espacadores": 4
+  },
+  {
+   "distancia": 31,
+   "espacadores": 4
+  },
+  {
+   "distancia": 32,
+   "espacadores": 4
+  },
+  {
+   "distancia": 33,
+   "espacadores": 4
+  },
+  {
+   "distancia": 34,
+   "espacadores": 4
+  },
+  {
+   "distancia": 35,
+   "espacadores": 4
+  },
+  {
+   "distancia": 36,
+   "espacadores": 5
+  },
+  {
+   "distancia": 37,
+   "espacadores": 5
+  },
+  {
+   "distancia": 38,
+   "espacadores": 5
+  },
+  {
+   "distancia": 39,
+   "espacadores": 5
+  },
+  {
+   "distancia": 40,
+   "espacadores": 5
+  },
+  {
+   "distancia": 41,
+   "espacadores": 5
+  },
+  {
+   "distancia": 42,
+   "espacadores": 5
+  },
+  {
+   "distancia": 43,
+   "espacadores": 6
+  }
+ ],
+ "afastamentos": [
+  {
+   "estrutura": "CE1",
+   "afastamento": 1
+  },
+  {
+   "estrutura": "CE1T",
+   "afastamento": 7
+  },
+  {
+   "estrutura": "CE1A",
+   "afastamento": 7
+  },
+  {
+   "estrutura": "UCE1",
+   "afastamento": 7
+  },
+  {
+   "estrutura": "UCE1A",
+   "afastamento": 7
+  },
+  {
+   "estrutura": "FT",
+   "afastamento": 3.5
+  },
+  {
+   "estrutura": "DEMAIS ESTRUT.",
+   "afastamento": 12
+  }
+ ],
+ "engastamento": [
+  {
+   "poste": "9/2",
+   "engastamento": "S"
+  },
+  {
+   "poste": "9/4",
+   "engastamento": "SC1"
+  },
+  {
+   "poste": "9/6",
+   "engastamento": "SC1"
+  },
+  {
+   "poste": "9/10",
+   "engastamento": "SC2"
+  },
+  {
+   "poste": "10,5/3",
+   "engastamento": 0
+  },
+  {
+   "poste": "10,5/6",
+   "engastamento": 0
+  },
+  {
+   "poste": "10,5/10",
+   "engastamento": 0
+  },
+  {
+   "poste": "11/2",
+   "engastamento": "S"
+  },
+  {
+   "poste": "11/4",
+   "engastamento": "SC1"
+  },
+  {
+   "poste": "11/6",
+   "engastamento": "SC1"
+  },
+  {
+   "poste": "11/10",
+   "engastamento": "SC2"
+  },
+  {
+   "poste": "11/15",
+   "engastamento": "SC2"
+  },
+  {
+   "poste": "12/4",
+   "engastamento": "SC1"
+  },
+  {
+   "poste": "12/6",
+   "engastamento": "SC1"
+  },
+  {
+   "poste": "12/10",
+   "engastamento": "SC2"
+  },
+  {
+   "poste": "12/12",
+   "engastamento": "SC2"
+  },
+  {
+   "poste": "12/15",
+   "engastamento": "SC2"
+  }
+ ],
+ "elosTrafo": [
+  {
+   "potencia": 15,
+   "11": "2H",
+   "11,9": "1H",
+   "23": "1H"
+  },
+  {
+   "potencia": 30,
+   "11": "3H",
+   "11,9": "2H",
+   "23": "1H"
+  },
+  {
+   "potencia": 45,
+   "11": "5H",
+   "11,9": "3H",
+   "23": "2H"
+  },
+  {
+   "potencia": 75,
+   "11": "6K",
+   "11,9": "5H",
+   "23": "3H"
+  },
+  {
+   "potencia": 112.5,
+   "11": "6K",
+   "11,9": "6K",
+   "23": "5H"
+  },
+  {
+   "potencia": 150,
+   "11": "8K",
+   "11,9": "8K",
+   "23": "6K"
+  },
+  {
+   "potencia": 225,
+   "11": "12K",
+   "11,9": "12K",
+   "23": "6K"
+  },
+  {
+   "potencia": 300,
+   "11": "15K",
+   "11,9": "15K",
+   "23": "8K"
+  }
+ ],
+ "terminalSub": [
+  {
+   "bitola": 70,
+   "terminal": "KL4"
+  },
+  {
+   "bitola": 95,
+   "terminal": "KL5"
+  },
+  {
+   "bitola": 120,
+   "terminal": "KL5"
+  },
+  {
+   "bitola": 150,
+   "terminal": "KL6"
+  },
+  {
+   "bitola": 185,
+   "terminal": "KL7"
+  },
+  {
+   "bitola": 240,
+   "terminal": "KL7"
+  },
+  {
+   "bitola": 300,
+   "terminal": "KL8"
+  },
+  {
+   "bitola": 400,
+   "terminal": "KL9"
+  }
+ ],
+ "parametros": {
+  "folgaSecundario": 0.1,
+  "folgaPrimario": 0.05,
+  "rabichoMetros": 0.6,
+  "neutroKgPorMetro": 0.1457,
+  "ligacoesConjunto1": 8,
+  "ligacoesConjunto2": 17,
+  "perfuracoesIP": 2
+ }
+}

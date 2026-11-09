@@ -308,3 +308,9 @@ tbody tr.fora:hover{background:var(--alert-soft);filter:brightness(.97)}
 .tbl-wrap table td .tr-c5{background:var(--tr5);border-color:var(--tr5b);box-shadow:inset 4px 0 0 var(--tr5b)}
 .tbl-wrap table td .tr-c6{background:var(--tr6);border-color:var(--tr6b);box-shadow:inset 4px 0 0 var(--tr6b)}
 .tbl-wrap table td .tr-c7{background:var(--tr7);border-color:var(--tr7b);box-shadow:inset 4px 0 0 var(--tr7b)}
+
+/* Lista de materiais (entrega 3.1) */
+tr.secao-lista td{background:var(--surface-2);font-size:12.5px;letter-spacing:.02em;padding-top:12px;border-bottom:1px solid var(--line)}
+tr.subtotal-lista td{font-size:12px;color:var(--text-2);background:var(--surface-2);border-bottom:1px solid var(--line)}
+tr.ajustado td{background:var(--warn-soft)}
+table.lista-mat input[type=number]{padding:4px 6px}
