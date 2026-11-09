@@ -1488,10 +1488,19 @@ function constantesDe(municipio){
   var c=municipio&&concessionariaInfo(municipio.concessionaria);
   return c?{constA:c.constA,constB:c.constB}:{constA:null,constB:null};
 }
+/* Município pelo nome. Quando dois estados têm o mesmo nome (Planalto no RS e
+   em SP), a lista da folha oferece "Planalto / SP": o sufixo escolhe a UF. Só o
+   nome continua achando o primeiro cadastrado, como sempre achou. */
 function municipioInfo(nome){
-  var l=items("municipios");
-  for(var i=0;i<l.length;i++) if(l[i].municipio===nome) return Object.assign({},l[i],constantesDe(l[i]));
+  var l=items("municipios"), n=String(nome===undefined||nome===null?"":nome), uf=null;
+  var m=n.match(/^(.*) \/ ([A-Z]{2})$/);
+  if(m){ n=m[1]; uf=m[2]; }
+  for(var i=0;i<l.length;i++) if(l[i].municipio===n&&(!uf||l[i].uf===uf)) return Object.assign({},l[i],constantesDe(l[i]));
   return null;
+}
+function nomesMunicipioRepetidos(){
+  var c={}; items("municipios").forEach(function(m){ c[m.municipio]=(c[m.municipio]||0)+1; });
+  return c;
 }
 
 /* ==========================================================================
@@ -1881,8 +1890,9 @@ function campoHTML(c,o,errs){
   if(c.tipo==="municipio"){
     var lista="mun-"+c.k;
     inner='<input type="text" list="'+lista+'" data-k="'+c.k+'" value="'+esc(v)+'" autocomplete="off"'+dis+'>'+
-      '<datalist id="'+lista+'">'+items("municipios").map(function(m){
-        return '<option value="'+esc(m.municipio)+'">'+esc(m.municipio+" / "+m.uf)+"</option>"; }).join("")+"</datalist>";
+      '<datalist id="'+lista+'">'+(function(){ var rep=nomesMunicipioRepetidos(); return items("municipios").map(function(m){
+        var v=rep[m.municipio]>1?m.municipio+" / "+m.uf:m.municipio;
+        return '<option value="'+esc(v)+'">'+esc(m.municipio+" / "+m.uf+" · "+(m.concessionaria||""))+"</option>"; }).join(""); })()+"</datalist>";
   } else if(c.tipo==="select"||c.tipo==="atividade"||c.tipo==="ligacao"||c.tipo==="luminaria"||c.tipo==="cabo"||c.tipo==="concessionaria"){
     var ops=[];
     var pares=opcoesDe(c)||[];

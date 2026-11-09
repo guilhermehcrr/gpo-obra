@@ -35,7 +35,12 @@ const incluir = process.argv.includes("--incluir");
 const argSo = process.argv.find((a) => a.startsWith("--so="));
 const so = argSo ? argSo.slice(5).split(",").map((x) => x.trim()).filter(Boolean) : null;
 const CHAVES = ["nome", "municipio", "tipo", "codigo", "modelo", "descricao"];
-const chaveDe = (x) => { for (const k of CHAVES) if (x && x[k] !== undefined && x[k] !== null && x[k] !== "") return k + ":" + String(x[k]); return null; };
+// Município repete nome entre estados (Planalto no RS e em SP): a UF entra na chave.
+const chaveDe = (x) => {
+  if (x && x.municipio && x.uf) return "municipio:" + x.municipio + "/" + x.uf;
+  for (const k of CHAVES) if (x && x[k] !== undefined && x[k] !== null && x[k] !== "") return k + ":" + String(x[k]);
+  return null;
+};
 
 (async function () {
   const bd = banco();
