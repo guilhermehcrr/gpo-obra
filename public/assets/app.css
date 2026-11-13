@@ -213,7 +213,8 @@ tbody tr.fora:hover{background:var(--alert-soft);filter:brightness(.97)}
 .modal-f{padding:13px 18px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}
 
 .toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:var(--r);font-size:13px;z-index:80;box-shadow:var(--shadow)}
-.tabs{display:flex;gap:2px;border-bottom:1px solid var(--line);margin-bottom:16px;overflow-x:auto}
+.tabs{display:flex;flex-wrap:wrap;gap:2px;border-bottom:1px solid var(--line);margin-bottom:16px}
+@media(max-width:900px){.tabs{flex-wrap:nowrap;overflow-x:auto}}
 .tabs button{background:none;border:none;border-bottom:2px solid transparent;padding:8px 13px;cursor:pointer;color:var(--text-2);font-size:13px;white-space:nowrap}
 .tabs button.on{color:var(--text);border-bottom-color:var(--accent);font-weight:500}
 .note{font-size:12px;color:var(--muted);line-height:1.55}
@@ -314,3 +315,78 @@ tr.secao-lista td{background:var(--surface-2);font-size:12.5px;letter-spacing:.0
 tr.subtotal-lista td{font-size:12px;color:var(--text-2);background:var(--surface-2);border-bottom:1px solid var(--line)}
 tr.ajustado td{background:var(--warn-soft)}
 table.lista-mat input[type=number]{padding:4px 6px}
+
+/* ---------- Fase 04: TAGs, cronograma e documentos ---------- */
+table.tags td.bad{color:var(--alert);font-weight:600}
+.quadro-int{font-size:13px;line-height:1.55}
+table.crono{font-size:12px}
+table.crono th,table.crono td{white-space:nowrap}
+table.crono .crono-mes{min-width:84px}
+table.crono .crono-data{font-weight:400;color:var(--muted);font-size:11px}
+table.crono td.crono-on{background:var(--accent-soft);color:var(--text);font-weight:600}
+table.crono .crono-marcos th{background:var(--surface-2);padding:4px}
+table.crono .crono-marcos input{width:100%;min-width:80px;font-size:11px;padding:3px 4px;text-transform:uppercase}
+table.crono select{padding:3px 4px}
+.doc-layout{display:grid;grid-template-columns:250px minmax(0,1fr);gap:14px;align-items:start}
+.doc-menu .panel-b{padding:10px}
+.doc-grupo{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin:10px 4px 4px;font-weight:600}
+.doc-grupo:first-child{margin-top:0}
+.doc-item{display:block;width:100%;text-align:left;background:none;border:1px solid transparent;border-radius:var(--r);padding:7px 9px;font:inherit;font-size:13px;color:var(--text);cursor:pointer}
+.doc-item:hover{background:var(--surface-2)}
+.doc-item.on{background:var(--accent-soft);border-color:var(--accent);font-weight:600}
+.doc-folha{background:var(--surface-3);border:1px solid var(--line);border-radius:var(--r);padding:18px;overflow:auto}
+.doc-folha .doc-pagina{background:#fff;color:#111;max-width:210mm;margin:0 auto;padding:16mm 15mm;box-shadow:0 2px 10px rgba(0,0,0,.12);font-family:Arial,Helvetica,sans-serif;font-size:10.5pt;line-height:1.45}
+.doc-folha .doc-timbre{text-align:center;border-bottom:1px solid #444;padding-bottom:6px;margin-bottom:14px;font-size:9pt}
+.doc-folha .doc-timbre strong{font-size:11.5pt;display:block}
+.doc-folha .doc-titulo{text-align:center;font-size:13pt;letter-spacing:.06em;margin:6px 0 18px;color:#111}
+.doc-folha .doc-h{font-size:11pt;margin:16px 0 6px;color:#111}
+.doc-folha .doc-h2{font-size:10.5pt;margin:12px 0 4px 18px;color:#111}
+.doc-folha .doc-p{text-align:justify;margin:6px 0}
+.doc-folha .doc-recuo{text-indent:2.5em}
+.doc-folha .doc-forte{font-weight:700}
+.doc-folha .doc-direita{text-align:right}
+.doc-folha .doc-linha{margin:2px 0;white-space:pre-wrap}
+.doc-folha .doc-tab{border-collapse:collapse;width:100%;margin:8px 0;font-size:9.5pt}
+.doc-folha .doc-tab th,.doc-folha .doc-tab td{border:1px solid #999;padding:3px 6px;vertical-align:top;color:#111;background:#fff}
+.doc-folha .doc-tab th{background:#eee}
+.doc-folha .doc-tab .num{text-align:right;white-space:nowrap}
+.doc-folha .doc-curta,.doc-folha .doc-kv{width:auto}
+.doc-folha .doc-curta td,.doc-folha .doc-kv td{border:0;padding:2px 8px}
+.doc-folha .doc-anexo2 tfoot td{font-weight:600;background:#f6f6f6}
+.doc-folha .doc-dados{margin:6px 0 12px}
+.doc-folha .doc-dados td{padding:2px 10px 2px 0;color:#111}
+.doc-folha .doc-assinaturas{display:flex;flex-wrap:wrap;gap:30px 40px;margin:46px 0 18px}
+.doc-folha .doc-ass{min-width:220px;flex:1;font-size:9.5pt}
+.doc-folha .doc-ass-linha{border-top:1px solid #111;margin-bottom:4px}
+.doc-folha .doc-ass-nome{font-weight:700}
+.doc-folha .doc-nota{color:#555;font-size:9pt}
+.doc-folha .doc-quebra{border-top:1px dashed #bbb;margin:22px -15mm;position:relative}
+.doc-folha .doc-quebra:after{content:"quebra de página";position:absolute;right:15mm;top:-9px;background:#fff;color:#999;font-size:9px;padding:0 4px}
+.doc-falta{background:#FCE7C3;color:#7A4A00;border-radius:3px;padding:0 3px;font-size:.92em}
+.doc-ed{position:relative;border:1px dashed transparent;border-radius:3px;margin:0 -6px;padding:0 6px}
+.doc-ed:hover{border-color:#9FC9BC}
+.doc-ed.doc-ajustado{border-color:#0E7C66;background:#F1F8F5}
+.doc-ed-bar{display:none;gap:6px;align-items:center;justify-content:flex-end;padding:4px 0}
+.doc-ed:hover .doc-ed-bar,.doc-ed.doc-ajustado .doc-ed-bar,.doc-ed .doc-ta+.doc-ed-bar{display:flex}
+.doc-ta{width:100%;font:inherit;font-size:10pt;padding:6px;border:1px solid #0E7C66;border-radius:3px;color:#111;background:#fff}
+.doc-livre-ed{margin:8px 0}
+.doc-livre-ed label{display:block;font-size:9pt;color:#555;margin-bottom:3px}
+.doc-livre-ed textarea{width:100%;font:inherit;font-size:10pt;padding:6px;border:1px solid #bbb;border-radius:3px;color:#111;background:#fff}
+.doc-medidas{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px 12px;margin-bottom:10px}
+.doc-medidas label{display:flex;flex-direction:column;gap:3px;font-size:12px;color:var(--text-2)}
+.doc-medidas label em{font-style:normal;color:var(--muted);font-size:11px}
+.doc-medidas input{width:100%}
+@media(max-width:900px){ .doc-layout{grid-template-columns:1fr} .doc-folha{padding:8px} .doc-folha .doc-pagina{padding:8mm 6mm} }
+
+.doc-folha table{width:auto;font-size:inherit;font-family:Arial,Helvetica,sans-serif}
+.doc-folha .doc-tab{width:100%}
+.doc-folha th,.doc-folha td{font-family:Arial,Helvetica,sans-serif;position:static;white-space:normal;font-size:inherit;font-weight:inherit;letter-spacing:0}
+.doc-folha th{font-weight:700}
+.doc-folha .num{font-family:Arial,Helvetica,sans-serif}
+.doc-folha .doc-dados td,.doc-folha .doc-curta td,.doc-folha .doc-kv td{border:0;background:none}
+table.crono thead th:not(.num){font-family:inherit}
+.doc-folha .doc-peq{font-size:8.5pt}
+.doc-folha .doc-peq td,.doc-folha .doc-peq th{padding:2px 4px}
+.grid>*{min-width:0}
+.doc-layout>*{min-width:0}
+@media(max-width:900px){ .doc-layout{grid-template-columns:minmax(0,1fr)} .doc-folha .doc-quebra{margin:22px 0} .doc-folha .doc-pagina{max-width:none} .doc-folha .doc-tab{display:block;overflow-x:auto} }

@@ -1,0 +1,1119 @@
+{
+ "_id": "teste-ana-bella-custos",
+ "empreendimento": "TESTE ANA BELLA CUSTOS",
+ "tipoPessoa": "Jurídica",
+ "municipio": "Sorocaba",
+ "uf": "SP",
+ "concessionaria": "CPFL Piratininga",
+ "tipoEmpreendimento": "Loteamento",
+ "vaoBasico": 40,
+ "caboPrimario": "E70",
+ "caboSecundario": "50",
+ "lotesT1": 1000,
+ "atividadeT1": "Residencial (lotes acima de 500m²)",
+ "ligacaoT1": "bifasico",
+ "qtdT1": 52,
+ "qtdT2": 0,
+ "lotesTotais": 52,
+ "consumidoresEspeciais": "Estação Elevatória de Esgoto 15,00 kVA",
+ "luminaria": "ML100i",
+ "qtMaxSec": 3.5,
+ "qtMaxIP": 6,
+ "funcaoArred": "ARRED",
+ "casasDecimais": 1,
+ "respTecnico": "João Batista Rodrigues",
+ "impressao": "Folha sem timbre",
+ "gedKvas": "Anexo 1 — Previsão de consumo (kWh) por tipo de empreendimento",
+ "trafos": [
+  {
+   "id": "T1",
+   "ponto": "4",
+   "potencia": 75
+  },
+  {
+   "id": "T2",
+   "ponto": "22",
+   "potencia": 75
+  }
+ ],
+ "pontos": [
+  {
+   "id": "1",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0
+  },
+  {
+   "id": "2",
+   "consT1": 1,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "3",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "4",
+   "consT1": 4,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "5",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "6",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "7",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "8",
+   "consT1": 2,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "9",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "10",
+   "consT1": 2,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "11",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 15,
+   "ang12": 180
+  },
+  {
+   "id": "12",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "13",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 111,
+   "ang23": 69
+  },
+  {
+   "id": "14",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "15",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "16",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "17",
+   "consT1": 2,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "18",
+   "consT1": 2,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "19",
+   "consT1": 2,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "20",
+   "consT1": 2,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "21",
+   "consT1": 2,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "22",
+   "consT1": 2,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 53,
+   "ang23": 111
+  },
+  {
+   "id": "23",
+   "consT1": 1,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "24",
+   "consT1": 4,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "25",
+   "consT1": 4,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "26",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "27",
+   "consT1": 1,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "28",
+   "consT1": 4,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "29",
+   "consT1": 4,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0
+  },
+  {
+   "id": "30",
+   "consT1": 1,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "31",
+   "consT1": 4,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "32",
+   "consT1": 4,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "33",
+   "consT1": 4,
+   "consT2": 0,
+   "lumT1": 1,
+   "lumT2": 0,
+   "cargaEspecial": 0,
+   "ang12": 180
+  },
+  {
+   "id": "FT",
+   "tipoPonto": "FT",
+   "consT1": 0,
+   "consT2": 0,
+   "lumT1": 0,
+   "lumT2": 0,
+   "cargaEspecial": 0
+  }
+ ],
+ "trechos": [
+  {
+   "trafo": "T1",
+   "de": "2",
+   "para": "1",
+   "comprimento": 33,
+   "classificacao": "P",
+   "bitola": "50"
+  },
+  {
+   "trafo": "T1",
+   "de": "FT",
+   "para": "2",
+   "comprimento": 21,
+   "classificacao": "P",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "3",
+   "para": "FT",
+   "comprimento": 11,
+   "classificacao": "P",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "4",
+   "para": "3",
+   "comprimento": 33,
+   "classificacao": "P",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "4",
+   "para": "5",
+   "comprimento": 26,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "5",
+   "para": "6",
+   "comprimento": 31,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "6",
+   "para": "7",
+   "comprimento": 40,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "7",
+   "para": "8",
+   "comprimento": 28,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "8",
+   "para": "9",
+   "comprimento": 32,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "9",
+   "para": "10",
+   "comprimento": 36,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "10",
+   "para": "11",
+   "comprimento": 40,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "",
+   "de": "11",
+   "para": "12",
+   "comprimento": 40,
+   "classificacao": "N",
+   "bitola": ""
+  },
+  {
+   "trafo": "T2",
+   "de": "13",
+   "para": "12",
+   "comprimento": 40,
+   "classificacao": "S",
+   "bitola": "35"
+  },
+  {
+   "trafo": "T2",
+   "de": "33",
+   "para": "13",
+   "comprimento": 33,
+   "classificacao": "S",
+   "bitola": "70"
+  },
+  {
+   "trafo": "T2",
+   "de": "13",
+   "para": "14",
+   "comprimento": 40,
+   "classificacao": "S",
+   "bitola": "35"
+  },
+  {
+   "trafo": "T2",
+   "de": "14",
+   "para": "15",
+   "comprimento": 40,
+   "classificacao": "S",
+   "bitola": "35"
+  },
+  {
+   "trafo": "T2",
+   "de": "15",
+   "para": "16",
+   "comprimento": 39,
+   "classificacao": "S",
+   "bitola": "35"
+  },
+  {
+   "trafo": "",
+   "de": "16",
+   "para": "17",
+   "comprimento": 39,
+   "classificacao": "N",
+   "bitola": ""
+  },
+  {
+   "trafo": "T2",
+   "de": "18",
+   "para": "17",
+   "comprimento": 40,
+   "classificacao": "S",
+   "bitola": "70"
+  },
+  {
+   "trafo": "T2",
+   "de": "19",
+   "para": "18",
+   "comprimento": 40,
+   "classificacao": "S",
+   "bitola": "70"
+  },
+  {
+   "trafo": "T2",
+   "de": "20",
+   "para": "19",
+   "comprimento": 37,
+   "classificacao": "S",
+   "bitola": "70"
+  },
+  {
+   "trafo": "T2",
+   "de": "21",
+   "para": "20",
+   "comprimento": 40,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T2",
+   "de": "22",
+   "para": "23",
+   "comprimento": 34,
+   "classificacao": "P",
+   "bitola": "50"
+  },
+  {
+   "trafo": "T2",
+   "de": "22",
+   "para": "30",
+   "comprimento": 24,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T2",
+   "de": "22",
+   "para": "21",
+   "comprimento": 40,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T2",
+   "de": "23",
+   "para": "24",
+   "comprimento": 34,
+   "classificacao": "P",
+   "bitola": "50"
+  },
+  {
+   "trafo": "",
+   "de": "24",
+   "para": "25",
+   "comprimento": 40,
+   "classificacao": "PR",
+   "bitola": ""
+  },
+  {
+   "trafo": "T1",
+   "de": "26",
+   "para": "25",
+   "comprimento": 38,
+   "classificacao": "P",
+   "bitola": "50"
+  },
+  {
+   "trafo": "T1",
+   "de": "FT",
+   "para": "26",
+   "comprimento": 11,
+   "classificacao": "P",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "FT",
+   "para": "27",
+   "comprimento": 29,
+   "classificacao": "P",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "27",
+   "para": "28",
+   "comprimento": 32,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T1",
+   "de": "28",
+   "para": "29",
+   "comprimento": 40,
+   "classificacao": "S",
+   "bitola": "50"
+  },
+  {
+   "trafo": "T2",
+   "de": "30",
+   "para": "31",
+   "comprimento": 37,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T2",
+   "de": "31",
+   "para": "32",
+   "comprimento": 40,
+   "classificacao": "S",
+   "bitola": "120"
+  },
+  {
+   "trafo": "T2",
+   "de": "32",
+   "para": "33",
+   "comprimento": 40,
+   "classificacao": "S",
+   "bitola": "70"
+  }
+ ],
+ "lista": {
+  "ajustes": {
+   "Chapa para fixação de isolador de pino": 0,
+   "Cinta para poste seção circular Ø 160mm (c/ parafusos": 0,
+   "Cinta para poste seção circular Ø 170mm (c/ parafusos": 0
+  }
+ },
+ "custos": {
+  "totalizarPor": "projeto",
+  "gruposExcluidos": [],
+  "cotacoes": {
+   "Abraçad. plást. PT 7,6x390mm (poliam. resist. a UV)": {
+    "DIVERSOS": 0.99
+   },
+   "Abraçad. plást. PT 8,8x1000mm (poliam. resist. a UV)": {
+    "DIVERSOS": 4.118
+   },
+   "Alça pref. distr. 1/0AWG CA (amarelo)": {
+    "DIVERSOS": 9.393
+   },
+   "Alça pref. distr. 35mm² (vermelho)": {
+    "DIVERSOS": 6.5849
+   },
+   "Alça pref. distr. 50mm² (verde)": {
+    "DIVERSOS": 9.1795
+   },
+   "Alça pref. distr. 70mm² (preto)": {
+    "DIVERSOS": 12.086
+   },
+   "Alça pref. estai 3/8\" (9,5MR - laranja)": {
+    "DIVERSOS": 12.4638
+   },
+   "Arame aço zincado 4 BWG": {
+    "DIVERSOS": 29.325
+   },
+   "Areia grossa": {
+    "DIVERSOS RE": 175
+   },
+   "Armação secundária de 1 estribo": {
+    "DIVERSOS": 18.3885
+   },
+   "Arruela quadrada 50mm x 3mm furo Ø 18mm": {
+    "DIVERSOS": 1.8174
+   },
+   "Arruela redonda de pressão M10 de aço inox": {
+    "DIVERSOS": 0.01
+   },
+   "Arruela redonda lisa M10 de aço inox": {
+    "DIVERSOS": 0.01
+   },
+   "Braço anti-balanço kV": {
+    "DIVERSOS": 21.2685
+   },
+   "Braço tipo C kV": {
+    "DIVERSOS": 130.0949
+   },
+   "Braço tipo L kV": {
+    "DIVERSOS": 88.8
+   },
+   "Cabo alumínio multiplex. 3x120mm²+70mm² 0,6/1kV": {
+    "DIVERSOS": 58.4485,
+    "CABOS": 56.08
+   },
+   "Cabo alumínio multiplex. 3x35mm²+35mm² 0,6/1kV": {
+    "DIVERSOS": 20.3159,
+    "CABOS": 18.12
+   },
+   "Cabo alumínio multiplex. 3x50mm²+50mm² 0,6/1kV": {
+    "DIVERSOS": 26.9006,
+    "CABOS": 24.25
+   },
+   "Cabo alumínio multiplex. 3x70mm²+70mm² 0,6/1kV": {
+    "DIVERSOS": 38.1607,
+    "CABOS": 34.72
+   },
+   "Cabo alumínio nú 1/0 CA": {
+    "DIVERSOS": 59.3344
+   },
+   "Cabo de alumínio protegido XLPE 70mm² kV": {
+    "DIVERSOS": 12.3508,
+    "CABOS": 10.738
+   },
+   "Cabo de cobre coberto XLPE 16mm² 15kV": {
+    "DIVERSOS": 29.2712
+   },
+   "Cabo de cobre flexível 10mm² 0,6/1kV PT": {
+    "DIVERSOS": 18.3
+   },
+   "Cartucho metálico azul": {
+    "DIVERSOS": 2.5973
+   },
+   "Cartucho metálico vermelho": {
+    "DIVERSOS": 1.3234
+   },
+   "Chapa para fixação de isolador de pino": {
+    "DIVERSOS": 15
+   },
+   "Chave fusível 300A base C loadbuster kV": {
+    "DIVERSOS": 447.1197,
+    "CHAVES": 285.95
+   },
+   "Chave seccionadora de faca unipolar 630A base C loadbuster kV": {
+    "CHAVES": 490
+   },
+   "Cimento saco 50kg": {
+    "DIVERSOS RE": 36
+   },
+   "Cinta para poste seção circular Ø 140mm (c/ parafusos": {
+    "DIVERSOS": 28.9
+   },
+   "Cinta para poste seção circular Ø 150mm (c/ parafusos": {
+    "DIVERSOS": 29.75
+   },
+   "Cinta para poste seção circular Ø 180mm (c/ parafusos": {
+    "DIVERSOS": 32.2023
+   },
+   "Cinta para poste seção circular Ø 190mm (c/ parafusos": {
+    "DIVERSOS": 32.82
+   },
+   "Cinta para poste seção circular Ø 200mm (c/ parafusos": {
+    "DIVERSOS": 33.14
+   },
+   "Cinta para poste seção circular Ø 210mm (c/ parafusos": {
+    "DIVERSOS": 33.79
+   },
+   "Cinta para poste seção circular Ø 220mm (c/ parafusos": {
+    "DIVERSOS": 34.46
+   },
+   "Cinta para poste seção circular Ø 230mm (c/ parafusos": {
+    "DIVERSOS": 35.1
+   },
+   "Cinta para poste seção circular Ø 240mm (c/ parafusos": {
+    "DIVERSOS": 35.97
+   },
+   "Cinta para poste seção circular Ø 250mm (c/ parafusos": {
+    "DIVERSOS": 36.8368
+   },
+   "Cinta para poste seção circular Ø 260mm (c/ parafusos": {
+    "DIVERSOS": 37.26
+   },
+   "Cinta para poste seção circular Ø 270mm (c/ parafusos": {
+    "DIVERSOS": 38.78
+   },
+   "Cinta para poste seção circular Ø 280mm (c/ parafusos": {
+    "DIVERSOS": 39.15
+   },
+   "Cinta para poste seção circular Ø 290mm (c/ parafusos": {
+    "DIVERSOS": 39.8418
+   },
+   "Cinta para poste seção circular Ø 300mm (c/ parafusos": {
+    "DIVERSOS": 41.1125
+   },
+   "Cobertura para conector cunha 200x400mm": {
+    "DIVERSOS": 161.764
+   },
+   "Conector cunha alumínio CN10": {
+    "DIVERSOS": 19.7366,
+    "CONECTORES": 14.2072
+   },
+   "Conector cunha alumínio CN13": {
+    "DIVERSOS": 9.1293
+   },
+   "Conector cunha alumínio CN6": {
+    "DIVERSOS": 17.3193
+   },
+   "Conector garra de linha viva P 4-1/0 D 6-2/0 100A": {
+    "DIVERSOS": 100.2032
+   },
+   "Conector parafuso fendido de cobre 35mm²": {
+    "DIVERSOS": 10.6092
+   },
+   "Conector perfuração 120mm² / 120mm²": {
+    "DIVERSOS": 21.0461,
+    "CONECTORES": 19.483275
+   },
+   "Conector perfuração 16-70mm² / 1,5-6mm²": {
+    "DIVERSOS": 11
+   },
+   "Conector perfuração 35 a 120mm² - 4 saídas": {
+    "DIVERSOS": 53.93,
+    "CONECTORES": 30.097374999999996
+   },
+   "Conector terminal pressão estrang. KL03": {
+    "DIVERSOS": 14.6616
+   },
+   "Conector terminal pressão estrang. KL04": {
+    "DIVERSOS": 22.3583
+   },
+   "Conector terminal pressão estrang. KL05": {
+    "DIVERSOS": 31.7384
+   },
+   "Conector terminal pressão estrang. KLOK BAR T4": {
+    "DIVERSOS": 94.0569
+   },
+   "Conector terminal pressão estrang. KLOK BAR T5": {
+    "DIVERSOS": 113.6304
+   },
+   "Cordoalha de aço zincado 3/8\"": {
+    "DIVERSOS": 9.6756
+   },
+   "Cruzeta polimérica 90x90x2000mm": {
+    "DIVERSOS": 223.113
+   },
+   "Cruzeta polimérica 90x90x2400mm": {
+    "DIVERSOS": 250
+   },
+   "Elo fusível 10K": {
+    "DIVERSOS": 9.14
+   },
+   "Elo fusível 15K": {
+    "DIVERSOS": 9.14
+   },
+   "Elo fusível 20K": {
+    "DIVERSOS": 9.14
+   },
+   "Elo fusível 25K": {
+    "DIVERSOS": 9.14
+   },
+   "Elo fusível 40K": {
+    "DIVERSOS": 9.14
+   },
+   "Elo fusível 65K": {
+    "DIVERSOS": 9.14
+   },
+   "Elo fusível 1H": {
+    "DIVERSOS": 9.14
+   },
+   "Elo fusível 2H": {
+    "DIVERSOS": 9.14
+   },
+   "Elo fusível 3H": {
+    "DIVERSOS": 9.14
+   },
+   "Elo fusível 5H": {
+    "DIVERSOS": 9.14
+   },
+   "Elo fusível 6K": {
+    "DIVERSOS": 9.14
+   },
+   "Espaçador losangular polimérico com garras kV": {
+    "DIVERSOS": 25.971
+   },
+   "Estribo de cobre estanh. Ø 6,5 x 86 x 131mm (soldado)": {
+    "DIVERSOS": 34.4376
+   },
+   "Estribo para braço \"L\"": {
+    "DIVERSOS": 14.95
+   },
+   "Fio de alumínio coberto XLPE 10mm² para amarração": {
+    "DIVERSOS": 4.1064
+   },
+   "Fio de cobre nú 16mm² (meio dura)": {
+    "DIVERSOS": 129.363
+   },
+   "Fita isolante auto aglomerante 10mt": {
+    "DIVERSOS": 33.6384
+   },
+   "Fita isolante preta 20mt": {
+    "DIVERSOS": 12.182
+   },
+   "Frete: Entrega com descarga em": {
+    "POSTES": 21700
+   },
+   "Grampo de ancoragem polimérico cabo kV": {
+    "DIVERSOS": 28.7
+   },
+   "Haste aterramento aço cantoneira 2400x25x25x5mm": {
+    "DIVERSOS": 97.5624
+   },
+   "Isolador de ancoragem polimérico kV": {
+    "DIVERSOS": 66.9514,
+    "ISOL. ANCORAGEM": 39.62
+   },
+   "Isolador de pino polimérico kV": {
+    "DIVERSOS": 21.1365
+   },
+   "Isolador roldana 2 leitos": {
+    "DIVERSOS": 13.8627
+   },
+   "Laço preformado estai 3/8\"": {
+    "DIVERSOS": 2.364
+   },
+   "Laço preformado roldana 35mm² (púrpura)": {
+    "DIVERSOS": 5.346
+   },
+   "Laço preformado roldana 50mm² (amarelo)": {
+    "DIVERSOS": 6.4971
+   },
+   "Laço preformado roldana 70mm² (azul)": {
+    "DIVERSOS": 8.185
+   },
+   "Manilha sapatilha": {
+    "DIVERSOS": 17.94
+   },
+   "Mão francesa perfilada 993x38mm": {
+    "DIVERSOS": 56.06
+   },
+   "Mão francesa plana c/ furo oblongo 619x32x5mm": {
+    "DIVERSOS": 14.32
+   },
+   "Mão francesa plana c/ furo oblongo 726x32x5mm": {
+    "DIVERSOS": 15
+   },
+   "Massa calafetadora": {
+    "DIVERSOS": 20.3046
+   },
+   "Numeração adesiva autorefletiva 55mmx65mm 0": {
+    "DIVERSOS RE": 6.82
+   },
+   "Olhal p/ parafuso": {
+    "DIVERSOS": 13
+   },
+   "Parafuso cabeça abaulada M16 x 100mm": {
+    "DIVERSOS": 6.3609
+   },
+   "Parafuso cabeça abaulada M16 x 150mm": {
+    "DIVERSOS": 8.2692
+   },
+   "Parafuso cabeça abaulada M16 x 45mm": {
+    "DIVERSOS": 3.4683
+   },
+   "Parafuso cabeça abaulada M16 x 70mm": {
+    "DIVERSOS": 4.6799
+   },
+   "Parafuso cabeça quadrada M16 x 125mm": {
+    "DIVERSOS": 6.3609
+   },
+   "Parafuso cabeça quadrada M16 x 150mm": {
+    "DIVERSOS": 7.3
+   },
+   "Parafuso cabeça quadrada M16 x 50mm": {
+    "DIVERSOS": 23.0175
+   },
+   "Parafuso cabeça quadrada M16 x 75mm": {
+    "DIVERSOS": 5.8763
+   },
+   "Parafuso cabeça sextavada aço inox M10 x 45mm": {
+    "DIVERSOS": 9.906
+   },
+   "Parafuso cabeça sextavada aço inox M10 x 60mm": {
+    "DIVERSOS": 9.737
+   },
+   "Parafuso cabeça sextavada aço inox M10 x 75mm": {
+    "DIVERSOS": 9.737
+   },
+   "Parafuso espaçador M16 x 550mm rosca total 04 porcas": {
+    "DIVERSOS": 24.96
+   },
+   "Pára-raios distrib. polimérico kV": {
+    "DIVERSOS": 256.11,
+    "PÁRA-RAIOS": 180.6
+   },
+   "Pedra brita nº 1": {
+    "DIVERSOS RE": 175
+   },
+   "Perfil U 38 x 76 x 900mm": {
+    "DIVERSOS": 103.3344
+   },
+   "Pino haste aço p/ isol. - cruzeta aço": {
+    "DIVERSOS": 21.9616
+   },
+   "Pino haste aço p/ isol. - cruzeta madeira": {
+    "DIVERSOS": 30
+   },
+   "Placa de aço carb. 1008 (zincado) bit. 28GSG 95x400mm": {
+    "DIVERSOS RE": 10
+   },
+   "Porca olhal M16": {
+    "DIVERSOS": 11.4218
+   },
+   "Porca sextavada M10 de latão": {
+    "DIVERSOS": 0.01
+   },
+   "Poste de concreto circular 11/1000 daN": {
+    "POSTES": 2080
+   },
+   "Poste de concreto circular 11/200 daN": {
+    "POSTES": 794
+   },
+   "Poste de concreto circular 11/400 daN": {
+    "POSTES": 1238
+   },
+   "Poste de concreto circular 11/600 daN": {
+    "POSTES": 1560
+   },
+   "Poste de concreto circular 12/1000 daN": {
+    "POSTES": 2426
+   },
+   "Poste de concreto circular 12/400 daN": {
+    "POSTES": 1452
+   },
+   "Poste de concreto circular 12/600 daN": {
+    "POSTES": 1804
+   },
+   "Poste de concreto circular 9/1000 daN": {
+    "POSTES": 1767
+   },
+   "Poste de concreto circular 9/200 daN": {
+    "POSTES": 560
+   },
+   "Poste de concreto circular 9/400 daN": {
+    "POSTES": 950
+   },
+   "Poste de concreto circular 9/600 daN": {
+    "POSTES": 1168
+   },
+   "Protetor de bucha equipamentos - trafos e pára-raios": {
+    "DIVERSOS": 11.8635
+   },
+   "Sapatilha de aço": {
+    "DIVERSOS": 2.8405
+   },
+   "Sela p/ cruzeta 94 x 110mm": {
+    "DIVERSOS": 15.9965
+   },
+   "Separador vertical polimérico kV": {
+    "DIVERSOS": 39.689
+   },
+   "Suporte afastador horizontal 65x65x6x1650mm": {
+    "DIVERSOS": 449.3671
+   },
+   "Suporte equip. poste concreto seção circular 240mm": {
+    "DIVERSOS": 185.978
+   },
+   "Suporte equip. poste concreto seção circular 255mm": {
+    "DIVERSOS": 187.2039
+   },
+   "Suporte horizontal kV": {
+    "DIVERSOS": 127.0451
+   },
+   "Suporte inclinado p/ chave faca kV": {
+    "DIVERSOS": 120
+   },
+   "Suporte L para fixação de chave fusível em cruzeta": {
+    "DIVERSOS": 24.6675
+   },
+   "Suporte Z": {
+    "DIVERSOS": 24.6675
+   },
+   "Transf. trif. 30kVA-kV-": {
+    "TRAFOS": 10350
+   },
+   "Transf. trif. 45kVA-kV-": {
+    "TRAFOS": 11609
+   },
+   "Transf. trif. 75kVA-kV-": {
+    "TRAFOS": 14488
+   },
+   "Transf. trif. 112,5kVA-kV-": {
+    "TRAFOS": 18054
+   },
+   "Transf. trif. 150kVA-kV-": {
+    "TRAFOS": 26264
+   },
+   "Braço p/ ilumin. públ. Ø 48mm Ph 2369mm (médio)": {
+    "BRAÇOS IP": 149.712
+   },
+   "Cabo de cobre 2,5mm² 0,6/1kV VD": {
+    "DIVERSOS": 4.78
+   },
+   "Cabo de cobre 3x1,5mm² 0,6/1kV": {
+    "DIVERSOS": 9.99
+   },
+   "Conector cunha ramal tipo III": {
+    "DIVERSOS": 3.8013
+   },
+   "Haste cobre cilíndrica c/ conec. alta camada 1/2\"x 1,5m": {
+    "DIVERSOS": 80.08
+   },
+   "Luminária LED 100W-220V": {
+    "LUMINÁRIAS": 410.46
+   },
+   "Relé fotoeletrônico NF - 220V": {
+    "DIVERSOS": 32.0362,
+    "LUMINÁRIAS": 22.19
+   }
+  },
+  "servicos": {
+   "total": null,
+   "pctAssessoria": 0.9591,
+   "pctMaoDeObra": 0.0409
+  },
+  "operacionais": {
+   "combustivel": 60,
+   "pedagio": 12,
+   "marmitex": 30,
+   "diariaHotel": 127.5,
+   "funcionarios": 4
+  }
+ }
+}

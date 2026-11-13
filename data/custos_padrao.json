@@ -1,0 +1,152 @@
+{
+ "origem": "GPO.OBRA.cliente.xlsx (versão congelada, cláusula 4.10), abas CUSTOS DE SERVIÇOS e LISTA DE MATERIAIS",
+ "regra": "valores que cada obra nova recebe: grupos de cotação dos fornecedores, impostos de cada nota fiscal e a cidade de saída das equipes; cada obra pode mudar os seus",
+ "revisao": {
+  "versao": "",
+  "data": null,
+  "atualizadoEm": null,
+  "atualizadoPor": null
+ },
+ "gruposCotacao": [
+  "MARGEM",
+  "DIVERSOS RE",
+  "DIVERSOS",
+  "POSTES",
+  "TRAFOS",
+  "LUMINÁRIAS",
+  "BRAÇOS IP",
+  "CABOS",
+  "CONECTORES",
+  "ISOL. ANCORAGEM",
+  "CHAVES",
+  "PÁRA-RAIOS",
+  "MAT. MERGULHO"
+ ],
+ "base": "Araçoiaba",
+ "impostos": {
+  "projeto": [
+   {
+    "imposto": "DAS",
+    "aliquota": 0.06
+   }
+  ],
+  "maoDeObra": [
+   {
+    "imposto": "DAS",
+    "aliquota": 0.06
+   }
+  ],
+  "inss": 0.11,
+  "revenda": [
+   {
+    "imposto": "PIS",
+    "aliquota": 0.0065
+   },
+   {
+    "imposto": "COFINS",
+    "aliquota": 0.03
+   },
+   {
+    "imposto": "IRPJ",
+    "aliquota": 0.012
+   },
+   {
+    "imposto": "CSLL",
+    "aliquota": 0.0108
+   }
+  ]
+ },
+ "referencia": {
+  "projeto": [
+   {
+    "imposto": "PIS",
+    "aliquota": 0.0065
+   },
+   {
+    "imposto": "COFINS",
+    "aliquota": 0.03
+   },
+   {
+    "imposto": "IRPJ",
+    "aliquota": 0.048
+   },
+   {
+    "imposto": "CSLL",
+    "aliquota": 0.0288
+   },
+   {
+    "imposto": "ISS",
+    "aliquota": 0.03
+   }
+  ],
+  "maoDeObra": [
+   {
+    "imposto": "PIS",
+    "aliquota": 0.0065
+   },
+   {
+    "imposto": "COFINS",
+    "aliquota": 0.03
+   },
+   {
+    "imposto": "IRPJ",
+    "aliquota": 0.048
+   },
+   {
+    "imposto": "CSLL",
+    "aliquota": 0.0288
+   },
+   {
+    "imposto": "ISS",
+    "aliquota": 0.05
+   },
+   {
+    "imposto": "INSS",
+    "aliquota": 0.11
+   }
+  ],
+  "entrada": [
+   {
+    "imposto": "PIS",
+    "aliquota": 0.0065
+   },
+   {
+    "imposto": "COFINS",
+    "aliquota": 0.03
+   },
+   {
+    "imposto": "IRPJ",
+    "aliquota": 0.012
+   },
+   {
+    "imposto": "CSLL",
+    "aliquota": 0.0108
+   }
+  ]
+ },
+ "nota": "Na planilha, as tabelas da coluna H (PIS, COFINS, IRPJ, CSLL, ISS e INSS por nota) ficam ao lado como referência; as que entram na conta são as da coluna B.",
+ "anexo2": {
+  "maoDeObraPoste": 500,
+  "maoDeObraBracoIP": 100,
+  "maoDeObraCaixaMergulho": 2000,
+  "nota": "Mão de obra do Anexo 2 (planilha de custos): rede aérea = postes × valor por poste; iluminação pública = braços de IP × valor por braço; mergulho = caixas de concreto ÷ 2 × valor por par de caixas (células AE706, AE813 e AE760 da aba ANEXOS - CARTAS - LAUDOS)."
+ },
+ "cronograma": {
+  "entrada": true,
+  "marcos": [
+   "COMPRA MATERIAIS",
+   "PGTO. INTERLIG.",
+   "LOCAÇÃO POSTES",
+   "ENTREGA MATERIAIS",
+   "POSTES / CABOS / TRAFOS / LUMIN.",
+   "INTERLIG. / SOLICITAÇÃO / INSPEÇÃO",
+   "ASSINAT. CONTRATO INCORPOR.",
+   "ENERGIZ.",
+   "",
+   "",
+   "",
+   ""
+  ],
+  "nota": "Linha 7 da aba CRONOGRAMA FIN. FIS.: etapa prevista em cada mês. A parcela de entrada antecipa as datas em 30 dias."
+ }
+}

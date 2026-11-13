@@ -186,6 +186,9 @@ todo mundo. Para vários processos em paralelo, guardar as sessões no banco.
 | Fornecedores | 17 |
 | Diâmetro de poste e cintas | 15 bitolas |
 | Dados técnicos de cabos, GED aplicável, serviços, unidades | 86 |
+| Preços, fabricantes e fornecedores de referência (lista de materiais, colunas Z, G e I) | 266 |
+| Custos e impostos padrão, mão de obra do Anexo 2 e etapas do cronograma | 1 |
+| Modelos de documentos (memorial, termos, cartas, laudos, Anexo 2) | 12 |
 
 Os preços de materiais e serviços entram em branco, aguardando a tabela vigente.
 
@@ -203,7 +206,24 @@ A fórmula foi conferida contra as 3.999 linhas e reproduz todas.
 
 ---
 
-## Próximos módulos
+## Módulos da obra
 
-Cálculo de demanda, vãos entre pontos, queda de tensão, esforço mecânico,
-lista de materiais, custos e impostos, TAGs e documentos.
+| Aba | O que faz | Aba da planilha |
+|---|---|---|
+| Folha de dados | dados do cliente, da obra, do projeto e da empreiteira, com validação | FOLHA DE DADOS |
+| Vãos entre pontos | pontos, vãos, transformadores e demanda | VÃOS ENTRE PONTOS |
+| Queda de tensão | queda por trecho e por transformador | QUEDA DE TENSÃO TRAFO (n) |
+| Esforço mecânico | resultante, poste, estruturas, equipamento e elo | ESFORÇO MECÂNICO |
+| Cintas e suporte | cintas e suportes por poste | CINTAS E SUPORTE TRAFO |
+| Lista de materiais | quantidades de projeto e para cotação, com valores | LISTA DE MATERIAIS |
+| Custos e resultado | menor cotação, impostos por nota, custos operacionais e resultado | CUSTOS DE SERVIÇOS |
+| Cronograma | pedidos por grupo de fornecedor em parcelas mensais | CRONOGRAMA FIN. FIS. |
+| TAGs do projeto | TAGs de cada poste e quadro do ponto de interligação | TAGs PROJETO |
+| Documentos | memorial, termos, cartas, laudos e planilhas de custos do Anexo 2 | MEMORIAL, TERMOS, ANEXOS |
+| Validação | tudo o que as abas conferem, num lugar só | ERROS (Localização) |
+
+Cada aba com cálculo tem a **Auditoria de cálculo**, que refaz as contas passo a
+passo. O botão **Exportar Excel** gera um `.xlsx` com as abas da obra e **PDF desta
+aba** abre a impressão do navegador (Salvar como PDF). Os documentos saem dos
+modelos do cadastro **Modelos de documentos**, e cada obra pode ajustar o texto de
+um bloco sem mexer no modelo.

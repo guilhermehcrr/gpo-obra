@@ -1,0 +1,1465 @@
+{
+ "origem": "GPO.OBRA.cliente.xlsx (versão congelada, cláusula 4.10), aba LISTA DE MATERIAIS, colunas Z, G e I",
+ "regra": "preço de referência (só para comparar com a cotação, não entra no total), fabricante (sai na planilha de custos do Anexo 2) e fornecedor (sai no cronograma físico-financeiro) de cada material",
+ "items": [
+  {
+   "material": "Abraçad. plást. PT 7,6x390mm (poliam. resist. a UV)",
+   "preco": 0.9929,
+   "fabricante": "HELLERMANN",
+   "fornecedor": "REDE ELÉTRICA"
+  },
+  {
+   "material": "Abraçad. plást. PT 8,8x1000mm (poliam. resist. a UV)",
+   "preco": 4.118,
+   "fabricante": "HELLERMANN",
+   "fornecedor": "REDE ELÉTRICA"
+  },
+  {
+   "material": "Abraçadeira especial p/ fixação de cabos Ø 20,5-32mm",
+   "preco": 41.02,
+   "fabricante": "KIT",
+   "fornecedor": "TRIFÁSICA"
+  },
+  {
+   "material": "Alça pref. distr. 1/0AWG CA (amarelo)",
+   "preco": 9.1302,
+   "fabricante": "PLP",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Alça pref. distr. 35mm² (vermelho)",
+   "preco": 6.5849,
+   "fabricante": "PLP",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Alça pref. distr. 50mm² (verde)",
+   "preco": 9.1795,
+   "fabricante": "MOHR",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Alça pref. distr. 70mm² (preto)",
+   "preco": 12.086,
+   "fabricante": "PLP",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Alça pref. estai 1/4\" (6,4MR - amarela)",
+   "fabricante": "PLP",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Alça pref. estai 3/8\" (9,5MR - laranja)",
+   "preco": 12.4638,
+   "fabricante": "PLP",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Anel elast. 160mm p/ isol. de pino polim.15/25kV VM",
+   "fabricante": "PLP",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Arame aço zincado 4 BWG",
+   "preco": 29.325,
+   "fabricante": "BELGO",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Areia grossa",
+   "preco": 200,
+   "fornecedor": "REDE ELÉTRICA"
+  },
+  {
+   "material": "Armação secundária de 1 estribo",
+   "preco": 18.3885,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Arruela quadrada 50mm x 3mm furo Ø 18mm",
+   "preco": 1.8174,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Arruela redonda de pressão M10 de aço inox",
+   "preco": 0.01,
+   "fornecedor": "REDE ELÉTRICA"
+  },
+  {
+   "material": "Arruela redonda de pressão M6 de aço inox",
+   "preco": 0.01,
+   "fornecedor": "REDE ELÉTRICA"
+  },
+  {
+   "material": "Arruela redonda lisa M10 de aço inox",
+   "preco": 0.01,
+   "fornecedor": "REDE ELÉTRICA"
+  },
+  {
+   "material": "Arruela redonda lisa M6 de aço inox",
+   "preco": 0.01,
+   "fornecedor": "REDE ELÉTRICA"
+  },
+  {
+   "material": "Base para relê fotoelétrico",
+   "fabricante": "TECNOWATT",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Braço anti-balanço kV",
+   "preco": 21.2685,
+   "fabricante": "PLP",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Braço p/ ilumin. públ. Ø 33,5mm Ph 1991mm (curto)",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "ILUMITEL"
+  },
+  {
+   "material": "Braço p/ ilumin. públ. Ø 48mm Ph 2369mm (médio)",
+   "preco": 200,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "BMT"
+  },
+  {
+   "material": "Braço p/ ilumin. públ. Ø 48mm Ph 3519mm (longo)",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "BMT"
+  },
+  {
+   "material": "Braço tipo C kV",
+   "preco": 123.7113,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Braço tipo L kV",
+   "preco": 80.73,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cabo alumínio multiplex. 3x120mm²+70mm² 0,6/1kV",
+   "preco": 52.42,
+   "fabricante": "NEXANS",
+   "fornecedor": "NEO ALUMÍNIO"
+  },
+  {
+   "material": "Cabo alumínio multiplex. 3x35mm²+35mm² 0,6/1kV",
+   "preco": 17.11,
+   "fabricante": "NEXANS",
+   "fornecedor": "NEO ALUMÍNIO"
+  },
+  {
+   "material": "Cabo alumínio multiplex. 3x50mm²+50mm² 0,6/1kV",
+   "preco": 22.85,
+   "fabricante": "NEXANS",
+   "fornecedor": "NEO ALUMÍNIO"
+  },
+  {
+   "material": "Cabo alumínio multiplex. 3x70mm²+70mm² 0,6/1kV",
+   "preco": 32.63,
+   "fabricante": "NEXANS",
+   "fornecedor": "NEO ALUMÍNIO"
+  },
+  {
+   "material": "Cabo alumínio nú 1/0 CA",
+   "preco": 51.4993,
+   "fabricante": "NEXANS",
+   "fornecedor": "NEO ALUMÍNIO"
+  },
+  {
+   "material": "Cabo de alumínio protegido XLPE 70mm² kV",
+   "preco": 10.0875,
+   "fabricante": "NEXANS",
+   "fornecedor": "NEO ALUMÍNIO"
+  },
+  {
+   "material": "Cabo de cobre 2,5mm² 0,6/1kV VD",
+   "preco": 3.13,
+   "fabricante": "INDUSCABOS",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cabo de cobre 3x1,5mm² 0,6/1kV",
+   "preco": 6.5,
+   "fabricante": "INDUSCABOS",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cabo de cobre coberto XLPE 16mm² 15kV",
+   "preco": 21.9177,
+   "fabricante": "NEXANS",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cabo de cobre flexível 10mm² 0,6/1kV PT",
+   "preco": 11.7065,
+   "fabricante": "INDUSCABOS",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cabo de cobre flexível 120mm² 0,6/1kV AZCL",
+   "fabricante": "INDUSCABOS",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Cabo de cobre flexível 120mm² 0,6/1kV PT",
+   "fabricante": "INDUSCABOS",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Cabo de cobre flexível 150mm² 0,6/1kV AZCL",
+   "fabricante": "INDUSCABOS",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Cabo de cobre flexível 150mm² 0,6/1kV PT",
+   "fabricante": "INDUSCABOS",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Cabo de cobre flexível 185mm² 0,6/1kV AZCL",
+   "fabricante": "INDUSCABOS",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Cabo de cobre flexível 185mm² 0,6/1kV PT",
+   "fabricante": "INDUSCABOS",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Cabo de cobre flexível 240mm² 0,6/1kV AZCL",
+   "fabricante": "INDUSCABOS",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Cabo de cobre flexível 240mm² 0,6/1kV PT",
+   "fabricante": "INDUSCABOS",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Cabo de cobre flexível 300mm² 0,6/1kV AZCL",
+   "fabricante": "INDUSCABOS",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Cabo de cobre flexível 300mm² 0,6/1kV PT",
+   "fabricante": "INDUSCABOS",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Cabo de cobre flexível 400mm² 0,6/1kV AZCL",
+   "fabricante": "INDUSCABOS",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Cabo de cobre flexível 400mm² 0,6/1kV PT",
+   "fabricante": "INDUSCABOS",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Cabo de cobre flexível 50mm² 0,6/1kV AZCL",
+   "fabricante": "INDUSCABOS",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Cabo de cobre flexível 50mm² 0,6/1kV PT",
+   "fabricante": "INDUSCABOS",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Cabo de cobre flexível 70mm² 0,6/1kV AZCL",
+   "fabricante": "INDUSCABOS",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Cabo de cobre flexível 70mm² 0,6/1kV PT",
+   "fabricante": "INDUSCABOS",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Cabo de cobre flexível 95mm² 0,6/1kV AZCL",
+   "fabricante": "INDUSCABOS",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Cabo de cobre flexível 95mm² 0,6/1kV PT",
+   "fabricante": "INDUSCABOS",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Cabo de cobre flexível PVC 35mm² 750V VD",
+   "preco": 28.5,
+   "fabricante": "INDUSCABOS",
+   "fornecedor": "COMESP"
+  },
+  {
+   "material": "Cabo de cobre torcido 2x1,5mm² 750V PT e BC",
+   "fabricante": "INDUSCABOS",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cabo isolado para o mergulho 01",
+   "preco": 54.6832,
+   "fabricante": "PRYSMIAN",
+   "fornecedor": "SULMINAS"
+  },
+  {
+   "material": "Cabo isolado para o mergulho 02",
+   "preco": 54.6832,
+   "fabricante": "PRYSMIAN",
+   "fornecedor": "SULMINAS"
+  },
+  {
+   "material": "Cabo isolado para o mergulho 03",
+   "preco": 54.6832,
+   "fabricante": "PRYSMIAN",
+   "fornecedor": "SULMINAS"
+  },
+  {
+   "material": "Cabo isolado para o mergulho 04",
+   "preco": 54.6832,
+   "fabricante": "PRYSMIAN",
+   "fornecedor": "SULMINAS"
+  },
+  {
+   "material": "Caixa de concreto CS2 520x1070x1100mm",
+   "preco": 1994.55,
+   "fabricante": "AVR",
+   "fornecedor": "AVR"
+  },
+  {
+   "material": "Cantoneira auxiliar para braço C",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Cartucho metálico azul",
+   "preco": 2.5973,
+   "fabricante": "CBC",
+   "fornecedor": "KRJ"
+  },
+  {
+   "material": "Cartucho metálico vermelho",
+   "preco": 1.3234,
+   "fabricante": "CBC",
+   "fornecedor": "KRJ"
+  },
+  {
+   "material": "Chapa para fixação de isolador de pino",
+   "fabricante": "MAURIZIO",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Chave fusível 300A base C loadbuster kV",
+   "preco": 420.1238,
+   "fabricante": "MAURIZIO",
+   "fornecedor": "BALESTRO"
+  },
+  {
+   "material": "Chave seccionadora de faca unipolar 630A base C loadbuster kV",
+   "fabricante": "MAURIZIO",
+   "fornecedor": "BALESTRO"
+  },
+  {
+   "material": "Cimento saco 50kg",
+   "preco": 35,
+   "fornecedor": "REDE ELÉTRICA"
+  },
+  {
+   "material": "Cinta para poste seção circular Ø 140mm (c/ parafusos",
+   "preco": 28.8984,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cinta para poste seção circular Ø 150mm (c/ parafusos",
+   "preco": 29.7505,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cinta para poste seção circular Ø 160mm (c/ parafusos",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cinta para poste seção circular Ø 170mm (c/ parafusos",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cinta para poste seção circular Ø 180mm (c/ parafusos",
+   "preco": 32.2023,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cinta para poste seção circular Ø 190mm (c/ parafusos",
+   "preco": 32.8153,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cinta para poste seção circular Ø 200mm (c/ parafusos",
+   "preco": 33.1442,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cinta para poste seção circular Ø 210mm (c/ parafusos",
+   "preco": 33.787,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cinta para poste seção circular Ø 220mm (c/ parafusos",
+   "preco": 34.4598,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cinta para poste seção circular Ø 230mm (c/ parafusos",
+   "preco": 35.1026,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cinta para poste seção circular Ø 240mm (c/ parafusos",
+   "preco": 35.9697,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cinta para poste seção circular Ø 250mm (c/ parafusos",
+   "preco": 36.8368,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cinta para poste seção circular Ø 260mm (c/ parafusos",
+   "preco": 37.2554,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cinta para poste seção circular Ø 270mm (c/ parafusos",
+   "preco": 38.7803,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cinta para poste seção circular Ø 280mm (c/ parafusos",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cinta para poste seção circular Ø 290mm (c/ parafusos",
+   "preco": 39.0644,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cinta para poste seção circular Ø 300mm (c/ parafusos",
+   "preco": 40.3052,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cinta para poste seção circular Ø 310mm (c/ parafusos",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cinta para poste seção circular Ø 320mm (c/ parafusos",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cinta para poste seção circular Ø 330mm (c/ parafusos",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cinta para poste seção circular Ø 340mm (c/ parafusos",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cinta para poste seção circular Ø 350mm (c/ parafusos",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cinta para poste seção circular Ø 360mm (c/ parafusos",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cinta para poste seção circular Ø 370mm (c/ parafusos",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cobertura para conector cunha 200x400mm",
+   "preco": 161.764,
+   "fabricante": "3M",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Conector cunha alumínio CN10",
+   "preco": 19.7366,
+   "fabricante": "INCESA",
+   "fornecedor": "REDE ELÉTRICA"
+  },
+  {
+   "material": "Conector cunha alumínio CN13",
+   "preco": 9.1428,
+   "fabricante": "INCESA",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Conector cunha alumínio CN6",
+   "preco": 17.0837,
+   "fabricante": "INCESA",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Conector cunha ramal tipo III",
+   "preco": 3.8,
+   "fabricante": "INTELLI",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Conector garra de linha viva P 4-1/0 D 6-2/0 100A",
+   "preco": 75.3611,
+   "fabricante": "INCESA",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Conector isolado torção para condutor de cobre",
+   "fabricante": "3M",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Conector parafuso fendido de cobre 35mm²",
+   "preco": 10.6092,
+   "fabricante": "INTELLI",
+   "fornecedor": "REDE ELÉTRICA"
+  },
+  {
+   "material": "Conector perfuração 120mm² / 120mm²",
+   "preco": 22.4072,
+   "fabricante": "INCESA",
+   "fornecedor": "REDE ELÉTRICA"
+  },
+  {
+   "material": "Conector perfuração 16-70mm² / 1,5-6mm²",
+   "fabricante": "INCESA",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Conector perfuração 35 a 120mm² - 4 saídas",
+   "preco": 48.0136,
+   "fabricante": "KRJ",
+   "fornecedor": "REDE ELÉTRICA"
+  },
+  {
+   "material": "Conector terminal pressão estrang. KL03",
+   "preco": 12.9849,
+   "fabricante": "KRJ",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Conector terminal pressão estrang. KL04",
+   "preco": 19.9619,
+   "fabricante": "KRJ",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Conector terminal pressão estrang. KL05",
+   "preco": 29.7305,
+   "fabricante": "KRJ",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Conector terminal pressão estrang. KL06",
+   "fabricante": "KRJ",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Conector terminal pressão estrang. KL07",
+   "fabricante": "KRJ",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Conector terminal pressão estrang. KL08",
+   "fabricante": "KRJ",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Conector terminal pressão estrang. KL09",
+   "fabricante": "KRJ",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Conector terminal pressão estrang. KLOK BAR T4",
+   "fabricante": "KRJ",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Conector terminal pressão estrang. KLOK BAR T5",
+   "fabricante": "KRJ",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cordoalha de aço zincado 1/4\"",
+   "fabricante": "BELGO",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cordoalha de aço zincado 3/8\"",
+   "preco": 9.6756,
+   "fabricante": "BELGO",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cruzeta de aço perfil U (8mm) 102x49x2800mm",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cruzeta polimérica 90x90x2000mm",
+   "preco": 206.0366,
+   "fabricante": "WISEWOOD",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Cruzeta polimérica 90x90x2400mm",
+   "fabricante": "WISEWOOD",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Curva de PVC 4\"x90°",
+   "preco": 61.8995,
+   "fabricante": "TIGRE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Duto PEAD 4\"",
+   "preco": 19.56,
+   "fabricante": "NOVOFLEX",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Eletroduto de aço galv. 4\"x3m NBR5598 rosca BSP",
+   "preco": 473.092,
+   "fabricante": "MULTIDUTO",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Elo Fusível",
+   "fabricante": "ELETROFUSI",
+   "fornecedor": "DISMEP",
+   "preco": 9.1424
+  },
+  {
+   "material": "Elo fusível 10K",
+   "fabricante": "ELETROFUSI",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Elo fusível 12K",
+   "fabricante": "ELETROFUSI",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Elo fusível 15K",
+   "fabricante": "ELETROFUSI",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Elo fusível 1H",
+   "fabricante": "ELETROFUSI",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Elo fusível 20K",
+   "fabricante": "ELETROFUSI",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Elo fusível 25K",
+   "fabricante": "ELETROFUSI",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Elo fusível 2H",
+   "fabricante": "ELETROFUSI",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Elo fusível 3H",
+   "fabricante": "ELETROFUSI",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Elo fusível 40K",
+   "fabricante": "ELETROFUSI",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Elo fusível 5H",
+   "fabricante": "ELETROFUSI",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Elo fusível 65K",
+   "fabricante": "ELETROFUSI",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Elo fusível 6K",
+   "fabricante": "ELETROFUSI",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Elo fusível 8K",
+   "fabricante": "ELETROFUSI",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Espaçador losangular polimérico com garras kV",
+   "preco": 25.971,
+   "fabricante": "PLP",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Estribo de cobre estanh. Ø 6,5 x 86 x 131mm (soldado)",
+   "preco": 26.4731,
+   "fabricante": "INTELLI",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Estribo para braço \"L\"",
+   "preco": 12.6477,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Fecho de aço inox 304 p/ fita de 1/2\"",
+   "preco": 1.562,
+   "fabricante": "BRASBAND",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Fio de alumínio coberto XLPE 10mm² para amarração",
+   "preco": 4.1064,
+   "fabricante": "INDUSCABOS",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Fio de cobre nú 16mm² (meio dura)",
+   "preco": 112.35,
+   "fabricante": "INDUSCABOS",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Fita de aço inox 304 1/2\"x0,6mm",
+   "preco": 4.9984,
+   "fabricante": "BRASBAND",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Fita isolante auto aglomerante 10mt",
+   "preco": 29.4533,
+   "fabricante": "3M",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Fita isolante azul 20mt",
+   "preco": 6.6768,
+   "fabricante": "3M",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Fita isolante branca 20mt",
+   "preco": 6.6768,
+   "fabricante": "3M",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Fita isolante preta 20mt",
+   "preco": 12.182,
+   "fabricante": "3M",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Fita isolante vermelha 20mt",
+   "preco": 6.6768,
+   "fabricante": "3M",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Frete: Entrega com descarga em",
+   "fabricante": "0",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Grampo de ancoragem polimérico cabo kV",
+   "preco": 26.084,
+   "fabricante": "VICENTINO'S",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Haste aterramento aço cantoneira 2400x25x25x5mm",
+   "preco": 75.118,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Haste cobre cilíndrica c/ conec. alta camada 1/2\"x 1,5m",
+   "preco": 35.16,
+   "fabricante": "INTELLI",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Isolador castanha de porcelana 90x85mm",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Isolador de ancoragem polimérico kV",
+   "preco": 61.8076,
+   "fabricante": "VICENTINO'S",
+   "fornecedor": "BALESTRO"
+  },
+  {
+   "material": "Isolador de pino polimérico kV",
+   "preco": 21.1365,
+   "fabricante": "VICENTINO'S",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Isolador roldana 2 leitos",
+   "preco": 13.8627,
+   "fabricante": "GERMER",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Kit removível 100W-220V",
+   "fabricante": "DEMAPE",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Kit removível 150W-220V",
+   "fabricante": "DEMAPE",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Kit removível 250W-220V",
+   "fabricante": "DEMAPE",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Lamina desligadora de cobre 300A kV",
+   "preco": 196.0503,
+   "fabricante": "MAURIZIO",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Laço preformado estai 3/8\"",
+   "fabricante": "PLP",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Laço preformado roldana 1/0AWG CA (amarelo)",
+   "fabricante": "PLP",
+   "fornecedor": "DIVERSOS 2"
+  },
+  {
+   "material": "Laço preformado roldana 35mm² (púrpura)",
+   "preco": 5.346,
+   "fabricante": "PLP",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Laço preformado roldana 50mm² (amarelo)",
+   "preco": 6.4971,
+   "fabricante": "PLP",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Laço preformado roldana 70mm² (azul)",
+   "preco": 8.185,
+   "fabricante": "PLP",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Luminária LED 100W-220V",
+   "preco": 437.2,
+   "fabricante": "DEMAPE",
+   "fornecedor": "DEMAPE"
+  },
+  {
+   "material": "Luminária LED 150W-220V",
+   "fabricante": "DEMAPE",
+   "fornecedor": "DEMAPE"
+  },
+  {
+   "material": "Luminária LED 80W-220V",
+   "fabricante": "REEME",
+   "fornecedor": "DEMAPE"
+  },
+  {
+   "material": "Luminária fechada V.S. 100W-220V-E40",
+   "fabricante": "REEME",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Luminária fechada V.S. 150W-220V-E40",
+   "fabricante": "REEME",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Luminária fechada V.S. 250W-220V-E40",
+   "fabricante": "REEME",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Luminária integrada V.S. 100W-220V-E40",
+   "fabricante": "REEME",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Luminária integrada V.S. 150W-220V-E40",
+   "fabricante": "REEME",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Luminária integrada V.S. 250W-220V-E40",
+   "fabricante": "REEME",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Lâmpada V.S. alta pressão 100W-220V-E40",
+   "fabricante": "OSRAM",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Lâmpada V.S. alta pressão 150W-220V-E40",
+   "fabricante": "OSRAM",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Lâmpada V.S. alta pressão 250W-220V-E40",
+   "fabricante": "OSRAM",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Manilha sapatilha",
+   "preco": 15.732,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Massa calafetadora",
+   "preco": 20.3046,
+   "fabricante": "3M",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Mão francesa perfilada 1534x38mm",
+   "preco": 77.4111,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Mão francesa perfilada 1971x48mm",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Mão francesa perfilada 993x38mm",
+   "preco": 53.6257,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Mão francesa plana c/ furo oblongo 1053x32x5mm",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Mão francesa plana c/ furo oblongo 619x32x5mm",
+   "preco": 14.3221,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Mão francesa plana c/ furo oblongo 726x32x5mm",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Numeração adesiva autorefletiva 55mmx65mm 0",
+   "preco": 7.5,
+   "fabricante": "3M",
+   "fornecedor": "REDE ELÉTRICA"
+  },
+  {
+   "material": "Numeração adesiva autorefletiva 55mmx65mm 1",
+   "fabricante": "3M",
+   "fornecedor": "REDE ELÉTRICA"
+  },
+  {
+   "material": "Numeração adesiva autorefletiva 55mmx65mm 2",
+   "fabricante": "3M",
+   "fornecedor": "REDE ELÉTRICA"
+  },
+  {
+   "material": "Numeração adesiva autorefletiva 55mmx65mm 3",
+   "fabricante": "3M",
+   "fornecedor": "REDE ELÉTRICA"
+  },
+  {
+   "material": "Numeração adesiva autorefletiva 55mmx65mm 4",
+   "fabricante": "3M",
+   "fornecedor": "REDE ELÉTRICA"
+  },
+  {
+   "material": "Numeração adesiva autorefletiva 55mmx65mm 5",
+   "fabricante": "3M",
+   "fornecedor": "REDE ELÉTRICA"
+  },
+  {
+   "material": "Numeração adesiva autorefletiva 55mmx65mm 6 / 9",
+   "fabricante": "3M",
+   "fornecedor": "REDE ELÉTRICA"
+  },
+  {
+   "material": "Numeração adesiva autorefletiva 55mmx65mm 7",
+   "fabricante": "3M",
+   "fornecedor": "REDE ELÉTRICA"
+  },
+  {
+   "material": "Numeração adesiva autorefletiva 55mmx65mm 8",
+   "fabricante": "3M",
+   "fornecedor": "REDE ELÉTRICA"
+  },
+  {
+   "material": "Olhal p/ parafuso",
+   "preco": 16.0632,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Parafuso cabeça abaulada M16 x 100mm",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Parafuso cabeça abaulada M16 x 150mm",
+   "preco": 9.7837,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Parafuso cabeça abaulada M16 x 45mm",
+   "preco": 3.4683,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Parafuso cabeça abaulada M16 x 70mm",
+   "preco": 5.1324,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Parafuso cabeça quadrada M16 x 125mm",
+   "preco": 11.2073,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Parafuso cabeça quadrada M16 x 150mm",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Parafuso cabeça quadrada M16 x 50mm",
+   "preco": 3.756,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Parafuso cabeça quadrada M16 x 75mm",
+   "preco": 6.1792,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Parafuso cabeça sextavada aço inox M10 x 45mm",
+   "fornecedor": "REDE ELÉTRICA"
+  },
+  {
+   "material": "Parafuso cabeça sextavada aço inox M10 x 60mm",
+   "preco": 9.737,
+   "fornecedor": "REDE ELÉTRICA"
+  },
+  {
+   "material": "Parafuso cabeça sextavada aço inox M10 x 75mm",
+   "preco": 9.737,
+   "fornecedor": "REDE ELÉTRICA"
+  },
+  {
+   "material": "Parafuso cabeça sextavada aço inox M6 x 15mm",
+   "preco": 9.737,
+   "fornecedor": "REDE ELÉTRICA"
+  },
+  {
+   "material": "Parafuso espaçador M16 x 550mm rosca total 04 porcas",
+   "preco": 18.3407,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Pedra brita nº 1",
+   "preco": 200,
+   "fornecedor": "REDE ELÉTRICA"
+  },
+  {
+   "material": "Perfil U 38 x 76 x 900mm",
+   "preco": 115.782,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Pino haste aço p/ isol. - cruzeta aço",
+   "preco": 23.3071,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Pino haste aço p/ isol. - cruzeta madeira",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Placa de aço carb. 1008 (zincado) bit. 28GSG 95x400mm",
+   "preco": 15,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "REDE ELÉTRICA"
+  },
+  {
+   "material": "Porca olhal M16",
+   "preco": 11.4218,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Porca sextavada M10 de latão",
+   "preco": 0.01,
+   "fornecedor": "REDE ELÉTRICA"
+  },
+  {
+   "material": "Porca sextavada M6 de aço inox",
+   "preco": 0.01,
+   "fornecedor": "REDE ELÉTRICA"
+  },
+  {
+   "material": "Poste de concreto circular 11/1000 daN",
+   "fabricante": "CONCREFER",
+   "fornecedor": "CONCREFER"
+  },
+  {
+   "material": "Poste de concreto circular 11/1500 daN",
+   "fabricante": "CONCREFER",
+   "fornecedor": "CONCREFER"
+  },
+  {
+   "material": "Poste de concreto circular 11/200 daN",
+   "fabricante": "CONCREFER",
+   "fornecedor": "CONCREFER"
+  },
+  {
+   "material": "Poste de concreto circular 11/400 daN",
+   "fabricante": "CONCREFER",
+   "fornecedor": "CONCREFER"
+  },
+  {
+   "material": "Poste de concreto circular 11/600 daN",
+   "fabricante": "CONCREFER",
+   "fornecedor": "CONCREFER"
+  },
+  {
+   "material": "Poste de concreto circular 12/1000 daN",
+   "preco": 2695,
+   "fabricante": "CONCREFER",
+   "fornecedor": "CONCREFER"
+  },
+  {
+   "material": "Poste de concreto circular 12/1200 daN",
+   "fabricante": "CONCREFER",
+   "fornecedor": "CONCREFER"
+  },
+  {
+   "material": "Poste de concreto circular 12/1500 daN",
+   "fabricante": "CONCREFER",
+   "fornecedor": "CONCREFER"
+  },
+  {
+   "material": "Poste de concreto circular 12/400 daN",
+   "preco": 1527,
+   "fabricante": "CONCREFER",
+   "fornecedor": "CONCREFER"
+  },
+  {
+   "material": "Poste de concreto circular 12/600 daN",
+   "preco": 1928,
+   "fabricante": "CONCREFER",
+   "fornecedor": "CONCREFER"
+  },
+  {
+   "material": "Poste de concreto circular 9/1000 daN",
+   "fabricante": "CONCREFER",
+   "fornecedor": "CONCREFER"
+  },
+  {
+   "material": "Poste de concreto circular 9/200 daN",
+   "preco": 705,
+   "fabricante": "CONCREFER",
+   "fornecedor": "CONCREFER"
+  },
+  {
+   "material": "Poste de concreto circular 9/400 daN",
+   "preco": 994,
+   "fabricante": "CONCREFER",
+   "fornecedor": "CONCREFER"
+  },
+  {
+   "material": "Poste de concreto circular 9/600 daN",
+   "fabricante": "CONCREFER",
+   "fornecedor": "CONCREFER"
+  },
+  {
+   "material": "Presilha para cabo mensageiro",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Protetor de bucha equipamentos - trafos e pára-raios",
+   "preco": 11.8635,
+   "fabricante": "ASW",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Pára-raios distrib. polimérico kV",
+   "preco": 185.5968,
+   "fabricante": "BALESTRO",
+   "fornecedor": "BALESTRO"
+  },
+  {
+   "material": "Reator externo V.S. alta pressão 100W - 220V",
+   "fabricante": "DEMAPE",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Reator externo V.S. alta pressão 150W - 220V",
+   "fabricante": "DEMAPE",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Reator externo V.S. alta pressão 250W - 220V",
+   "fabricante": "DEMAPE",
+   "fornecedor": "A DEFINIR"
+  },
+  {
+   "material": "Relé fotoeletrônico NF - 220V",
+   "preco": 32.04,
+   "fabricante": "TECNOWATT",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Sapatilha de aço",
+   "preco": 2.691,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Sela p/ cruzeta 116 x 110mm",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Sela p/ cruzeta 94 x 110mm",
+   "preco": 19.006,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Separador vertical polimérico kV",
+   "fabricante": "PLP",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Suporte L para fixação de chave fusível em cruzeta",
+   "preco": 22.8735,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Suporte Z",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Suporte afastador horizontal 65x65x6x1650mm",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Suporte equip. poste concreto seção circular 240mm",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Suporte equip. poste concreto seção circular 255mm",
+   "preco": 157.3039,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Suporte equip. poste concreto seção circular 285mm",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Suporte equip. poste concreto seção circular 350mm",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Suporte equip. poste concreto seção circular 380mm",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Suporte horizontal kV",
+   "preco": 158.7391,
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Suporte horizontal p/ chave faca kV",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Suporte inclinado p/ chave faca kV",
+   "fabricante": "ROMAGNOLE",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Tampa de ferro articulada s/ recobrimento p/ caixa CS2",
+   "preco": 1390,
+   "fabricante": "FUMINAS",
+   "fornecedor": "FUMINAS"
+  },
+  {
+   "material": "Terminal compr. cobre estanh. s/ janela 16mm²",
+   "preco": 2.47,
+   "fabricante": "ICOTEMA",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Terminal dupla compr. cobre estanh. s/ janela 35mm²",
+   "preco": 4.9984,
+   "fabricante": "INTELLI",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Terminal para o mergulho 1",
+   "preco": 10.0776,
+   "fabricante": "INTELLI",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Terminal para o mergulho 2",
+   "preco": 10.0776,
+   "fabricante": "INTELLI",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Terminal para o mergulho 3",
+   "preco": 10.0776,
+   "fabricante": "INTELLI",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Terminal para o mergulho 4",
+   "preco": 10.0776,
+   "fabricante": "INTELLI",
+   "fornecedor": "DISMEP"
+  },
+  {
+   "material": "Terminação contrátil a frio ext. 16-95mm²",
+   "preco": 289.66,
+   "fabricante": "PRYSMIAN",
+   "fornecedor": "TRIFÁSICA"
+  },
+  {
+   "material": "Tora de madeira preservada Ø 150mm x 1m",
+   "fabricante": "ICOTEMA",
+   "fornecedor": "REDE ELÉTRICA"
+  },
+  {
+   "material": "Transf. trif. 112,5kVA-kV-",
+   "fabricante": "ZAGO",
+   "fornecedor": "ZAGO"
+  },
+  {
+   "material": "Transf. trif. 150kVA-kV-",
+   "fabricante": "ZAGO",
+   "fornecedor": "ZAGO"
+  },
+  {
+   "material": "Transf. trif. 15kVA-kV-",
+   "preco": 18684,
+   "fabricante": "ZAGO",
+   "fornecedor": "ZAGO"
+  },
+  {
+   "material": "Transf. trif. 225kVA-kV-",
+   "fabricante": "ZAGO",
+   "fornecedor": "ZAGO"
+  },
+  {
+   "material": "Transf. trif. 300kVA-kV-",
+   "preco": 14684,
+   "fabricante": "ZAGO",
+   "fornecedor": "ZAGO"
+  },
+  {
+   "material": "Transf. trif. 30kVA-kV-",
+   "fabricante": "ZAGO",
+   "fornecedor": "ZAGO"
+  },
+  {
+   "material": "Transf. trif. 45kVA-kV-",
+   "fabricante": "ZAGO",
+   "fornecedor": "ZAGO"
+  },
+  {
+   "material": "Transf. trif. 75kVA-kV-",
+   "fabricante": "ZAGO",
+   "fornecedor": "ZAGO"
+  }
+ ]
+}

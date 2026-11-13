@@ -1,0 +1,870 @@
+{
+ "origem": "GPO.OBRA.cliente.xlsx (versão congelada, cláusula 4.10), abas MEMORIAL DESCRITIVO TÉCNICO, TERMOS DE RESPONSABILIDADE e ANEXOS - CARTAS - LAUDOS",
+ "regra": "{campo} recebe o dado da obra; {?condição}…{/?} só entra quando a condição vale e {!condição}…{/!} quando não vale. Tabelas e assinaturas são montadas pelo sistema.",
+ "revisao": {
+  "versao": "",
+  "data": null,
+  "atualizadoEm": null,
+  "atualizadoPor": null
+ },
+ "items": [
+  {
+   "id": "memorial",
+   "grupo": "Memorial",
+   "titulo": "Memorial descritivo técnico",
+   "aba": "MEMORIAL DESCRITIVO TÉCNICO",
+   "blocos": [
+    {
+     "t": "timbre"
+    },
+    {
+     "t": "titulo",
+     "x": "MEMORIAL DESCRITIVO"
+    },
+    {
+     "t": "h",
+     "x": "ÍNDICE"
+    },
+    {
+     "t": "linhas",
+     "x": [
+      "1 - INFORMAÇÕES SOBRE A OBRA",
+      "2 - OBJETIVO",
+      "3 - CARACTERÍSTICAS TÉCNICAS",
+      "     3.1 - REDE PROJETADA",
+      "     3.2 - TENSÃO E FREQUÊNCIA",
+      "     3.3 - POSTEAÇÃO",
+      "     3.4 - TRANSFORMADOR",
+      "     3.5 - REDE PRIMÁRIA",
+      "     3.6 - REDE SECUNDÁRIA",
+      "     3.7 - PROTEÇÃO",
+      "     3.8 - ATERRAMENTO",
+      "     3.9 - DIVERSOS",
+      "     3.10 - ILUMINAÇÃO PÚBLICA",
+      "4 - CÁLCULO DE DEMANDA",
+      "5 - DIMENSIONAMENTO DOS TRANSFORMADORES",
+      "6 - NORMAS APLICADAS",
+      "7 - OBSERVAÇÕES E/OU REVISÕES"
+     ]
+    },
+    {
+     "t": "quebra"
+    },
+    {
+     "t": "h",
+     "x": "1 - INFORMAÇÕES SOBRE A OBRA:"
+    },
+    {
+     "t": "linhas",
+     "x": [
+      "1.1 - OBRA: {empreendimento}",
+      "1.2 - LOCAL: Bairro {bairroObra}, {municipio} - {uf}",
+      "1.3 - CLIENTE: {cliente}",
+      "1.4 - {rotDocCliente}: {docCliente}"
+     ]
+    },
+    {
+     "t": "h",
+     "x": "2 - OBJETIVO:"
+    },
+    {
+     "t": "p",
+     "x": "O presente estudo tem como objetivo a construção de {tipoProjeto}, destinada ao fornecimento de energia elétrica aos consumidores locais, sob a tensão de distribuição, segundo as normas da concessionária local."
+    },
+    {
+     "t": "h",
+     "x": "3 - CARACTERÍSTICAS TÉCNICAS:"
+    },
+    {
+     "t": "h2",
+     "x": "3.1 - REDE PROJETADA:"
+    },
+    {
+     "t": "p",
+     "x": "A rede de distribuição foi projetada segundo princípios básicos de eficiência e segurança, obedecendo aos padrões de construção e materiais utilizados pela concessionária. Deriva de rede primária existente {tensaoPrim}kV de propriedade da {concessionaria}, tendo como referência(s) elétrica(s) a(s) {refEletricas} próxima(s) à rede proposta."
+    },
+    {
+     "t": "h2",
+     "x": "3.2 - TENSÃO E FREQUÊNCIA:"
+    },
+    {
+     "t": "p",
+     "x": "A tensão primária entre fases será de {tensaoPrim}kV trifásica, tensão secundária de {tensaoSec}/{tensaoFN}V trifásica a quatro condutores e a frequência da rede será de 60Hz."
+    },
+    {
+     "t": "h2",
+     "x": "3.3 - POSTEAÇÃO:"
+    },
+    {
+     "t": "p",
+     "x": "Os postes serão de concreto armado seção circular, com altura variável em função da necessidade obedecendo aos padrões da concessionária local. Todo poste será identificado por gravação em plaqueta metálica ou em relevo no mesmo, constando seu tipo, altura, tração, data de fabricação e nome do fabricante, de maneira visível. O engastamento será feito diretamente no solo e deverá ser igual a 10% da altura do poste mais 0,60m. O tipo de engastamento deverá ser de acordo com a GED 12752, tabela 1, pag. 5/23, versão 15.0."
+    },
+    {
+     "t": "h2",
+     "x": "3.4 - TRANSFORMADOR:"
+    },
+    {
+     "t": "p",
+     "x": "O(s) transformador(es) foi(oram) dimensionado(s) em função da demanda diversificada de todos os consumidores servidos pelo transformador, conforme cálculos contidos no item 5, “DIMENSIONAMENTO DO(S) TRANSFORMADOR(ES)”. Será(ão) instalado(s) {nTrafos} transformador(es):"
+    },
+    {
+     "t": "tabela",
+     "fonte": "trafosPotencia"
+    },
+    {
+     "t": "linhas",
+     "x": [
+      "CARACTERÍSTICAS:",
+      "Tensão Primária: {tensaoPrim}kV",
+      "Tensão Secundária: {tensaoSec}/{tensaoFN}V",
+      "Freqüência: 60Hz",
+      "Refrigeração: Óleo Vegetal",
+      "Resfriamento: Natural",
+      "OBS: Todos os dados estarão fixados nos transformadores em plaquetas metálicas."
+     ]
+    },
+    {
+     "t": "h2",
+     "x": "3.5 - REDE PRIMÁRIA:"
+    },
+    {
+     "t": "p",
+     "x": "Será toda trifásica com extensão de aproximadamente {extPrim} metros e construída sobre estruturas compostas por braços metálicos, isoladores e espaçadores losangulares confeccionados em material polimérico. Todo o conjunto será sustentado por um cabo guia (cordoalha de aço zincado 3/8”). Os condutores serão de alumínio com cobertura extrudada (XLPE).{?temMergulho} O(s) trecho(s) de cabo primário no(s) mergulho(s) entre o(s) poste(s) {mergulhos} será(ão) feito(s) com cabos isolados classe de tensão {classe}kV para as fases, e cabo de cobre isolado classe de tensão 0,6/1kV na cor verde para o neutro, conforme GED 2856 pag. 07/25 rev. 16/01/2023. Para detalhes e dimensionamento do(s) trecho(s) com mergulho(s) subterrâneo(s), ver desenho {numeroProjeto}.{/?}"
+    },
+    {
+     "t": "h2",
+     "x": "3.6 - REDE SECUNDÁRIA:"
+    },
+    {
+     "t": "p",
+     "x": "A rede secundária será trifásica à quatro condutores, com uma extensão de aproximadamente {extSec} metros e será fixada por meio de armação secundária e isolador roldana. Para o dimensionamento dos condutores, utilizamos o cálculo de queda de tensão com tolerância máxima de {qtMaxSec}% quando atender consumidores e {qtMaxIP}% quando atender exclusivamente iluminação pública. Os condutores projetados serão de alumínio isolado XLPE 0,6/1kV multiplexado, coloridos (vermelho, preto e cinza) nas bitolas de: 3x1x35+35mm² (exclusivo para iluminação pública), 3x1x50+50mm², 3x1x70+70mm² e 3x1x120+70mm².{?ligConector} Serão instalados em todos os postes com rede secundária, conectores perfurantes com 04 saídas (GED 13529), bem como estribo no neutro, apenas de um lado do poste, para ligação dos consumidores e da iluminação pública, sendo utilizado nos dois lados quando houver mais de seis consumidores projetados no mesmo poste.{/?}{?ligRabicho} Serão instalados em todos os postes, 01 conjunto com 04 rabichos com cabo isolado p/ as fases e cabo nú para o neutro. Para dimensionamento dos cabos dos rabichos, ver nota 3 da GED 3597 pg. 22/32  versão 32.0.{/?} Onde houver somente cabo 35mm² serão instalados apenas 02 conectores perfurantes para IP, por atender exclusivamente a iluminação pública, porém deverá ser respeitado o faseamento indicado no projeto."
+    },
+    {
+     "t": "h2",
+     "x": "3.7 - PROTEÇÃO:"
+    },
+    {
+     "t": "p",
+     "x": "As estações transformadoras serão protegidas por chaves fusíveis indicadoras de {classe}kV/100A com abertura sob carga tipo load boaster, e pára-raios {paraRaios}kV/10kA. A corrente de ruptura das chaves fusíveis será de 10kA e elos fusíveis conforme GED2855, tabela 8, pg.89, versão 33:"
+    },
+    {
+     "t": "tabela",
+     "fonte": "elos"
+    },
+    {
+     "t": "h2",
+     "x": "3.8 - ATERRAMENTO:"
+    },
+    {
+     "t": "p",
+     "x": "Todas as carcaças de equipamentos de distribuição serão aterradas. Os pára-raios serão aterrados. Todo final de linha efetivo (onde o neutro não tem continuidade) terá o seu neutro aterrado. O condutor utilizado para aterramento será arame de aço zincado, na bitola de 4BWG. Serão utilizadas hastes terra do tipo cantoneira de aço galvanizada conforme GED 185, e fio de aço zincado 4BWG."
+    },
+    {
+     "t": "h2",
+     "x": "3.9 - DIVERSOS:"
+    },
+    {
+     "t": "p",
+     "x": "Toda ferragem utilizada deverá ser galvanizada à fogo. Para quaisquer esclarecimentos necessários deverão ser observadas as normas e padrões de execução da concessionária. Toda poda de árvores deverá ser executada pelo interessado. Na eventualidade da instalação futura de cabo telefônico, a concessionária local deverá ser consultada para autorização do serviço. O alinhamento das ruas, bem como demarcação dos lotes deverá ser fornecido pelo interessado."
+    },
+    {
+     "t": "h2",
+     "x": "3.10 - ILUMINAÇÃO PÚBLICA:"
+    },
+    {
+     "t": "p",
+     "x": "A(s) luminária(s) será(ão) {tipoLum}, conforme padrão da concessionária ou da Prefeitura local (quando for o caso). Para comprimento dos braços, ver especificação no projeto. {?nLum}O total de luminárias é {nLum}, sendo:{/?}"
+    },
+    {
+     "t": "tabela",
+     "fonte": "luminarias"
+    },
+    {
+     "t": "p",
+     "x": "Conforme GED 3670 a iluminação pública será unilateral;  Vias urbanas, classe C2, tráfego de veículos e de pedestres leve; vão médio entre postes de {vaoBasico}m. A conexão das luminárias à rede secundária será feita através dos conectores indicados no item 3.6. {?ipPrefOficio}Informamos que a Prefeitura de {municipio} se comprometeu a assumir os custos de consumo e manutenção da iluminação pública, conforme ofício anexado nesta atividade.{/?}{?ipPrefSemOficio}Informamos que a Prefeitura se comprometeu a emitir o ofício assumindo os custos de consumo e manutenção das luminárias, após o término da construção da rede de iluminação, mediante inspeção da obra executada. Este documento será enviado à CPFL no momento da assinatura do contrato de incorporação .{/?}{?ipCondominio}Informamos que o Condomínio, após a sua constituição e registro na Prefeitura, assumirá os custos do consumo e manutenção das luminárias, mediante contrato com a concessionária local,  e termo de compromiso de pagamento de consumo e manutenção de iluminação pública anexado nesta atividade.{/?}"
+    },
+    {
+     "t": "h",
+     "x": "4 - CÁLCULO DE DEMANDA:"
+    },
+    {
+     "t": "linhas",
+     "x": [
+      "Para o cálculo da demanda foram adotados os seguintes critérios:",
+      "Demanda diversificada por lote: Conforme cálculos em dimensionamento do transformador.",
+      "{?ehLoteamento}Carregamento máximo adotado para o(s) transformador(es): 125% do kVAT.{/?}{?ehNucleo}Carregamento máximo adotado para o(s) transformador(es): 100% do kVAT.{/?}",
+      "Demanda para luminária LED 80W = 0,080kVA, 100W = 0,100kVA, 150W = 0,150kVA",
+      "Para o cálculo de demanda foi considerado fator de potência igual a 1, logo:",
+      "Dem = (num.lotes X dem.diversif. + num.lum X pot.lum) / 1 = {demandaTotal}kVA."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "5 - DIMENSIONAMENTO DO(S) TRANSFORMADOR(ES):"
+    },
+    {
+     "t": "p",
+     "x": "Descrevemos abaixo o cálculo do dimensionamento dos transformadores, como segue:"
+    },
+    {
+     "t": "p",
+     "x": "Estimamos um consumo de {kwh1}kWh por lote, alimentado em tensão secundária, conforme estudo de viabilidade aprovado pela CPFL em {viabilidade}, Atividade nº {numAtividade}."
+    },
+    {
+     "t": "h2",
+     "x": "5.1 - CÁLCULO DE DEMANDA ESTATÍSTICA DO LOTEAMENTO:"
+    },
+    {
+     "t": "tabela",
+     "fonte": "demanda51"
+    },
+    {
+     "t": "h2",
+     "x": "5.2 - CÁLCULO DO CONSUMO ESTIMADO DO LOTEAMENTO:"
+    },
+    {
+     "t": "tabela",
+     "fonte": "consumo52"
+    },
+    {
+     "t": "h2",
+     "x": "5.3 - CÁLCULO DE DEMANDA DIVERSIFICADA:"
+    },
+    {
+     "t": "linhas",
+     "x": [
+      "kVAS TRAFO n = A x (N TRAFO n x kWh)^B",
+      "kVAS CONS. = kVAS TRAFO / N CONS. TRAFO"
+     ]
+    },
+    {
+     "t": "tabela",
+     "fonte": "demandaTrafos"
+    },
+    {
+     "t": "assinatura",
+     "quem": [
+      "rt"
+     ]
+    },
+    {
+     "t": "h",
+     "x": "6 - NORMAS APLICADAS:"
+    },
+    {
+     "t": "h2",
+     "x": "6.1 - NORMAS TÉCNICAS:"
+    },
+    {
+     "t": "linhas",
+     "x": [
+      "GED 13: Fornecimento em Tensão Secundária de Distribuição",
+      "GED 3648: Projeto de Rede de Distribuição - Cálculo Mecânico",
+      "GED 3650: Projeto de Rede de Distribuição Condições Gerais",
+      "GED 3667: Projeto de Rede de Distribuição - Cálculo Elétrico",
+      "GED 3668: Projeto de Rede de Distribuição - Terminologia",
+      "GED 3735: Projeto - Loteamentos e Núcleos Habitacionais",
+      "GED 3738: Projeto - Ligação de Clientes",
+      "GED 3670: Projeto - Iluminação Pública",
+      "GED 11836: Afastamentos Mínimos para Redes de Distribuição",
+      "GED 12752: Engastamento de Postes",
+      "GED 185: Aterramentos na Distribuição"
+     ]
+    },
+    {
+     "t": "h2",
+     "x": "6.2 - PADRÕES DE INSTALAÇÃO:"
+    },
+    {
+     "t": "linhas",
+     "x": [
+      "GED 19287: Rede Primária Nua e Compacta 15kV e 25kV - Transform. c/ Suporte p/ Pára-raios - Montagem",
+      "GED 3446: Iluminacao Pública - Montagem",
+      "GED 3523: Iluminação Pública - Conexões",
+      "GED 11845: Rede Primária Compacta 15kV e 25kV - Entrada de Cliente - Montagem",
+      "GED 11847: Rede Primária Compacta 15kV e 25kV - Estruturas Básicas - Montagem",
+      "GED 11849: Rede Compacta 15kV e 25kV - Chave Fusível - Montagem",
+      "GED 14570: Rede Primária Compacta 15kV e 25kV - Conexões",
+      "GED 4268: Rede Primária Compacta 15kV e 25kV - Pára-raios - Montagem",
+      "GED 3589: Rede Secundária com Cabos Multiplexados - Conexões",
+      "GED 3596: Rede Secundária com Cabos Multiplexados - Construção",
+      "GED 3597: Rede Secundária com Cabos Multiplexados - Montagem"
+     ]
+    },
+    {
+     "t": "h",
+     "x": "7 - OBSERVAÇÕES E/OU REVISÕES"
+    },
+    {
+     "t": "livre",
+     "id": "obs",
+     "rot": "Observações e revisões desta obra"
+    }
+   ]
+  },
+  {
+   "id": "termo_ip",
+   "grupo": "Termos de responsabilidade",
+   "titulo": "Termo de compromisso de pagamento de manutenção e consumo de IP",
+   "aba": "TERMOS DE RESPONSABILIDADE",
+   "blocos": [
+    {
+     "t": "timbre"
+    },
+    {
+     "t": "titulo",
+     "x": "TERMO DE COMPROMISSO DE PAGAMENTO DE MANUTENÇÃO E CONSUMO DE ILUMINAÇÃO PÚBLICA"
+    },
+    {
+     "t": "linhas",
+     "x": [
+      "À",
+      "{concessionaria}"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "A {cliente}, com sede na {rua}, {municipioCli} - {ufCli}, inscrita no {rotDocCliente} sob nº {docCliente}, através de seu representante legal, {rep1}, portador do RG {rg1} e do CPF {cpf1}, comunica sobre a sua responsabilidade referente a manutenção e consumo de energia elétrica da iluminação pública, sendo:"
+    },
+    {
+     "t": "tabela",
+     "fonte": "luminarias"
+    },
+    {
+     "t": "p",
+     "x": "As luminárias descritas acima, referem-se ao empreendimento {empreendimento}, localizado no Bairro {bairroObra} município de {municipio} - {uf}.\nApós a obra ser finalizada, e a Prefeitura concluir sua vistoria, será expedido ofício referente à manutenção e ao pagamento do consumo de energia da iluminação pública.\nNesse momento, a responsabilidade será exclusivamente da Prefeitura de {municipio}, tornando este termo sem efeito."
+    },
+    {
+     "t": "p",
+     "x": "Limitando ao exposto, subscrevemo-nos"
+    },
+    {
+     "t": "p",
+     "x": "Atenciosamente,"
+    },
+    {
+     "t": "assinatura",
+     "quem": [
+      "cliente"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "termo_postes",
+   "grupo": "Termos de responsabilidade",
+   "titulo": "Termo de responsabilidade pela locação dos postes",
+   "aba": "TERMOS DE RESPONSABILIDADE",
+   "blocos": [
+    {
+     "t": "timbre"
+    },
+    {
+     "t": "titulo",
+     "x": "TERMO DE RESPONSABILIDADE PELA LOCAÇÃO DOS POSTES"
+    },
+    {
+     "t": "linhas",
+     "x": [
+      "À",
+      "{concessionaria}"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Informamos através desta que assumimos total responsabilidade referente a locação dos postes instalados em nosso empreendimento denominado {empreendimento}, localizado no município de {municipio} - {uf} em conformidade com o projeto elétrico aprovado por esta concessionária, sob atividade n° {numAtividade}."
+    },
+    {
+     "t": "p",
+     "x": "Sem mais, subscrevemo-nos"
+    },
+    {
+     "t": "assinatura",
+     "quem": [
+      "cliente"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anexo1",
+   "grupo": "Cartas",
+   "titulo": "Anexo 1 - Solicitação de viabilidade",
+   "aba": "ANEXOS - CARTAS - LAUDOS",
+   "blocos": [
+    {
+     "t": "timbre"
+    },
+    {
+     "t": "titulo",
+     "x": "ANEXO 1 - Solicitação de viabilidade{?tipoEmp} para ligação de {tipoEmp}{/?}"
+    },
+    {
+     "t": "linhas",
+     "x": [
+      "À",
+      "{concessionaria}"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "ASSUNTO: Viabilidade para Ligação do {tipoEmp} {empreendimento}",
+     "forte": true
+    },
+    {
+     "t": "p",
+     "x": "Venho através desta solicitar a V. Sª. a viabilização do fornecimento de energia elétrica do {tipoEmp} {empreendimento}, localizado no município de {municipio} - {uf},  bem como o ponto de interligação na rede primária (e/ou secundária)."
+    },
+    {
+     "t": "p",
+     "x": "Por oportuno, informamos as características do empreendimento:"
+    },
+    {
+     "t": "linhas",
+     "x": [
+      "{?tem2}a) Consumo estimado por consumidor tipo 1: {kwh1}kWh, consumo estimado por consumidor tipo 2: {kwh2}kWh, conforme GED-3738 - Ligação de Clientes{/?}{!tem2}a) Consumo estimado por consumidor: {kwh1}kWh conforme GED-3738 - Ligação de Clientes{/!}",
+      "{?lotesT1}b) Área média dos Lotes (m²): {lotesT1}{/?}",
+      "c) Característica das ligações no empreendimento: {atividadeT1}",
+      "{?tem2}d) Número de lotes tipo 1: {qtd1}, número de lotes tipo 2: {qtd2}{/?}{!tem2}d) Número de lotes: {qtd1}{/!}",
+      "{?ligacao1}e) Tipo(s) de ligação(ões): Consumidor Tipo 01: {ligacao1}{?tem2}; Consumidor Tipo 2: {ligacao2}{/?}{/?}",
+      "{?consEsp}f) Foram previstas as seguintes cargas especiais: {consEspeciais}. NAS DEMAIS ÁREAS DO EMPREENDIMENTO NÃO HÁ PREVISÃO DE CARGAS.{/?}{!consEsp}NÃO HÁ PREVISÃO DE CARGAS NO EMPREENDIMENTO ALÉM DOS LOTES.{/!}"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Segue em anexo uma planta do projeto do empreendimento a ser eletrificado, incluindo detalhe para localização elétrica (número de transformador, número operativo de chave primária, número de medidor, etc)."
+    },
+    {
+     "t": "p",
+     "x": "Sem mais para o momento,"
+    },
+    {
+     "t": "assinatura",
+     "quem": [
+      "cliente",
+      "rt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anexo3",
+   "grupo": "Cartas",
+   "titulo": "Anexo 3 - Compromisso e responsabilidade pela obra",
+   "aba": "ANEXOS - CARTAS - LAUDOS",
+   "blocos": [
+    {
+     "t": "timbre"
+    },
+    {
+     "t": "titulo",
+     "x": "ANEXO 3 - Compromisso e responsabilidade pela obras"
+    },
+    {
+     "t": "p",
+     "x": "À {concessionaria}"
+    },
+    {
+     "t": "p",
+     "x": "Assunto: Execução de Serviços na Rede",
+     "forte": true
+    },
+    {
+     "t": "p",
+     "x": "Prezados Senhores:"
+    },
+    {
+     "t": "p",
+     "x": "Servimo-nos da presente para informar V. Sa. que estamos de acordo com as exigências dessa Empresa,  e comprometemo-nos a observá-las na execução da obra {empreendimento} na rede de distribuição de energia elétrica, e seguir os procedimentos:"
+    },
+    {
+     "t": "p",
+     "x": "a) Todos os materiais e equipamentos necessários à execução do projeto da rede de distribuição, serão de fornecedores cadastrados junto à {concessionaria}, conforme comprovantes de compra apresentados, atendendo às Especificações Técnicas dessa Empresa, assim como o padrão de atendimento seguirá as normas vigentes e fornecedores de caixas e padrão pedestal cadastrados junto à {concessionaria}."
+    },
+    {
+     "t": "p",
+     "x": "b) Concluída a execução da obra, haverá incorporação desta ao patrimônio da {concessionaria}, mediante celebração de contrato específico entre o cliente/empreendedor e a {concessionaria} após o recebimento definitivo da obra."
+    },
+    {
+     "t": "p",
+     "x": "c) A execução da obra se dará por profissionais habilitados conforme NR10 - Instalações e Serviços em Eletricidade."
+    },
+    {
+     "t": "p",
+     "x": "d) O cliente/empreiteiro deverá manter a guarda por um período mínimo de 36 meses, das Notas Fiscais de materiais e serviços para uma eventual comprovação decorrente de danos, perdas e prejuízos que, por dolo ou culpa no exercício dessas atividades, venha, direta ou indiretamente, a provocar ou causar, ao poder público, à {concessionaria} ou a terceiros."
+    },
+    {
+     "t": "p",
+     "x": "e) A Empreiteira garante, desde já, por um período de 36 meses, os serviços executados por força deste Contrato, sem prejuízo do disposto no Artigo 1254, do Código Civil, sendo que qualquer defeito que venha a ocorrer em função de serviço executado de forma inadequada, será sanado pela Empreiteira, a pedido da {concessionaria} sem ônus para esta última."
+    },
+    {
+     "t": "p",
+     "x": "f) Caso a Empreiteira não atenda à solicitação no prazo ajustado, a {concessionaria} fica desde já autorizada a providenciar a reparação do defeito e cobrar as despesas incorridas,com 10% de acréscimo, mediante cobrança extrajudicial e 20% para a cobrança judicial."
+    },
+    {
+     "t": "p",
+     "x": "Atenciosamente"
+    },
+    {
+     "t": "assinatura",
+     "quem": [
+      "instaladora",
+      "rtEmpreiteira",
+      "clienteResp"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anexo4",
+   "grupo": "Cartas",
+   "titulo": "Anexo 4 - Pedido de inspeção",
+   "aba": "ANEXOS - CARTAS - LAUDOS",
+   "blocos": [
+    {
+     "t": "timbre"
+    },
+    {
+     "t": "titulo",
+     "x": "ANEXO 4 - Carta de pedido de inspeção{?tipoEmp} para ligação de {tipoEmp}{/?}"
+    },
+    {
+     "t": "linhas",
+     "x": [
+      "À",
+      "{concessionaria}"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "ASSUNTO: Inspeção para ligação de loteamento",
+     "forte": true
+    },
+    {
+     "t": "linhas",
+     "x": [
+      "LOCALIDADE: BAIRRO {bairroObra} - {municipio} - {uf}",
+      "TELEFONE E CONTATO: {telEmp} (c/ {contatoEmp})",
+      "EMAIL: {emailEmp}"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Venho pela presente solicitar a inspeção dos serviços executados no {tipoEmp} {empreendimento}, localizado no município de {municipio} - {uf}, e construído conforme projeto vistado por essa distribuidora."
+    },
+    {
+     "t": "p",
+     "x": "Declaro que as instalações executadas sob a responsabilidade técnica constante da {rotArt} {art}, encontram-se totalmente concluídas e desenergizadas, desde o ponto de entrega até a medição."
+    },
+    {
+     "t": "livre",
+     "id": "obs",
+     "rot": "OBSERVAÇÕES:"
+    },
+    {
+     "t": "assinatura",
+     "quem": [
+      "rt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anexo7",
+   "grupo": "Cartas",
+   "titulo": "Anexo 7 - Carta de apresentação",
+   "aba": "ANEXOS - CARTAS - LAUDOS",
+   "blocos": [
+    {
+     "t": "timbre"
+    },
+    {
+     "t": "titulo",
+     "x": "ANEXO 7 - CARTA DE APRESENTAÇÃO"
+    },
+    {
+     "t": "data"
+    },
+    {
+     "t": "p",
+     "x": "À {concessionaria}"
+    },
+    {
+     "t": "p",
+     "x": "Prezados Senhores"
+    },
+    {
+     "t": "p",
+     "x": "Pelo presente, viemos encaminhar para apreciação de V.Sa. e liberação para execução o processo referente ao projeto de instalações elétricas do condomínio {empreendimento} situado no endereço Bairro {bairroObra}, município de {municipio}-{uf}.",
+     "recuo": true
+    },
+    {
+     "t": "p",
+     "x": "Estamos encaminhando os documentos pertinentes conforme solicitado na norma GED 3735 – “Projeto Loteamento e Núcleos Habitacionais”.",
+     "recuo": true
+    },
+    {
+     "t": "p",
+     "x": "A previsão para energização deste loteamento é {dataEnergizacao} e caso haja qualquer alteração no cronograma nos comprometemos a contatar a concessionária com antecedência mínima de 90 (noventa) dias, a contar da data acima ou da nova data, no caso de antecipação.",
+     "recuo": true
+    },
+    {
+     "t": "p",
+     "x": "Documentos constantes no processo:"
+    },
+    {
+     "t": "linhas",
+     "x": [
+      "-Contrato Social,",
+      "-Cartão do CNPJ do Cliente,",
+      "-Documentos do Proprietário,",
+      "-Documentos da Testemunha,",
+      "-Projeto Urbanístico Aprovado pela Prefeitura,",
+      "-Memorial de Cálculo de Levantamento das Coordenadas Geodésicas,",
+      "-ART/TRT de Cálculo de Levantamento das Coordenadas Geodésicas,",
+      "-Registro de Imóveis,",
+      "-Certificado de Aprovação do GRAPROHAB / Revalidação do Certificado e Início de Obras,",
+      "-{rotConselhoRT} do Responsável Técnico,",
+      "-Projeto de {tipoProjeto},",
+      "-Cálculo(s) de Queda de Tensão,",
+      "-Cálculo de Esforço Mecânico dos Postes,",
+      "-{rotArt} de Projeto."
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Assumirei eventuais contribuições financeiras previstas na legislação, para a execução das obras de interligação deste empreendimento.",
+     "recuo": true
+    },
+    {
+     "t": "p",
+     "x": "Atenciosamente,"
+    },
+    {
+     "t": "assinatura",
+     "quem": [
+      "cliente",
+      "rt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anexo2_rede",
+   "grupo": "Planilhas de custos (Anexo 2)",
+   "titulo": "Anexo 2 - Planilha de custos - rede aérea",
+   "aba": "ANEXOS - CARTAS - LAUDOS",
+   "blocos": [
+    {
+     "t": "timbre"
+    },
+    {
+     "t": "titulo",
+     "x": "ANEXO 2 - PLANILHA DE CUSTOS - REDE AÉREA"
+    },
+    {
+     "t": "dados",
+     "x": [
+      [
+       "EMPREITEIRA:",
+       "{empreiteira}"
+      ],
+      [
+       "CLIENTE:",
+       "{cliente}"
+      ],
+      [
+       "LOCAL:",
+       "{municipio} - {uf}"
+      ]
+     ]
+    },
+    {
+     "t": "tabela",
+     "fonte": "anexo2:Rede de distribuição"
+    },
+    {
+     "t": "assinatura",
+     "quem": [
+      "cliente",
+      "rt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anexo2_mergulho",
+   "grupo": "Planilhas de custos (Anexo 2)",
+   "titulo": "Anexo 2 - Planilha de custos - mergulho",
+   "aba": "ANEXOS - CARTAS - LAUDOS",
+   "blocos": [
+    {
+     "t": "timbre"
+    },
+    {
+     "t": "titulo",
+     "x": "ANEXO 2 - PLANILHA DE CUSTOS - MERGULHO"
+    },
+    {
+     "t": "dados",
+     "x": [
+      [
+       "EMPREITEIRA:",
+       "{empreiteira}"
+      ],
+      [
+       "CLIENTE:",
+       "{cliente}"
+      ],
+      [
+       "LOCAL:",
+       "{municipio} - {uf}"
+      ]
+     ]
+    },
+    {
+     "t": "tabela",
+     "fonte": "anexo2:Mergulho primário"
+    },
+    {
+     "t": "assinatura",
+     "quem": [
+      "cliente",
+      "rt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anexo2_ip",
+   "grupo": "Planilhas de custos (Anexo 2)",
+   "titulo": "Anexo 2 - Planilha de custos - iluminação pública",
+   "aba": "ANEXOS - CARTAS - LAUDOS",
+   "blocos": [
+    {
+     "t": "timbre"
+    },
+    {
+     "t": "titulo",
+     "x": "ANEXO 2 - PLANILHA DE CUSTOS - ILUMINAÇÃO PÚBLICA"
+    },
+    {
+     "t": "dados",
+     "x": [
+      [
+       "EMPREITEIRA:",
+       "{empreiteira}"
+      ],
+      [
+       "CLIENTE:",
+       "{cliente}"
+      ],
+      [
+       "LOCAL:",
+       "{municipio} - {uf}"
+      ]
+     ]
+    },
+    {
+     "t": "tabela",
+     "fonte": "anexo2:Iluminação pública"
+    },
+    {
+     "t": "assinatura",
+     "quem": [
+      "cliente",
+      "rt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "laudo_isolacao",
+   "grupo": "Laudos",
+   "titulo": "Laudo de isolação",
+   "aba": "ANEXOS - CARTAS - LAUDOS",
+   "blocos": [
+    {
+     "t": "timbre"
+    },
+    {
+     "t": "titulo",
+     "x": "LAUDO DE ISOLAÇÃO{?tensaoPrim} - CLASSE {tensaoPrim}kV{/?}"
+    },
+    {
+     "t": "dados",
+     "x": [
+      [
+       "NOME DA OBRA:",
+       "{empreendimento}"
+      ],
+      [
+       "MUNICÍPIO:",
+       "{municipio}"
+      ],
+      [
+       "Nº ATIVIDADE:",
+       "{numAtividade}"
+      ]
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Certifico que os cabos e muflas das instalações da atividade {numAtividade}, foram submetidos à medição de resistência de isolamento, com equipamento INSTRUM, mod. HIPOT 60kV 5mA DC, série IN 412071-20621, apresentando resultados que habilitam a energização da Instalação:"
+    },
+    {
+     "t": "tabela",
+     "fonte": "isolacao"
+    },
+    {
+     "t": "assinatura",
+     "quem": [
+      "rt"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "laudo_aterramento",
+   "grupo": "Laudos",
+   "titulo": "Laudo de aterramento",
+   "aba": "ANEXOS - CARTAS - LAUDOS",
+   "blocos": [
+    {
+     "t": "timbre"
+    },
+    {
+     "t": "titulo",
+     "x": "LAUDO DE ATERRAMENTO"
+    },
+    {
+     "t": "dados",
+     "x": [
+      [
+       "NOME DA OBRA:",
+       "{empreendimento}"
+      ],
+      [
+       "MUNICÍPIO:",
+       "{municipio}"
+      ],
+      [
+       "Nº ATIVIDADE:",
+       "{numAtividade}"
+      ]
+     ]
+    },
+    {
+     "t": "tabela",
+     "fonte": "aterramento"
+    },
+    {
+     "t": "assinatura",
+     "quem": [
+      "rt"
+     ]
+    }
+   ]
+  }
+ ]
+}
