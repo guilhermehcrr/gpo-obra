@@ -6,7 +6,7 @@
 
 var S = { sess:null, route:"painel", obraId:null, q:"", cat:{}, obras:[], usuarios:[],
           log:[], ready:false, offline:false, precisaPrimeiro:false, grupos:{},
-          rascunho:null, original:"", salvoEm:null, salvando:false };
+          rascunho:null, original:"", salvoEm:null, salvando:false, concessionaria:null, rascunhoTab:{}, trocasEstrutura:[] };
 
 var CHAVES_NORMATIVAS = ["normas","padroes","especificacoes","fornecedores_aprovados","ged","ged3738","cintas","cabos",
   "cabos_qt","trafos","luminarias","empreendimentos","estruturas"];
@@ -37,13 +37,221 @@ function fmtDT(s){ if(!s) return "—"; var d=new Date(s); if(isNaN(d)) return e
 function toast(m){ var t=el('<div class="toast">'+esc(m)+"</div>"); document.body.appendChild(t); setTimeout(function(){t.remove();},2600); }
 async function sha(s){ var b=new TextEncoder().encode(s); var h=await crypto.subtle.digest("SHA-256",b);
   return Array.from(new Uint8Array(h)).map(function(x){return x.toString(16).padStart(2,"0");}).join(""); }
-function items(k){ var c=S.cat[k]; return (c&&c.items)||[]; }
+/* ==========================================================================
+   CATÁLOGOS COM VIGÊNCIA
+   Nenhuma alteração de tabela ou cadastro apaga a anterior: vira uma versão
+   com data de início. A obra em andamento calcula com o que vale hoje; a
+   concluída, com o que valia no momento da conclusão, e por isso não muda
+   mais. O corpo gravado continua sendo a base (vale desde sempre), e as
+   versões ficam em corpo.versoes = [{vigenteDesde, publicadoEm, revisao,
+   corpo:{campos com dado}}].
+
+   - Tabela normativa: a edição vai para um rascunho e só vale depois de
+     publicada, a partir da data de vigência escolhida (hoje ou depois).
+   - Cadastro comum (materiais, preços, custos...): vale na hora da gravação.
+     Só abre versão nova quando alguma obra concluída depende da anterior;
+     sem isso, a última versão é sobrescrita e o histórico não cresce à toa.
+   Toda leitura passa por cat(k). Gravar sempre por gravarCadastro.
+   ========================================================================== */
+function hojeISO(){ var d=new Date(); return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0"); }
+// Campos de catálogo que descrevem a tabela e não são dado versionado.
+var META_CAT=["revisao","versoes","origem","aba","nota","referencia","colunas","regra","atualizadoEm","vigenteDesde","publicadoEm"];
+
+/* ---------- situação da obra ---------- */
+function obraConcluida(o){ return !!o&&o.status==="concluida"; }
+function podeEditarObra(){ return can("obra.edit")&&!obraConcluida(S.rascunho); }
+/* Data e instante que decidem a versão das tabelas. Concluída: os da
+   conclusão. Reaberta: os da conclusão anterior, até concluir de novo. */
+function refObra(o){
+  if(o&&obraConcluida(o)&&o.dataConclusao) return {data:o.dataConclusao,instante:o.concluidaEm||null};
+  if(o&&o.baseReaberta) return {data:o.baseReaberta.data,instante:o.baseReaberta.instante||null};
+  return {data:hojeISO(),instante:null};
+}
+
+/* ---------- versões ---------- */
+function vigeEm(v,ref){
+  if(v.vigenteDesde<ref.data) return true;
+  if(v.vigenteDesde>ref.data) return false;
+  return !ref.instante||!v.publicadoEm||v.publicadoEm<=ref.instante;
+}
+function versaoEm(c,ref){
+  if(!c||!c.versoes||!c.versoes.length) return c;
+  var v=null;
+  c.versoes.forEach(function(x){ if(vigeEm(x,ref)&&(!v||x.vigenteDesde>v.vigenteDesde||(x.vigenteDesde===v.vigenteDesde&&(x.publicadoEm||"")>(v.publicadoEm||"")))) v=x; });
+  return v?Object.assign({},c,v.corpo,{revisao:v.revisao||c.revisao,vigenteDesde:v.vigenteDesde}):c;
+}
+// Versão mais recente publicada, inclusive com data futura: é de onde parte a próxima edição.
+function versaoMaisNova(c){
+  if(!c||!c.versoes||!c.versoes.length) return c;
+  var v=c.versoes.reduce(function(a,x){ return !a||x.vigenteDesde>a.vigenteDesde||(x.vigenteDesde===a.vigenteDesde&&(x.publicadoEm||"")>(a.publicadoEm||""))?x:a; },null);
+  return Object.assign({},c,v.corpo,{revisao:v.revisao||c.revisao,vigenteDesde:v.vigenteDesde});
+}
+function cat(k){ return versaoEm(S.cat[k],refObra(S.rascunho)); }
+function items(k){ var c=cat(k); return (c&&c.items)||[]; }
+function corpoDados(c){
+  var o={}; Object.keys(c||{}).forEach(function(f){ if(META_CAT.indexOf(f)<0) o[f]=c[f]; });
+  return JSON.parse(JSON.stringify(o));
+}
+function ehNormativa(k){ return TABELAS_NORMATIVAS.indexOf(k)>=0; }
+
+/* ---------- rascunho de tabela normativa ---------- */
+function rascunhoDe(k){ return S.rascunhoTab[k]||null; }
+function abrirRascunho(k){
+  if(!S.rascunhoTab[k]) S.rascunhoTab[k]=corpoDados(versaoMaisNova(S.cat[k]));
+  return S.rascunhoTab[k];
+}
+function descartarRascunho(k){
+  delete S.rascunhoTab[k];
+  if(!rascunhoDe("composicao")) S.trocasEstrutura=[];
+}
+// O que a tela de uma tabela mostra: o rascunho, se houver; senão a versão mais nova.
+function catTela(k){ return rascunhoDe(k)||versaoMaisNova(S.cat[k]); }
+
+/* ---------- troca de nome de estrutura ----------
+   O mesmo nome está em várias tabelas: rede compacta e estrutura secundária
+   (de onde o esforço mecânico tira o nome), composição (lista de materiais),
+   cintas, estruturas por ângulo, afastamento do espaçador e chaves das
+   ferragens do secundário. Trocar o nome em uma troca em todas, no rascunho,
+   e essas tabelas são publicadas juntas, com a mesma vigência.
+   A troca fica anotada na composição. Os nomes que a regra da planilha gera
+   sozinha (ITA.ITA no poste de transformador, ECP/EPP, FTP/FTS/FTN, IP...) e
+   a estrutura secundária escolhida à mão nas obras passam pelo nome novo a
+   partir da vigência; obra concluída antes continua com o nome antigo. */
+var ESTRUTURA_EM=[
+  {cat:"composicao",campo:"items"},
+  {cat:"estruturas_rc",campo:"items",ler:function(x){ return x.estrutura&&x.estrutura.CPFL; },
+   gravar:function(x,n){ x.estrutura=Object.assign({},x.estrutura||{},{CPFL:n}); }},
+  {cat:"estruturas_sec",campo:"estruturas"},
+  {cat:"cintas_estruturas",campo:"items"},
+  {cat:"estruturas",campo:"primarias"},
+  {cat:"estruturas",campo:"secundarias"},
+  {cat:"lista_tabelas",campo:"afastamentos"}
+];
+function lerNomeEst(e,x){ return String((e.ler?e.ler(x):x.estrutura)||""); }
+function gravarNomeEst(e,x,n){ if(e.gravar) e.gravar(x,n); else x.estrutura=n; }
+function estruturaEmTab(cfg){ var c=cfg.campo||"items"; return ESTRUTURA_EM.filter(function(e){ return e.cat===cfg.cat&&e.campo===c; })[0]||null; }
+/* Nome atual de uma estrutura, seguindo as trocas de nome da revisão em vigor.
+   Nome que ainda existe na composição não é trocado: pode ser uma estrutura
+   nova que reaproveitou o nome antigo. */
+function nomeEstrutura(n){
+  if(n===null||n===undefined||n==="") return n;
+  var c=cat("composicao")||{}, ren=c.renomeacoes||[], s=String(n);
+  if(!ren.length||(c.items||[]).some(function(x){ return x.estrutura===s; })) return s;
+  ren.forEach(function(r){ if(r.de===s) s=r.para; });
+  return s;
+}
+function nomesEstruturaConhecidos(){
+  var v={};
+  ESTRUTURA_EM.forEach(function(e){ var c=catTela(e.cat); ((c&&c[e.campo])||[]).forEach(function(x){ var n=lerNomeEst(e,x); if(n) v[n]=1; }); });
+  return Object.keys(v);
+}
+/* Chave das ferragens do secundário = estrutura + cabo de cada vão (número ou N).
+   A estrutura é o nome conhecido mais longo que encaixa: IF não pega IF.IF.0. */
+function trocarChaveSec(chave,velho,novo,nomes){
+  var k=String(chave||""), m=null;
+  nomes.forEach(function(n){ if(k.indexOf(n)===0&&/^(\d+|N)*$/.test(k.slice(n.length))&&(!m||n.length>m.length)) m=n; });
+  return m===velho?novo+k.slice(velho.length):k;
+}
+function ocorrenciasEstrutura(nome,nomes){
+  var r=[];
+  ESTRUTURA_EM.forEach(function(e){
+    var c=catTela(e.cat), n=((c&&c[e.campo])||[]).filter(function(x){ return lerNomeEst(e,x)===nome; }).length;
+    if(n) r.push({cat:e.cat,campo:e.campo,n:n});
+  });
+  var lt=catTela("lista_tabelas"), ns=((lt&&lt.secundario)||[]).filter(function(x){ return trocarChaveSec(x.chave,nome,"\u0000",nomes)!==String(x.chave); }).length;
+  if(ns) r.push({cat:"lista_tabelas",campo:"secundario",n:ns});
+  return r;
+}
+var NOME_CAMPO_EST={estruturas_sec:{estruturas:"Estrutura secundária — por deflexão"},estruturas:{primarias:"Estruturas primárias por ângulo",secundarias:"Estruturas secundárias por ângulo"},
+  lista_tabelas:{afastamentos:"Afastamento do espaçador",secundario:"Ferragens do secundário (chaves)"}};
+function rotuloOcorrencia(o){ return (NOME_CAMPO_EST[o.cat]&&NOME_CAMPO_EST[o.cat][o.campo])||NOME_TABELA[o.cat]||o.cat; }
+function aplicarTrocaEstrutura(velho,novo){
+  var nomes=nomesEstruturaConhecidos();
+  if(nomes.indexOf(velho)<0) nomes.push(velho);
+  ESTRUTURA_EM.forEach(function(e){
+    var c=catTela(e.cat);
+    if(!((c&&c[e.campo])||[]).some(function(x){ return lerNomeEst(e,x)===velho; })) return;
+    var r=abrirRascunho(e.cat);
+    (r[e.campo]||[]).forEach(function(x){ if(lerNomeEst(e,x)===velho) gravarNomeEst(e,x,novo); });
+  });
+  var lt=catTela("lista_tabelas");
+  if(((lt&&lt.secundario)||[]).some(function(x){ return trocarChaveSec(x.chave,velho,novo,nomes)!==String(x.chave); })){
+    var rl=abrirRascunho("lista_tabelas");
+    (rl.secundario||[]).forEach(function(x){ x.chave=trocarChaveSec(x.chave,velho,novo,nomes); if(x.estrutura===velho) x.estrutura=novo; });
+  }
+  var rc=abrirRascunho("composicao");
+  rc.renomeacoes=(rc.renomeacoes||[]).concat([{de:velho,para:novo,em:new Date().toISOString(),por:S.sess.nome}]);
+  S.trocasEstrutura.push({de:velho,para:novo});
+}
+// Tabelas que a troca de nome deixou em rascunho: são publicadas (ou descartadas) juntas.
+function tabelasDaTroca(){
+  if(!S.trocasEstrutura.length) return [];
+  var v={composicao:1};
+  ESTRUTURA_EM.forEach(function(e){ if(rascunhoDe(e.cat)) v[e.cat]=1; });
+  return Object.keys(v).filter(function(k){ return !!rascunhoDe(k); });
+}
+/* Depois de trocar o nome num registro: pergunta se troca em todas as tabelas. */
+function perguntarTrocaEstrutura(velho,novo){
+  var nomes=nomesEstruturaConhecidos(), oc=ocorrenciasEstrutura(velho,nomes);
+  var jaExiste=ocorrenciasEstrutura(novo,nomes).reduce(function(a,o){ return a+o.n; },0)>1;
+  if(!oc.length&&!jaExiste){ aplicarTrocaEstrutura(velho,novo); render(); return; }
+  if(jaExiste){
+    modal("Troca de nome de estrutura","<p><strong>"+esc(novo)+"</strong> já existe em outras tabelas. Trocar <strong>"+esc(velho)+
+      "</strong> por ele em todas juntaria duas estruturas diferentes, então só este registro foi alterado.</p>"+
+      '<p class="note">Se a ideia é mesmo juntar, ajuste cada tabela à mão.</p>',function(){},"Entendi");
+    return;
+  }
+  modal("Trocar o nome em todas as tabelas?",
+    "<p>Você trocou <strong>"+esc(velho)+"</strong> por <strong>"+esc(novo)+"</strong>. O nome antigo ainda está em:</p><ul>"+
+    oc.map(function(o){ return "<li>"+esc(rotuloOcorrencia(o))+" · "+o.n+" registro"+(o.n>1?"s":"")+"</li>"; }).join("")+"</ul>"+
+    '<p class="note">Trocando em todas, o esforço mecânico, as cintas e a lista de materiais passam a usar '+esc(novo)+
+    ". As tabelas alteradas ficam em rascunho e são publicadas juntas. Obras concluídas antes da vigência não mudam.</p>",
+    function(){ aplicarTrocaEstrutura(velho,novo); toast("Nome trocado em todas as tabelas, no rascunho. Publique a revisão para valer."); render(); },
+    "Trocar em todas");
+}
+
 /* Lista que um cadastro da tela mostra. A maioria fica em "items"; alguns
    catálogos guardam mais de uma lista (postes: capacidades e geometria). */
-function listaTab(cfg){ var c=S.cat[cfg.cat]; return (c&&c[cfg.campo||"items"])||[]; }
-function gravarListaTab(cfg,lista){ S.cat[cfg.cat]=S.cat[cfg.cat]||{}; S.cat[cfg.cat][cfg.campo||"items"]=lista; }
-function revisaoDe(k){ var c=S.cat[k]; return (c&&c.revisao)||null; }
+function listaTab(cfg){ var c=catTela(cfg.cat); return (c&&c[cfg.campo||"items"])||[]; }
+function revisaoDe(k){ var c=cat(k); return (c&&c.revisao)||null; }
 function rotuloRevisao(k){ var r=revisaoDe(k); return r&&r.versao?r.versao:"não informada"; }
+
+/* Alguma obra concluída depois da última versão deste catálogo? Então ela
+   depende dessa versão, e a próxima gravação precisa abrir outra. */
+function obraDependeDe(c){
+  var ult=c&&c.versoes&&c.versoes.length?versaoMaisNova(c).publicadoEm||"":"";
+  return S.obras.some(function(o){ return obraConcluida(o)&&(o.concluidaEm||"")>ult; });
+}
+/* Grava um cadastro comum com vigência imediata. "mudar" recebe uma cópia
+   dos dados da versão mais nova e altera o que precisar. */
+async function gravarCadastro(k,mudar){
+  var antes=S.cat[k]?JSON.parse(JSON.stringify(S.cat[k])):null;
+  var c=S.cat[k]||{items:[]}, dados=corpoDados(versaoMaisNova(c));
+  mudar(dados);
+  var agora=new Date().toISOString();
+  if(obraDependeDe(c)){
+    c.versoes=(c.versoes||[]).concat([{vigenteDesde:hojeISO(),publicadoEm:agora,corpo:dados,
+      revisao:{versao:"Alteração de "+dataBR(hojeISO()),data:hojeISO(),atualizadoEm:agora,atualizadoPor:S.sess.nome},publicadoPor:S.sess.nome}]);
+  } else if(c.versoes&&c.versoes.length){
+    var ult=c.versoes.reduce(function(a,x){ return !a||x.vigenteDesde>a.vigenteDesde||(x.vigenteDesde===a.vigenteDesde&&(x.publicadoEm||"")>(a.publicadoEm||""))?x:a; },null);
+    ult.corpo=dados;
+  } else Object.assign(c,dados);
+  S.cat[k]=c;
+  try{ await Store.salvarCatalogo(k); }
+  catch(e){ if(antes) S.cat[k]=antes; else delete S.cat[k]; throw e; }
+}
+/* Publica o rascunho de uma tabela normativa como versão nova, vigente a
+   partir da data escolhida (nunca antes de hoje). */
+async function publicarRascunho(k,revisao,vigenteDesde){
+  var r=S.rascunhoTab[k]; if(!r) return;
+  var antes=S.cat[k]?JSON.parse(JSON.stringify(S.cat[k])):null;
+  var c=S.cat[k]||{};
+  c.versoes=(c.versoes||[]).concat([{vigenteDesde:vigenteDesde,publicadoEm:new Date().toISOString(),revisao:revisao,corpo:r,publicadoPor:S.sess.nome}]);
+  S.cat[k]=c;
+  try{ await Store.salvarCatalogo(k); }
+  catch(e){ if(antes) S.cat[k]=antes; else delete S.cat[k]; throw e; }
+  delete S.rascunhoTab[k];
+}
 // Tabelas cuja revisão é carimbada na obra, porque entram no cálculo ou no memorial.
 var TABELAS_NORMATIVAS=["composicao","lista_modelo","lista_tabelas","elektro","anexo1","cabos_qt","trafos","luminarias","empreendimentos","estruturas","tracao","postes","estruturas_rc","cintas_estruturas","estruturas_sec","ged","ged3738","normas","padroes","especificacoes","fornecedores_aprovados","cintas","cabos"];
 function revisoesAtuais(){
@@ -51,15 +259,7 @@ function revisoesAtuais(){
   TABELAS_NORMATIVAS.forEach(function(k){ var r=revisaoDe(k); if(r&&r.versao) o[k]=r.versao; });
   return o;
 }
-function revisoesDefasadas(obra){
-  var usadas=obra&&obra.revisoes, fora=[];
-  if(!usadas) return fora;
-  var atuais=revisoesAtuais();
-  Object.keys(usadas).forEach(function(k){
-    if(atuais[k]&&atuais[k]!==usadas[k]) fora.push({chave:k,usada:usadas[k],atual:atuais[k]});
-  });
-  return fora;
-}
+
 var NOME_TABELA={composicao:"Composição das estruturas",lista_modelo:"Lista de materiais — linhas",lista_tabelas:"Lista de materiais — tabelas de apoio",elektro:"Elektro — DIS-NOR-012",anexo1:"Anexo 1 — previsão de consumo",
   cabos_qt:"Cabos — queda de tensão",trafos:"Transformadores",luminarias:"Luminárias",
   empreendimentos:"Tipos de empreendimento",estruturas:"Estruturas por ângulo",tracao:"Tração de cabos — GED 3648",postes:"Postes — capacidade e geometria",estruturas_rc:"Estruturas da rede compacta",cintas_estruturas:"Cintas por estrutura",estruturas_sec:"Estrutura secundária",ged:"GED aplicável",ged3738:"GED 3738 — consumo",normas:"Normas técnicas",
@@ -120,16 +320,16 @@ function storePrevia(DB){
   return {
     tipo:"previa",
     async carregar(){
-      var cat={}, obras=[], usuarios=[];
+      var cats={}, obras=[], usuarios=[];
       await Promise.all(Object.keys(CAMINHO).map(async function(k){
-        try{ var s=await DB.doc(CAMINHO[k]).get(); if(s.exists) cat[k]=s.data(); }catch(e){}
+        try{ var s=await DB.doc(CAMINHO[k]).get(); if(s.exists) cats[k]=s.data(); }catch(e){}
       }));
       try{ var o=await DB.collection("obras").get();
         obras=o.docs.map(function(d){ var x=Object.assign({},d.data()); x._id=d.id; return x; }); }catch(e){}
       try{ var u=await DB.collection("usuarios").get();
         usuarios=u.docs.map(function(d){ var x=Object.assign({},d.data()); x._id=d.id; return x; }); }catch(e){}
       usuariosCache=usuarios;
-      return { catalogos:cat, obras:obras, usuarios:usuarios, totalUsuarios:usuarios.length,
+      return { catalogos:cats, obras:obras, usuarios:usuarios, totalUsuarios:usuarios.length,
                precisaPrimeiroAcesso:usuarios.length===0, sessao:null };
     },
     async primeiroAcesso(nome,login,senha){
@@ -331,14 +531,32 @@ function amperagemCabo(bitola){
    Tudo como a planilha QT-TR da Elektro enviada pelo João em 31/10/26.
    ========================================================================== */
 function perfilConcessionaria(nome){ var c=concessionariaInfo(nome); return c&&c.perfil==="Elektro"?"Elektro":"CPFL"; }
-/* O município cadastrado manda; fora do cadastro vale a concessionária escolhida na folha. */
+/* A concessionária da obra manda: é escolhida antes de criar a obra e não
+   muda. Obra antiga sem ela usa a do município. */
 function perfilObra(obra){
   if(!obra) return "CPFL";
+  if(obra.concessionaria) return perfilConcessionaria(obra.concessionaria);
   var mi=municipioInfo(obra.municipio);
-  return perfilConcessionaria(mi?mi.concessionaria:obra.concessionaria);
+  return perfilConcessionaria(mi?mi.concessionaria:null);
 }
+/* ---------- concessionária escolhida antes das obras ----------
+   Fica lembrada por usuário só como conveniência; se o navegador não guardar,
+   o sistema pergunta de novo. */
+function concessionariasAtivas(){ return items("concessionarias").filter(function(c){ return c.ativo!==false; }); }
+function concessionariaAtiva(){ return (S.rascunho&&S.rascunho.concessionaria)||S.concessionaria||null; }
+function lembrarConcessionaria(nome){
+  S.concessionaria=nome||null;
+  try{ var k="gpo_conc_"+((S.sess&&S.sess.login)||""); if(nome) localStorage.setItem(k,nome); else localStorage.removeItem(k); }catch(e){}
+}
+function recuperarConcessionaria(){
+  var nome=null;
+  try{ nome=localStorage.getItem("gpo_conc_"+((S.sess&&S.sess.login)||"")); }catch(e){}
+  S.concessionaria=concessionariasAtivas().some(function(c){ return c.nome===nome; })?nome:null;
+}
+// Obras da concessionária escolhida. As antigas sem concessionária aparecem em todas.
+function obrasVisiveis(){ return S.obras.filter(function(o){ return !o.concessionaria||o.concessionaria===S.concessionaria; }); }
 function ehElektro(obra){ return perfilObra(obra)==="Elektro"; }
-function elkTabela(){ return S.cat.elektro||{}; }
+function elkTabela(){ return cat("elektro")||{}; }
 /* O Excel corta os 15 dígitos significativos antes de arredondar ou truncar. */
 function elkLimpo(v){ return Number(Number(v).toPrecision(15)); }
 function elkTrunc2(v){ return Math.trunc(elkLimpo(v*100))/100; }
@@ -376,7 +594,7 @@ function elkLimiteDe(potencia){
 
 /* Estrutura a partir do ângulo de aplicação entre trechos. */
 function estruturaPorAngulo(angulo,nivel){
-  var t=S.cat.estruturas; if(!t) return null;
+  var t=cat("estruturas"); if(!t) return null;
   var faixas=(nivel==="secundaria")?t.secundarias:t.primarias;
   var a=Number(angulo), r=null;
   (faixas||[]).forEach(function(f){ if(r===null&&a>=f.de&&a<=f.ate) r=f; });
@@ -420,7 +638,7 @@ function fatorCarregamento(obra){
   if(obra&&obra.fatorCarreg) return Number(obra.fatorCarreg);
   var e=empreendimentoInfo(obra&&obra.tipoEmpreendimento);
   if(e&&e.kvatAdmissivel) return Number(e.kvatAdmissivel);
-  var t=S.cat.trafos;
+  var t=cat("trafos");
   if(t&&t.fatores){
     var nucleo=/núcleo/i.test((obra&&obra.tipoEmpreendimento)||"");
     var f=nucleo?t.fatores["Núcleo habitacional"]:t.fatores["Loteamento"];
@@ -704,7 +922,7 @@ function demandaTrafoElk(r){
    KVAT = fator × KVAN é a potência admissível. O fator vem do tipo de
    empreendimento e pode ser sobrescrito na folha de dados. */
 function dimensionarTrafo(demanda,tipoEmpreendimento,fatorObra){
-  var t=S.cat.trafos; if(!t||!demanda) return null;
+  var t=cat("trafos"); if(!t||!demanda) return null;
   var fator=Number(fatorObra)||fatorCarregamento({tipoEmpreendimento:tipoEmpreendimento});
   var escolhido=null;
   (t.items||[]).forEach(function(x){
@@ -819,24 +1037,24 @@ function tagPrimarioDaFolha(cabo){
    poste olha o cabo junto com a classe de tensão (coluna T); para as regras de
    capacidade olha só o cabo (coluna V). Os dois testes ficam separados aqui. */
 function ehCaboCompacto(tag,kv){
-  var l=(S.cat.postes&&S.cat.postes.cabosCompactos)||[];
+  var l=(cat("postes")&&cat("postes").cabosCompactos)||[];
   return l.some(function(x){ return String(x.tag)===String(tag)&&Number(x.kv)===Number(kv); });
 }
 function ehTagCompacta(tag){
-  var l=(S.cat.postes&&S.cat.postes.cabosCompactos)||[];
+  var l=(cat("postes")&&cat("postes").cabosCompactos)||[];
   return l.some(function(x){ return String(x.tag)===String(tag); });
 }
 
 /* Geometria do poste pela altura: engastamento, altura livre e altura dos cabos. */
 function geometriaPoste(altura){
-  var g=(S.cat.postes&&S.cat.postes.geometria)||[], r=null;
+  var g=(cat("postes")&&cat("postes").geometria)||[], r=null;
   g.forEach(function(x){ if(Number(x.altura)===Number(altura)) r=x; });
   return r;
 }
 
 /* Capacidades nominais em ordem crescente, com a capacidade útil de cada uma. */
 function capacidadesPoste(){
-  return (((S.cat.postes||{}).capacidades)||[]).map(function(c){
+  return (((cat("postes")||{}).capacidades)||[]).map(function(c){
     return {nominal:Number(c.nominal), tolerancia:Number(c.tolerancia), util:Number(c.nominal)*Number(c.tolerancia)};
   }).sort(function(a,b){ return a.nominal-b.nominal; });
 }
@@ -852,7 +1070,7 @@ function capacidadeNominal(n){
   var r=null; capacidadesPoste().forEach(function(c){ if(c.nominal===Number(n)) r=c; }); return r;
 }
 function posteExiste(altura,nominal){
-  var d=((S.cat.postes||{}).disponiveis)||[], ok=false;
+  var d=((cat("postes")||{}).disponiveis)||[], ok=false;
   d.forEach(function(x){ if(Number(x.altura)===Number(altura)&&(x.nominais||[]).indexOf(Number(nominal))>=0) ok=true; });
   return ok;
 }
@@ -863,7 +1081,7 @@ function nomePoste(altura,nominal){
 /* Contexto do esforço mecânico: o que vale para todos os postes da obra. */
 function contextoMecanico(obra){
   var mi=municipioInfo(obra.municipio);
-  var par=(S.cat.postes&&S.cat.postes.parametros)||{};
+  var par=(cat("postes")&&cat("postes").parametros)||{};
   var uf=mi?mi.uf:null, kv=mi?mi.classe15_25:null, vao=Number(obra.vaoBasico)||null;
   return {
     uf:uf, kv:kv, vao:vao,
@@ -1167,7 +1385,7 @@ function calcularPoste(obra,ponto,ctx){
 
   // Estrutura secundária pela regra da coluna X da planilha, ou a escolhida no poste.
   var sec=estruturaSecundaria(vaos,angs,ctx,trafo);
-  var estSec=p.estruturaSecManual?String(p.estruturaSecManual):sec.estrutura;
+  var estSec=p.estruturaSecManual?nomeEstrutura(String(p.estruturaSecManual)):sec.estrutura;
   if(!p.estruturaSecManual&&sec.aviso) alertas.push(sec.aviso);
 
   return {id:id, ponto:p, vaos:vaos, nPrim:nPrim, angulos:angs, altura:altura, alturaAuto:alturaAuto,
@@ -1218,7 +1436,7 @@ function faixaDeflexaoSec(nVaos,angs){
   return null;
 }
 function estruturaSecundaria(vaos,angs,ctx,trafo){
-  var tab=S.cat.estruturas_sec||{}, conf=tab.configuracoes||[], ests=tab.estruturas||[];
+  var tab=cat("estruturas_sec")||{}, conf=tab.configuracoes||[], ests=tab.estruturas||[];
   var temSec=vaos.some(function(v){ return !!v.sec||v.neutro; });
   if(!temSec) return {estrutura:null};
   var suf=finalSecundario(vaos,trafo);
@@ -1229,7 +1447,7 @@ function estruturaSecundaria(vaos,angs,ctx,trafo){
   if(nSec>=4)
     return {estrutura:null,aviso:"Quatro vãos secundários: a planilha pede a estrutura secundária digitada. Escolha na grade de postes."};
   // No poste do transformador os circuitos começam para os dois lados: a planilha põe ITA.ITA.
-  if(trafo) return {estrutura:"ITA.ITA",cabos:cel,codigo:"",faixa:"",final:suf,motivo:"Poste do transformador "+trafo.id+": ITA.ITA, como na planilha."};
+  if(trafo) return {estrutura:nomeEstrutura("ITA.ITA"),cabos:cel,codigo:"",faixa:"",final:suf,motivo:"Poste do transformador "+trafo.id+": ITA.ITA, como na planilha."};
   var chave=(cel[0]||"")+(cel[1]||"")+(cel[2]||"");
   var codigo=null;
   conf.some(function(c){ if(c.t1+c.t2+c.t3===chave){ codigo=c.codigo; return true; } return false; });
@@ -1257,6 +1475,7 @@ function estruturasSecundariasDisponiveis(){
   return l.sort();
 }
 function linhaCinta(bitola,estrutura){
+  estrutura=nomeEstrutura(estrutura);
   var r=null;
   items("cintas_estruturas").some(function(x){ if(x.bitola===String(bitola)&&x.estrutura===String(estrutura)){ r=x; return true; } return false; });
   return r;
@@ -1275,7 +1494,7 @@ function cintasDoPoste(obra,r){
   var bitola=r.nome;
   var pedidos=[];
   if(r.estruturaPrim) pedidos.push({tipo:"Estrutura primária",estrutura:r.estruturaPrim});
-  if(r.estai) pedidos.push({tipo:r.estai==="ECP"?"Estai cruzeta a poste":"Estai poste a poste",estrutura:r.estai});
+  if(r.estai) pedidos.push({tipo:r.estai==="ECP"?"Estai cruzeta a poste":"Estai poste a poste",estrutura:nomeEstrutura(r.estai)});
   if(r.estruturaSec) pedidos.push({tipo:"Estrutura secundária",estrutura:r.estruturaSec});
   var lum=luminariaDoPoste(obra,r.ponto);
   if(lum){
@@ -1326,7 +1545,7 @@ function calcularCintas(obra){
    3. Quantidade final = o ajuste digitado, se houver; senão a de projeto.
       Quantidade para cotação = final + margem do grupo, para cima.
    ========================================================================== */
-function tabLista(){ return S.cat.lista_tabelas||{}; }
+function tabLista(){ return cat("lista_tabelas")||{}; }
 function parLista(){
   var p=tabLista().parametros||{}, n=function(v,d){ return (v===null||v===undefined||v===""||isNaN(Number(v)))?d:Number(v); };
   return {folgaSec:n(p.folgaSecundario,0.1), folgaPrim:n(p.folgaPrimario,0.05), rabicho:n(p.rabichoMetros,0.6),
@@ -1344,6 +1563,7 @@ function contarNome(cont,nome,poste){
   if(nome===null||nome===undefined||nome===""||nome===0) return;
   var s=String(nome), m=s.match(/^([234])x(.+)$/), n=1;
   if(m){ n=Number(m[1]); s=m[2]; }
+  s=nomeEstrutura(s);
   var c=cont[s]=cont[s]||{n:0,postes:[]};
   c.n+=n; c.postes.push(n>1?poste+" ("+n+"x)":poste);
 }
@@ -1582,7 +1802,7 @@ function calcularLista(obra){
     });
   });
   var catM={}; items("materiais").forEach(function(m){ catM[m.descricao]=m; });
-  var margens=(S.cat.lista_modelo&&S.cat.lista_modelo.margemCotacao)||{};
+  var margens=(cat("lista_modelo")&&cat("lista_modelo").margemCotacao)||{};
   var ajustes=(obra.lista&&obra.lista.ajustes)||{};
   var xv=function(k){ return X[k]?X[k].v:0; };
   var xd=function(){ var l=[]; for(var i=0;i<arguments.length;i++){ var k=arguments[i]; if(X[k]&&X[k].de) l=l.concat(X[k].de); } return l; };
@@ -1657,7 +1877,7 @@ function calcularLista(obra){
    impostos; o resultado líquido desconta impostos, a nota de entrada dos
    materiais e os custos operacionais da equipe.
    ========================================================================== */
-function custosPadrao(){ return S.cat.custos_padrao||{}; }
+function custosPadrao(){ return cat("custos_padrao")||{}; }
 var GRUPOS_COTACAO_PLANILHA=["MARGEM","DIVERSOS RE","DIVERSOS","POSTES","TRAFOS","LUMINÁRIAS","BRAÇOS IP","CABOS","CONECTORES","ISOL. ANCORAGEM","CHAVES","PÁRA-RAIOS","MAT. MERGULHO"];
 function gruposCotacao(){ var g=custosPadrao().gruposCotacao; return (g&&g.length?g:GRUPOS_COTACAO_PLANILHA).slice(); }
 function nCusto(v){ return (v===null||v===undefined||v===""||isNaN(Number(v)))?0:Number(v); }
@@ -1775,8 +1995,8 @@ var FD=[
    reqSe:function(o){return o.respIP==="Prefeitura";},nota:"Obrigatório quando a iluminação pública é da prefeitura."}
  ]},
  {id:"projeto",titulo:"Dados do projeto",campos:[
-  {k:"concessionaria",l:"Concessionária",w:2,tipo:"concessionaria",roSe:function(o){ return !!municipioInfo(o.municipio); },
-   nota:"Vem do município quando ele está no cadastro. Fora do cadastro, escolha aqui: a Elektro muda o cálculo da queda de tensão."},
+  {k:"concessionaria",l:"Concessionária",w:2,tipo:"concessionaria",roSe:function(o){ return !!o.concessionaria; },
+   nota:"Escolhida antes de criar a obra e não muda depois: as tabelas e as contas dependem dela."},
   {k:"regional",fmt:"titulo",l:"Regional",req:1,w:2},
   {k:"tipoProjeto",l:"Tipo de projeto",req:1,w:6,tipo:"select",ops:[
     "Rede de distribuição aérea primária e secundária com iluminação pública",
@@ -1877,6 +2097,10 @@ function visivel(c,o){
 }
 function validarObra(o){
   var errs=[];
+  var mo=municipioInfo(o.municipio);
+  if(mo&&o.concessionaria&&mo.concessionaria!==o.concessionaria)
+    errs.push({sec:"obra",secT:"Dados da obra",k:"municipio",l:"Município da obra",tipo:"coerencia",
+      msg:o.municipio+" é atendido pela "+mo.concessionaria+", e a obra é da "+o.concessionaria});
   FD.forEach(function(s){ s.campos.forEach(function(c){
     if(!visivel(c,o)) return;
     var v=o[c.k], vazio=(v===undefined||v===null||String(v).trim()==="");
@@ -1936,7 +2160,7 @@ function cintaPara(diametro){ var d=Math.round(Number(diametro)*1e6)/1e6; return
 /* Conicidade usada no diâmetro do poste. A tabela da planilha aplica 0,02 mm
    por mm em todas as bitolas (coluna F: topo + distância × 0,02), e não a
    diferença entre base e topo de cada uma. */
-function conicidadePadrao(){ var c=S.cat&&S.cat.cintas&&Number(S.cat.cintas.conicidade); return c>0?c:0.02; }
+function conicidadePadrao(){ var c=cat("cintas")&&Number(cat("cintas").conicidade); return c>0?c:0.02; }
 /* Diâmetro do poste a uma distância do topo, em mm. */
 function diametroNoPoste(bitola,distancia){
   var r=null; items("cintas").forEach(function(x){ if(String(x.bitola)===String(bitola)) r=x; });
@@ -1971,7 +2195,7 @@ function recalcularBitola(r){
   return r;
 }
 function anexo1Tipos(){ return items("anexo1"); }
-function anexo1Ligacoes(){ return (S.cat.anexo1&&S.cat.anexo1.ligacoes)||[]; }
+function anexo1Ligacoes(){ return (cat("anexo1")&&cat("anexo1").ligacoes)||[]; }
 function tipoAnexo1(nome){ var r=null; anexo1Tipos().forEach(function(x){ if(x.tipo===nome) r=x; }); return r; }
 // Consumo estimado em kWh/mês. Sem valor quando a combinação não existe no Anexo 1.
 function consumoAnexo1(tipo,ligacao){
@@ -2022,6 +2246,7 @@ async function carregar(){
     items("cintas").forEach(recalcularBitola);
     S.precisaPrimeiro=!!d.precisaPrimeiroAcesso;
     if(d.sessao) S.sess=d.sessao;
+    if(S.sess) recuperarConcessionaria();
     S.offline=false;
   }catch(e){ S.offline=true; }
   S.ready=true;
@@ -2166,7 +2391,11 @@ function viewRail(){
     g.itens.forEach(function(it){
       var n="";
       if(it.c){ var ln=TAB[it.r]?listaTab(TAB[it.r]).length:items(it.c).length; n=ln?String(ln):"—"; }
-      if(it.r==="obras") n=String(S.obras.length);
+      if(it.r==="obras") n=String(obrasVisiveis().length);
+      // A tabela da Elektro só aparece para a Elektro; Anexo 1 e GED 3738 só para a CPFL.
+      var pa=perfilConcessionaria(concessionariaAtiva());
+      if(it.c==="elektro"&&pa!=="Elektro") return;
+      if((it.c==="anexo1"||it.c==="ged3738")&&pa==="Elektro") return;
       if(it.r==="usuarios"){ if(!can("user.ler")) return; n=String(S.usuarios.length); }
       if(it.r==="registro"&&!can("log.ler")) return;
       h+='<a data-r="'+it.r+'" class="'+(S.route===it.r?"on":"")+'">'+esc(it.l)+'<span class="n">'+n+"</span></a>";
@@ -2177,9 +2406,12 @@ function viewRail(){
   return h;
 }
 function viewTop(){
-  var p=PERFIS[S.sess.perfil];
+  var p=PERFIS[S.sess.perfil], ci=concessionariaInfo(concessionariaAtiva());
   return '<div class="topbar"><div style="display:flex;align-items:center;gap:12px">'+
     "<strong style=\"font-size:13.5px\">"+esc(tituloRota())+"</strong>"+
+    (ci?'<span class="conc-chip" title="Concessionária em uso">'+esc(ci.nome)+
+      (ci.gedVigente?' <span class="norma">'+esc(/^\d+$/.test(ci.gedVigente)?"GED "+ci.gedVigente:ci.gedVigente)+"</span>":"")+
+      (S.rascunho?"":'<button class="linkbtn" id="btnTrocarConc">Trocar</button>')+"</span>":"")+
     (S.offline?'<span class="chip bad">Sem conexão com o servidor</span>':"")+
     '</div><div class="who"><span class="chip">'+esc(p.nome)+"</span>"+
     '<div class="avatar">'+esc(initials(S.sess.nome))+"</div>"+
@@ -2201,7 +2433,7 @@ function viewPainel(){
   var totNorm=items("normas").length+items("padroes").length+items("especificacoes").length+
               items("fornecedores_aprovados").length+items("ged").length+items("ged3738").length+items("cintas").length;
   var pend=0, completas=0;
-  S.obras.forEach(function(o){ var e=validarObra(o); if(e.length===0) completas++; else pend+=e.length; });
+  obrasVisiveis().forEach(function(o){ var e=validarObra(o); if(e.length===0) completas++; else pend+=e.length; });
 
   var h='<div class="phead"><div><h2>Painel</h2>'+
     '<p class="desc">Cadastros, tabelas normativas e obras do sistema.</p></div>'+
@@ -2212,7 +2444,7 @@ function viewPainel(){
       '</div><div class="f">Concessionárias, municípios, materiais, serviços, fornecedores, fabricantes e unidades</div></div>'+
     '<div class="stat line-50"><div class="k">Registros normativos</div><div class="v">'+num(totNorm)+
       '</div><div class="f">Normas, padrões, especificações e tabelas, com data de revisão editável</div></div>'+
-    '<div class="stat line-10"><div class="k">Obras cadastradas</div><div class="v">'+num(S.obras.length)+
+    '<div class="stat line-10"><div class="k">Obras cadastradas</div><div class="v">'+num(obrasVisiveis().length)+
       '</div><div class="f">'+num(completas)+" com folha de dados completa</div></div>"+
     '<div class="stat line-35"><div class="k">Pendências de consistência</div><div class="v">'+num(pend)+
       '</div><div class="f">Campos obrigatórios ou fora de formato nas obras abertas</div></div></div>';
@@ -2233,11 +2465,11 @@ function viewPainel(){
      "</div></div>";
 
   h+='<div class="panel"><div class="panel-h"><div><h3>Obras recentes</h3><p class="sub">Estado da folha de dados</p></div></div>';
-  if(!S.obras.length){
+  if(!obrasVisiveis().length){
     h+='<div class="empty"><h4>Nenhuma obra cadastrada</h4><p>Crie a primeira obra para preencher a folha de dados e acompanhar a conferência de consistência.</p></div>';
   } else {
     h+='<div class="tbl-wrap"><table><thead><tr><th>Empreendimento</th><th>Município</th><th>Consistência</th><th></th></tr></thead><tbody>';
-    S.obras.slice().sort(function(a,b){ return (b.atualizadoEm||"").localeCompare(a.atualizadoEm||""); }).slice(0,6).forEach(function(o){
+    obrasVisiveis().slice().sort(function(a,b){ return (b.atualizadoEm||"").localeCompare(a.atualizadoEm||""); }).slice(0,6).forEach(function(o){
       var e=validarObra(o);
       h+="<tr><td><strong>"+esc(o.empreendimento||"(sem nome)")+"</strong></td><td>"+esc(o.municipio||"—")+"</td><td>"+
         (e.length?'<span class="chip bad">'+e.length+" pendência"+(e.length>1?"s":"")+"</span>":'<span class="chip ok">completa</span>')+
@@ -2266,8 +2498,10 @@ function abrirFolha(id){
    um valor que o cadastro já sabe. */
 function sincronizarDerivados(o){
   if(!o) return o;
+  /* A concessionária é escolhida na criação e não muda. O município só traz a
+     UF; obra antiga sem concessionária herda a dele. */
   var m=municipioInfo(o.municipio);
-  if(m){ o.uf=m.uf; o.concessionaria=m.concessionaria; }
+  if(m){ o.uf=m.uf; if(!o.concessionaria) o.concessionaria=m.concessionaria; }
   var mc=municipioInfo(o.municipioCli); if(mc) o.ufCli=mc.uf;
   var me=municipioInfo(o.munEmp);       if(me) o.ufEmp=me.uf;
   return o;
@@ -2318,32 +2552,35 @@ function confirmarSaida(depois){
   rodape.insertBefore(descartar,rodape.firstChild);
 }
 function viewObras(){
-  var h='<div class="phead"><div><h2>Obras</h2>'+
+  var h='<div class="phead"><div><h2>Obras da '+esc(S.concessionaria||"concessionária")+"</h2>"+
     '<p class="desc">Cada obra guarda a própria folha de dados. Os cadastros ficam fora dela e são apenas referenciados.</p></div>'+
     (can("obra.edit")?'<div class="actions"><button class="btn" id="btnNovaObra">Nova obra</button></div>':"")+"</div>";
-  if(!S.obras.length) return h+'<div class="panel"><div class="empty"><h4>Nenhuma obra cadastrada</h4>'+
+  if(!obrasVisiveis().length) return h+'<div class="panel"><div class="empty"><h4>Nenhuma obra cadastrada</h4>'+
     "<p>A folha de dados confere os campos obrigatórios enquanto você digita e aponta o que falta antes do cálculo.</p></div></div>";
   h+='<div class="panel"><div class="tbl-wrap"><table><thead><tr><th>Empreendimento</th><th>Cliente</th><th>Município</th>'+
-    "<th>Concessionária</th><th>Energização</th><th>Consistência</th><th>Base normativa</th><th>Atualizada</th><th></th></tr></thead><tbody>";
-  S.obras.slice().sort(function(a,b){ return (b.atualizadoEm||"").localeCompare(a.atualizadoEm||""); }).forEach(function(o){
+    "<th>Concessionária</th><th>Energização</th><th>Consistência</th><th>Situação</th><th>Atualizada</th><th></th></tr></thead><tbody>";
+  obrasVisiveis().slice().sort(function(a,b){ return (b.atualizadoEm||"").localeCompare(a.atualizadoEm||""); }).forEach(function(o){
     var e=validarObra(o), pr=Math.round((1-e.length/totalCampos(o))*100);
     h+="<tr><td><strong>"+esc(o.empreendimento||"(sem nome)")+"</strong></td><td>"+esc(o.cliente||"—")+"</td><td>"+
       esc(o.municipio||"—")+"</td><td>"+esc(o.concessionaria||"—")+'</td><td class="num">'+
       (o.dataEnergizacao?esc(o.dataEnergizacao.split("-").reverse().join("/")):"—")+"</td><td>"+
       (e.length?'<span class="chip bad">'+e.length+" pendente"+(e.length>1?"s":"")+"</span>":'<span class="chip ok">completa '+pr+"%</span>")+
-      "</td><td>"+(function(){ var f=revisoesDefasadas(o);
-        if(!o.revisoes) return '<span class="pill">não carimbada</span>';
-        return f.length?'<span class="chip warn">'+f.length+" desatualizada"+(f.length>1?"s":"")+"</span>":'<span class="chip ok">em dia</span>'; })()+
+      "</td><td>"+(obraConcluida(o)?'<span class="chip ok">Concluída em '+esc(dataBR(o.dataConclusao))+"</span>"
+        :(o.baseReaberta?'<span class="chip warn">Reaberta</span>':'<span class="pill">Em andamento</span>'))+
       '</td><td class="num" style="color:var(--muted);font-size:12px">'+fmtDT(o.atualizadoEm)+
       '</td><td style="text-align:right;white-space:nowrap"><button class="btn ghost sm" data-obra="'+esc(o._id)+'">Abrir</button>'+
-      (can("obra.edit")?' <button class="btn danger sm" data-del-obra="'+esc(o._id)+'">Excluir</button>':"")+"</td></tr>";
+      (can("obra.edit")&&(!obraConcluida(o)||S.sess.perfil==="admin")?' <button class="btn danger sm" data-del-obra="'+esc(o._id)+'">Excluir</button>':"")+"</td></tr>";
   });
-  return h+'</tbody></table></div><div class="tbl-foot"><span>'+S.obras.length+" obra"+(S.obras.length>1?"s":"")+"</span></div></div>";
+  return h+'</tbody></table></div><div class="tbl-foot"><span>'+obrasVisiveis().length+" obra"+(obrasVisiveis().length>1?"s":"")+"</span></div></div>";
 }
 
 // Opções válidas de um campo de seleção, na forma [valor, rótulo].
 function opcoesDe(c){
-  if(c.tipo==="municipio") return items("municipios").map(function(m){ return [m.municipio, m.municipio+" / "+m.uf]; });
+  if(c.tipo==="municipio"){
+    var conc=c.k==="municipio"&&S.rascunho?S.rascunho.concessionaria:null;
+    return items("municipios").filter(function(m){ return !conc||m.concessionaria===conc; })
+      .map(function(m){ return [m.municipio, m.municipio+" / "+m.uf]; });
+  }
   if(c.tipo==="atividade") return anexo1Tipos().map(function(a){ return [a.tipo, a.tipo]; });
   if(c.tipo==="ligacao") return anexo1Ligacoes().map(function(l){ return [l.codigo, l.nome]; });
   if(c.tipo==="luminaria") return items("luminarias").map(function(x){
@@ -2392,7 +2629,7 @@ function campoHTML(c,o,errs){
   var err=null; errs.forEach(function(e){ if(e.k===c.k) err=e; });
   var v=o[c.k]===undefined||o[c.k]===null?"":o[c.k];
   var req=obrigatorio(c,o);
-  var dis=(!can("obra.edit")||c.ro||(c.roSe&&c.roSe(o)))?" disabled":"";
+  var dis=(!podeEditarObra()||c.ro||(c.roSe&&c.roSe(o)))?" disabled":"";
   var inner;
   /* Município é lista aberta: sugere os cadastrados, mas aceita qualquer nome,
      porque há cliente de região que ainda não está na base. */
@@ -2433,12 +2670,25 @@ function campoHTML(c,o,errs){
 /* Cabeçalho comum das telas de uma obra: título, abas e barra de gravação. */
 var ABAS_OBRA=[{r:"folha",l:"Folha de dados"},{r:"topologia",l:"Vãos entre pontos"},{r:"queda",l:"Queda de tensão"},{r:"esforco",l:"Esforço mecânico"},{r:"cintasobra",l:"Cintas e suporte"},{r:"lista",l:"Lista de materiais"},{r:"custos",l:"Custos e resultado"},{r:"cronograma",l:"Cronograma"},{r:"tags",l:"TAGs do projeto"},{r:"documentos",l:"Documentos"},{r:"validacao",l:"Validação"}];
 function cabecalhoObra(o,desc){
+  var concl=obraConcluida(o);
   var h='<div class="phead"><div><h2>'+esc(o.empreendimento||"Nova obra")+"</h2>"+
     '<p class="desc">'+esc(desc)+"</p></div>"+
     '<div class="actions">'+(AUD_MONTA[S.route]?'<button class="btn ghost" id="btnAuditoria">Auditoria de cálculo</button>':"")+
     ((o.trechos||[]).length||S.route==="folha"||S.route==="topologia"?'<button class="btn ghost" id="btnExcel" title="Todas as abas da obra num arquivo .xlsx">Exportar Excel</button>'+
       (S.route!=="documentos"?'<button class="btn ghost" id="btnPdfAba" title="Abre a impressão desta aba; escolha Salvar como PDF">PDF desta aba</button>':""):"")+
+    (!concl&&can("obra.edit")?'<button class="btn ghost" id="btnConcluir">Concluir obra</button>':"")+
+    (concl&&S.sess&&S.sess.perfil==="admin"?'<button class="btn ghost" id="btnReabrir">Reabrir obra</button>':"")+
     '<button class="btn ghost" id="btnVoltar">Voltar para obras</button></div></div>';
+  /* Concessionária, norma e situação sempre à vista. Concluída, a obra fica só
+     leitura e calcula com as tabelas da data da conclusão. */
+  var ci=concessionariaInfo(o.concessionaria);
+  h+='<div class="obra-base'+(concl?" concluida":"")+'">'+
+    "<span><strong>"+esc(o.concessionaria||"Sem concessionária")+"</strong>"+(ci&&ci.gedVigente?" · "+esc(/^\d+$/.test(ci.gedVigente)?"GED "+ci.gedVigente:ci.gedVigente):"")+"</span>"+
+    (concl?'<span class="chip ok">Concluída em '+esc(dataBR(o.dataConclusao))+"</span>"+
+            '<span class="note">Cálculos congelados nas tabelas vigentes nessa data. Só leitura'+(o.concluidaPor?" · por "+esc(o.concluidaPor):"")+".</span>"
+          :(o.baseReaberta?'<span class="chip warn">Reaberta</span><span class="note">Calcula com as tabelas de '+esc(dataBR(o.baseReaberta.data))+" até ser concluída de novo.</span>"
+           :'<span class="chip">Em andamento</span><span class="note">Calcula com as tabelas vigentes hoje.</span>'))+
+    "</div>";
   h+='<div class="tabs">'+ABAS_OBRA.map(function(a){
     return '<button data-aba="'+a.r+'" class="'+(S.route===a.r?"on":"")+'">'+esc(a.l)+"</button>"; }).join("")+"</div>";
   var sujo=folhaAlterada();
@@ -2448,7 +2698,7 @@ function cabecalhoObra(o,desc){
                    :'<span class="ok">✓</span>Sem alterações pendentes'))+
     '</div><div class="acoes">'+
     '<button class="btn ghost sm" id="btnDescartar"'+(sujo?"":" disabled")+'>Descartar</button>'+
-    '<button class="btn" id="btnSalvar"'+(sujo&&can("obra.edit")?"":" disabled")+'>'+
+    '<button class="btn" id="btnSalvar"'+(sujo&&podeEditarObra()?"":" disabled")+'>'+
     (S.salvando?"Salvando…":"Salvar")+'</button></div></div>';
   return h;
 }
@@ -2469,14 +2719,13 @@ function viewFolha(){
       "Todos os campos obrigatórios estão preenchidos e nos formatos esperados.")+"</div></div>"+
     '<div class="bar"><i style="width:'+pct+'%"></i></div><span class="mono" style="font-size:12px">'+pct+"%</span></div>";
 
-  var fora=revisoesDefasadas(o);
-  if(fora.length){
-    h+='<div class="panel aviso-rev" style="margin-bottom:14px"><div class="panel-h"><div>'+
-      "<h3>Base normativa desatualizada</h3>"+
-      '<p class="sub">Esta obra foi gravada sobre revisões que deixaram de ser as vigentes. Confira se o cálculo precisa ser refeito.</p></div></div>'+
-      '<div class="tbl-wrap"><table><thead><tr><th>Tabela</th><th>Revisão usada na obra</th><th>Revisão vigente</th></tr></thead><tbody>'+
-      fora.map(function(f){ return "<tr><td>"+esc(NOME_TABELA[f.chave]||f.chave)+'</td><td class="mono">'+esc(f.usada)+
-        '</td><td class="mono" style="color:var(--warn)">'+esc(f.atual)+"</td></tr>"; }).join("")+
+  /* Obra concluída: as revisões em que o cálculo ficou congelado. */
+  if(obraConcluida(o)&&o.revisoes&&Object.keys(o.revisoes).length){
+    h+='<div class="panel" style="margin-bottom:14px"><div class="panel-h"><div>'+
+      "<h3>Tabelas usadas no cálculo</h3>"+
+      '<p class="sub">Revisões vigentes em '+esc(dataBR(o.dataConclusao))+", quando a obra foi concluída. Mudanças posteriores nas tabelas não alteram esta obra.</p></div></div>"+
+      '<div class="tbl-wrap"><table><thead><tr><th>Tabela</th><th>Revisão</th></tr></thead><tbody>'+
+      Object.keys(o.revisoes).map(function(k){ return "<tr><td>"+esc(NOME_TABELA[k]||k)+'</td><td class="mono">'+esc(o.revisoes[k])+"</td></tr>"; }).join("")+
       "</tbody></table></div></div>";
   }
 
@@ -2534,7 +2783,7 @@ function viewFolha(){
     h+='<div class="sect" data-sect="'+s.id+'"><div class="sect-h"><h4><span class="idx">'+String(i+1).padStart(2,"0")+"</span>"+
       esc(s.titulo)+(se?' <span class="chip bad">'+se+"</span>":"")+"</h4></div>"+
       '<div class="sect-b">'+
-      (s.id==="empreiteira"&&can("obra.edit")?
+      (s.id==="empreiteira"&&podeEditarObra()?
         '<div style="margin-bottom:10px"><button class="btn ghost sm" id="btnRepetirEmp">Repetir empreiteira da última obra</button>'+
         '<span class="drv" style="display:inline-block;margin-left:8px">Traz todos os campos desta seção da obra gravada mais recentemente.</span></div>':"")+
       '<div class="fgrid">'+s.campos.filter(function(c){ return visivel(c,o); })
@@ -2561,7 +2810,7 @@ function proximoId(lista,prefixo){
    usado quando a grade só complementa linhas que nascem em outra aba.
    c.pula(r) deixa a linha de fora sem mudar o índice das demais. */
 function grade(titulo,sub,chave,colunas,linhas,rotulo,acoes){
-  var editavel=can("obra.edit");
+  var editavel=podeEditarObra();
   var fixa=(rotulo===null);
   var h='<div class="panel" style="margin-bottom:14px"><div class="panel-h"><div><h3>'+esc(titulo)+"</h3>"+
     (sub?'<p class="sub">'+esc(sub)+"</p>":"")+"</div>"+
@@ -2591,6 +2840,56 @@ function grade(titulo,sub,chave,colunas,linhas,rotulo,acoes){
     (editavel&&!fixa?'<td style="text-align:right"><button class="btn danger sm" data-del="'+chave+'" data-i="'+i+'">Excluir</button></td>':"")+"</tr>";
   });
   return h+"</tbody></table></div></div>";
+}
+
+/* Item 1 do João: "3-2-1", "T1-A" ou "3 4 5 FT 6" vira um vão para cada par
+   seguido. Cada nome pode ser o número do ponto, a letra dele ou o
+   transformador (vale o ponto onde ele está). "9 a 12" é intervalo. O vão
+   novo herda trafo, classificação e bitola da última linha; o comprimento
+   fica em branco. Vão que já existe, em qualquer sentido, não é repetido. */
+function resolverPonto(o,nome){
+  var up=String(nome).trim().toUpperCase(), r=null;
+  (o.pontos||[]).forEach(function(p){ if(r===null&&String(p.id).toUpperCase()===up) r=String(p.id); });
+  if(r===null) (o.pontos||[]).forEach(function(p){ if(r===null&&p.letra&&String(p.letra).toUpperCase()===up) r=String(p.id); });
+  if(r===null) (o.trafos||[]).forEach(function(t){ if(r===null&&String(t.id).toUpperCase()===up&&t.ponto) r=String(t.ponto); });
+  return r;
+}
+function lerSequencia(texto){
+  var tk=String(texto||"").trim().split(/[\s,;>\u2013-]+/).filter(Boolean), out=[];
+  for(var i=0;i<tk.length;i++){
+    if(/^a$/i.test(tk[i])&&out.length&&tk[i+1]&&/^\d+$/.test(out[out.length-1])&&/^\d+$/.test(tk[i+1])){
+      var de=Number(out[out.length-1]), ate=Number(tk[i+1]), passo=ate>de?1:-1;
+      for(var k=de+passo;passo>0?k<=ate:k>=ate;k+=passo) out.push(String(k));
+      i++; continue;
+    }
+    out.push(tk[i]);
+  }
+  return out;
+}
+function gerarVaosSequencia(o,texto){
+  var nomes=lerSequencia(texto);
+  if(nomes.length<2) return {erro:"Informe ao menos dois pontos."};
+  var ids=[], faltam=[];
+  nomes.forEach(function(n){ var id=resolverPonto(o,n); if(id===null) faltam.push(n); else ids.push(id); });
+  if(faltam.length) return {erro:"Ponto não encontrado: "+faltam.join(", ")+". Cadastre na grade de pontos antes."};
+  o.trechos=o.trechos||[];
+  var ult=o.trechos[o.trechos.length-1]||{};
+  // Trafo: o que já alimenta o primeiro ponto, ou o que está nele, ou o da última linha.
+  var trafo=null;
+  o.trechos.forEach(function(t){ if(!trafo&&(String(t.de)===ids[0]||String(t.para)===ids[0])&&t.trafo) trafo=t.trafo; });
+  (o.trafos||[]).forEach(function(t){ if(!trafo&&String(t.ponto)===ids[0]) trafo=t.id; });
+  trafo=trafo||ult.trafo||((o.trafos||[])[0]||{}).id||"";
+  var existe=function(a,b){ return o.trechos.some(function(t){ return (String(t.de)===a&&String(t.para)===b)||(String(t.de)===b&&String(t.para)===a); }); };
+  var novos=0, repetidos=0, primeiro=-1;
+  for(var i=1;i<ids.length;i++){
+    var a=ids[i-1], b=ids[i];
+    if(a===b) continue;
+    if(existe(a,b)){ repetidos++; continue; }
+    o.trechos.push({trafo:trafo,de:a,para:b,comprimento:"",classificacao:ult.classificacao||"S",bitola:ult.bitola||o.caboSecundario||""});
+    if(primeiro<0) primeiro=o.trechos.length-1;
+    novos++;
+  }
+  return {novos:novos,repetidos:repetidos,primeiro:primeiro};
 }
 
 var CORES_TRECHO=8;
@@ -2670,7 +2969,7 @@ function viewTopologia(){
     {k:"id",l:"Nº",w:70},
     {k:"ponto",l:"Ponto de instalação",w:150,ops:opsPontos},
     {k:"potencia",l:"Potência (kVA)",w:120,num:1,ops:function(){
-      return (((S.cat.trafos||{}).items)||[]).map(function(x){ return [x.nominal,num(x.nominal,1)+" kVA"]; }); }},
+      return (((cat("trafos")||{}).items)||[]).map(function(x){ return [x.nominal,num(x.nominal,1)+" kVA"]; }); }},
   ].concat(elk?[
     {l:"Carregamento (kVA)",num:1,w:140,calc:function(r){
       var d=demandaTrafo(o,r.id); return '<span class="mono">'+num(d.carregamento,4)+"</span>"; }},
@@ -2755,7 +3054,12 @@ function viewTopologia(){
       return '<span class="mono">'+num(cargaDoPonto(r,ctx,k),3)+"</span>"; }}
   ]),o.pontos,"ponto");
 
-  h+=grade("Trechos","Ligação entre dois pontos, com comprimento e bitola.","trechos",[
+  /* Sequência de pontos: gera os vãos de uma vez, com trafo, classificação e
+     bitola da última linha; só o comprimento fica para digitar. */
+  var acoesSeq=podeEditarObra()?'<input type="text" id="seqVaos" class="seq-vaos" value="'+esc(S.seqTexto||"")+'" placeholder="Sequência: T1-A, 3-2-1 ou 3 4 5 FT 6" '+
+    'title="Pontos, letras ou o nome do transformador, separados por espaço, vírgula ou hífen. Também aceita intervalo: 9 a 12.">'+
+    '<button class="btn ghost sm" id="btnSeqVaos">Gerar vãos</button>':"";
+  h+=grade("Trechos","Ligação entre dois pontos, com comprimento e bitola. Digite a sequência de pontos para gerar os vãos de uma vez.","trechos",[
     {k:"trafo",l:"Trafo",w:80,ops:opsTrafos},
     {k:"de",l:"De",w:90,ops:opsPontos,cor:corDoVao},
     {k:"para",l:"Para",w:90,ops:opsPontos,cor:corDoVao},
@@ -2763,7 +3067,7 @@ function viewTopologia(){
     {k:"classificacao",l:"Classificação",w:130,ops:function(){
       return [["S","Secundária"],["P","Primária e Secundária"],["PR","Primária"],["IP","Iluminação pública"],["M","Mergulho"],["N","Neutro"]]; }},
     {k:"bitola",l:"Bitola",w:110,ops:opsCabo}
-  ],o.trechos,"trecho");
+  ],o.trechos,"trecho",acoesSeq);
 
   return h+'<p class="note">O ponto onde o transformador está instalado é a raiz do circuito. Os trechos saem dele em cadeia ou em ramificação.</p>';
 }
@@ -2969,7 +3273,7 @@ function viewEsforco(){
   o.trafos=o.trafos||[]; o.pontos=o.pontos||[]; o.trechos=o.trechos||[];
   var h=cabecalhoObra(o,"Força dos cabos em cada poste, resultante e poste escolhido, pela GED 3648.");
   var calc=calcularEsforcos(o), ctx=calc.ctx;
-  var ed=can("obra.edit");
+  var ed=podeEditarObra();
 
   /* O que a conta precisa e onde corrigir. */
   var faltam=[];
@@ -2989,7 +3293,7 @@ function viewEsforco(){
     return '<select data-mec="'+k+'"'+(ed?"":" disabled")+'><option value="">Padrão ('+fmtAltura(padrao)+" m)</option>"+
       lista.map(function(a){ return '<option value="'+a+'"'+(String(o[k]||"")===String(a)?" selected":"")+">"+fmtAltura(a)+" m</option>"; }).join("")+"</select>";
   };
-  var par=(S.cat.postes&&S.cat.postes.parametros)||{};
+  var par=(cat("postes")&&cat("postes").parametros)||{};
   h+='<div class="panel" style="margin-bottom:14px"><div class="panel-h"><div><h3>Parâmetros do esforço</h3>'+
     '<p class="sub">UF, classe de tensão e vão básico vêm da folha de dados e escolhem a linha da tabela de tração.</p></div></div>'+
     '<div class="panel-b"><div class="fgrid">'+
@@ -3036,7 +3340,11 @@ function viewEsforco(){
     {k:"elo",l:"Elos e alterações",w:170,vazio:"—",ops:function(r){ var c=porId[String(r.id)]; return elosDisponiveis(c?c.equipamento:(r.equipamento||"")); }},
     {k:"estruturaSecManual",l:"Estrutura secundária",w:150,vazio:"Automática",ops:function(r){
       var c=porId[String(r.id)], auto=c&&c.estruturaSecInfo&&c.estruturaSecInfo.estrutura;
-      return estruturasSecundariasDisponiveis().map(function(e){ return [e,e+(e===auto?" (a da regra)":"")]; }); }}
+      var l=estruturasSecundariasDisponiveis().map(function(e){ return [e,e+(e===auto?" (a da regra)":"")]; });
+      // Escolhida antes de uma troca de nome: continua valendo, com o nome novo.
+      var m=r.estruturaSecManual?String(r.estruturaSecManual):"";
+      if(m&&nomeEstrutura(m)!==m) l.unshift([m,nomeEstrutura(m)+" (antes "+m+")"]);
+      return l; }}
   ];
   cols.pula=function(r){ return !porId[String(r.id)]; };
   h+=grade("Postes","Ângulo entre vãos como na planilha: 180° é linha reta. Com dois vãos e nada digitado vale 180°. "+
@@ -3192,11 +3500,11 @@ function viewLista(){
       "<p>Faltam a composição das estruturas e as linhas da lista no banco. A carga é feita pelo seed do sistema.</p></div></div>";
   if(!o.trechos.length)
     return h+'<div class="panel"><div class="empty"><h4>Nenhum vão lançado</h4><p>A lista sai dos postes e vãos da obra.</p></div></div>';
-  var L=calcularLista(o), ed=can("obra.edit");
+  var L=calcularLista(o), ed=podeEditarObra();
   var ver=S.listaVer||"com", CC=calcularCustos(o,L);
 
   /* Parâmetros da lista. */
-  var margens=(S.cat.lista_modelo&&S.cat.lista_modelo.margemCotacao)||{};
+  var margens=(cat("lista_modelo")&&cat("lista_modelo").margemCotacao)||{};
   h+='<div class="panel" style="margin-bottom:14px"><div class="panel-h"><div><h3>Parâmetros da lista</h3>'+
     '<p class="sub">Classe de tensão e tensão secundária vêm do município e entram nas descrições. Equipamento e elos de cada poste ficam na aba de esforço mecânico.</p></div></div>'+
     '<div class="panel-b"><div class="fgrid">'+
@@ -3307,7 +3615,7 @@ function viewLista(){
 function brl(v){ return (v===null||v===undefined||isNaN(Number(v)))?"—":"R$ "+Number(v).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2}); }
 function pct(v,d){ return (v===null||v===undefined||isNaN(Number(v)))?"—":num(Number(v)*100,d===undefined?2:d)+"%"; }
 function inCusto(caminho,valor,opts){
-  opts=opts||{}; var ed=can("obra.edit");
+  opts=opts||{}; var ed=podeEditarObra();
   var v=valor===null||valor===undefined?"":(opts.pct?Number((Number(valor)*100).toPrecision(12)):valor);
   return '<input type="number" step="any" '+(opts.min===undefined?'min="0" ':"")+'data-cu="'+esc(caminho)+'"'+(opts.pct?' data-pct="1"':"")+
     ' value="'+esc(v)+'" placeholder="'+esc(opts.ph||"")+'"'+(ed?"":" disabled")+' style="width:'+(opts.w||110)+'px;text-align:right">';
@@ -3320,7 +3628,7 @@ function viewCustos(){
     return h+'<div class="panel"><div class="empty"><h4>Tabelas da lista não carregadas</h4><p>A carga é feita pelo seed do sistema.</p></div></div>';
   if(!(o.trechos||[]).length)
     return h+'<div class="panel"><div class="empty"><h4>Nenhum vão lançado</h4><p>Os custos saem da lista de materiais da obra.</p></div></div>';
-  var C=calcularCustos(o), cu=o.custos||{}, sv=C.servicos, op=C.operacionais, ed=can("obra.edit");
+  var C=calcularCustos(o), cu=o.custos||{}, sv=C.servicos, op=C.operacionais, ed=podeEditarObra();
   var ver=S.custosVer||"com";
 
   /* Resumo. */
@@ -3636,7 +3944,7 @@ function viewTags(){
   var h=cabecalhoObra(o,"TAGs de cada poste para o desenho (transformador, poste, IP, faseamento, esforço, queda e ligações) e o quadro do ponto de interligação, como a aba TAGs PROJETO da planilha.");
   if(!(o.trechos||[]).length)
     return h+'<div class="panel"><div class="empty"><h4>Nenhum vão lançado</h4><p>Os TAGs saem do esforço mecânico e da lista de materiais.</p></div></div>';
-  var T=calcularTags(o), cfg=T.cfg, ed=can("obra.edit"), dis=ed?"":" disabled";
+  var T=calcularTags(o), cfg=T.cfg, ed=podeEditarObra(), dis=ed?"":" disabled";
   var opc=function(mapa,atual){ return Object.keys(mapa).map(function(k){ return '<option value="'+k+'"'+(k===atual?" selected":"")+">"+esc(mapa[k])+"</option>"; }).join(""); };
   h+='<div class="panel" style="margin-bottom:14px"><div class="panel-h"><div><h3>Forma de exibição</h3><p class="sub">Células K2, L2, M2 e N2 da aba TAGs PROJETO.</p></div>'+
     '<div style="display:flex;gap:8px"><button class="btn ghost sm" id="btnCopiarTags">Copiar TAGs</button></div></div>'+
@@ -3902,7 +4210,7 @@ function montarDocumento(id,D,edit){
       case "assinatura": h+='<div class="doc-assinaturas">'+(b.quem||[]).map(function(q){ return assinaturaDocumento(q,D,faltas); }).join("")+"</div>"; break;
       case "livre":
         var v=livres[b.id]||"";
-        if(edit) h+='<div class="doc-livre-ed"><label>'+esc(b.rot||"Texto livre")+'</label><textarea data-doc-livre="'+esc(id)+"|"+esc(b.id)+'" rows="3"'+(can("obra.edit")?"":" disabled")+">"+esc(v)+"</textarea></div>";
+        if(edit) h+='<div class="doc-livre-ed"><label>'+esc(b.rot||"Texto livre")+'</label><textarea data-doc-livre="'+esc(id)+"|"+esc(b.id)+'" rows="3"'+(podeEditarObra()?"":" disabled")+">"+esc(v)+"</textarea></div>";
         else if(v) h+='<p class="doc-p">'+htmlTextoDoc(v)+"</p>";
         break;
       case "quebra": h+='<div class="doc-quebra"></div>'; break;
@@ -3942,7 +4250,7 @@ function viewDocumentos(){
   var ms=modelosDocumentos();
   if(!ms.length) return h+'<div class="panel"><div class="empty"><h4>Modelos de documentos não carregados</h4><p>A carga é feita pelo seed do sistema (cadastro documentos).</p></div></div>';
   if(!(o.trechos||[]).length) return h+'<div class="panel"><div class="empty"><h4>Nenhum vão lançado</h4><p>Os documentos usam a lista de materiais e os cálculos da obra.</p></div></div>';
-  var id=S.docSel&&modeloDocumento(S.docSel)?S.docSel:ms[0].id, edit=!!S.docEditar&&can("obra.edit");
+  var id=S.docSel&&modeloDocumento(S.docSel)?S.docSel:ms[0].id, edit=!!S.docEditar&&podeEditarObra();
   var D=contextoDocumento(o), R=montarDocumento(id,D,edit), grupos=[];
   ms.forEach(function(m){ if(grupos.indexOf(m.grupo)<0) grupos.push(m.grupo); });
   h+='<div class="doc-layout"><div class="panel doc-menu"><div class="panel-b">'+grupos.map(function(g){
@@ -3951,12 +4259,12 @@ function viewDocumentos(){
     '<div class="doc-grupo">Todos</div><button class="doc-item" id="btnImprimirTodos">Imprimir todos os documentos</button></div></div><div>';
   h+='<div class="panel" style="margin-bottom:12px"><div class="panel-h"><div><h3>'+esc(R.modelo.titulo)+'</h3><p class="sub">Modelo da aba '+esc(R.modelo.aba||"")+
     ". O texto vem do cadastro Modelos de documentos; os ajustes feitos aqui valem só para esta obra.</p></div>"+
-    '<div style="display:flex;gap:8px;flex-wrap:wrap">'+(can("obra.edit")?'<button class="btn ghost sm" id="btnDocEditar">'+(edit?"Concluir ajustes":"Ajustar textos desta obra")+"</button>":"")+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap">'+(podeEditarObra()?'<button class="btn ghost sm" id="btnDocEditar">'+(edit?"Concluir ajustes":"Ajustar textos desta obra")+"</button>":"")+
     '<button class="btn primary sm" id="btnDocImprimir">Imprimir ou salvar PDF</button></div></div>';
   if(R.faltas.length) h+='<div class="consist warn" style="margin:0 16px 12px"><div><strong>'+R.faltas.length+" dado"+(R.faltas.length===1?"":"s")+' sem preenchimento</strong><div class="note">'+
     esc(R.faltas.join(", "))+'. Os campos da obra ficam na Folha de dados; medições dos laudos ficam logo abaixo.</div></div></div>';
   // Medições dos laudos.
-  var dis=can("obra.edit")?"":" disabled", dd=o.docs||{};
+  var dis=podeEditarObra()?"":" disabled", dd=o.docs||{};
   if(id==="laudo_aterramento"){
     var ps=D.L.postes.filter(function(P){ return P.at; }), at=dd.aterramento||{};
     h+='<div class="panel-b" style="border-top:1px solid var(--line)"><p class="note" style="margin:0 0 8px">Resistência de aterramento medida em campo em cada poste com aterramento (Ω). O laudo só fica completo com todas as medições.</p>'+
@@ -4044,14 +4352,16 @@ function viewModelosDocumentos(){
   return h+"</div></div>";
 }
 async function salvarModeloDocumento(){
-  var ms=JSON.parse(JSON.stringify(S.cat.documentos||{items:[]})), id=S.modeloSel&&modeloDocumento(S.modeloSel)?S.modeloSel:(ms.items[0]||{}).id, m=null;
+  var ms=corpoDados(versaoMaisNova(S.cat.documentos||{items:[]})), id=S.modeloSel&&modeloDocumento(S.modeloSel)?S.modeloSel:(ms.items[0]||{}).id, m=null;
   ms.items.forEach(function(x){ if(x.id===id) m=x; }); if(!m) return;
   document.querySelectorAll("[data-modelo-bloco]").forEach(function(t){ var b=m.blocos[Number(t.getAttribute("data-modelo-bloco"))]; if(!b) return;
     b.x=b.t==="linhas"?t.value.split("\n"):t.value; });
-  ms.revisao=Object.assign({},ms.revisao||{},{atualizadoEm:new Date().toISOString(),atualizadoPor:S.sess?S.sess.nome||S.sess.login||"":""});
-  var antes=S.cat.documentos; S.cat.documentos=ms;
-  try{ await Store.salvarCatalogo("documentos"); await Store.registrar("Alterou","Modelos de documentos",m.titulo); toast("Modelo salvo"); render(); }
-  catch(e){ S.cat.documentos=antes; toast("Não foi possível salvar: "+e.message); }
+  try{
+    S.cat.documentos=S.cat.documentos||{items:[]};
+    S.cat.documentos.revisao=Object.assign({},S.cat.documentos.revisao||{},{atualizadoEm:new Date().toISOString(),atualizadoPor:S.sess?S.sess.nome||S.sess.login||"":""});
+    await gravarCadastro("documentos",function(d){ d.items=ms.items; });
+    await Store.registrar("Alterou","Modelos de documentos",m.titulo); toast("Modelo salvo"); render(); }
+  catch(e){ toast("Não foi possível salvar: "+e.message); }
 }
 function ligarModelosDocumentos(){
   document.querySelectorAll("[data-modelo-sel]").forEach(function(b){ b.addEventListener("click",function(){ S.modeloSel=b.getAttribute("data-modelo-sel"); render(); }); });
@@ -4121,7 +4431,7 @@ function viewCronograma(){
   if(!o) return '<div class="empty"><h4>Obra não encontrada</h4></div>';
   var h=cabecalhoObra(o,"Pedidos de compra por grupo de fornecedor e serviços, distribuídos em parcelas mês a mês, com gasto e saldo do contrato, como a aba CRONOGRAMA FIN. FIS. da planilha.");
   if(!(o.trechos||[]).length) return h+'<div class="panel"><div class="empty"><h4>Nenhum vão lançado</h4><p>O cronograma sai da lista de materiais e dos custos.</p></div></div>';
-  var K=calcularCronograma(o), cr=o.cronograma||{}, ed=can("obra.edit"), dis=ed?"":" disabled";
+  var K=calcularCronograma(o), cr=o.cronograma||{}, ed=podeEditarObra(), dis=ed?"":" disabled";
   h+='<div class="grid g3" style="margin-bottom:14px">'+
     '<div class="stat line-70"><div class="k">Contrato (materiais + serviços)</div><div class="v" style="font-size:22px">'+brl(K.contrato)+'</div><div class="f">soma dos itens abaixo</div></div>'+
     '<div class="stat line-35"><div class="k">Parcela contratual</div><div class="v" style="font-size:22px">'+(K.nParcelas?brl(K.parcela):"—")+'</div><div class="f">'+(K.nParcelas?K.nParcelas+" parcela"+(K.nParcelas===1?"":"s"):"digite parcelas e mês da 1ª parcela")+"</div></div>"+
@@ -4423,7 +4733,7 @@ function viewValidacao(){
 function viewCustosPadrao(){
   var cp=custosPadrao(), ed=can("cad.edit"), imp=cp.impostos||{};
   var h='<div class="phead"><div><h2>Custos e impostos padrão</h2><p class="desc">'+esc(cp.regra||"")+"</p></div></div>";
-  if(!S.cat.custos_padrao) return h+'<div class="panel"><div class="empty"><h4>Cadastro vazio</h4><p>A carga é feita pelo seed do sistema.</p></div></div>';
+  if(!cat("custos_padrao")) return h+'<div class="panel"><div class="empty"><h4>Cadastro vazio</h4><p>A carga é feita pelo seed do sistema.</p></div></div>';
   var lin=function(l){ return (l||[]).map(function(x){ return x.imposto+" "+pct(x.aliquota); }).join(" · ")||"—"; };
   h+='<div class="panel" style="margin-bottom:14px"><div class="panel-h"><div><h3>Impostos de cada nota</h3><p class="sub">Uma linha por imposto: nome e alíquota em %, separados por ponto e vírgula. Valem para obras que ainda não mudaram os seus.</p></div>'+
     (ed?'<button class="btn primary sm" id="btnCustosPadrao">Salvar</button>':"")+'</div><div class="panel-b"><div class="fgrid">'+
@@ -4444,7 +4754,7 @@ function viewCustosPadrao(){
   return h;
 }
 async function salvarCustosPadrao(){
-  var cp=JSON.parse(JSON.stringify(S.cat.custos_padrao||{})), erro=null;
+  var cp=corpoDados(versaoMaisNova(S.cat.custos_padrao||{})), erro=null;
   cp.impostos=cp.impostos||{};
   ["projeto","maoDeObra","revenda"].forEach(function(k){
     var l=[]; String(document.querySelector('[data-cp="'+k+'"]').value||"").split(/\n/).forEach(function(linha){
@@ -4458,9 +4768,9 @@ async function salvarCustosPadrao(){
   cp.anexo2=Object.assign({},cp.anexo2||{});
   document.querySelectorAll("[data-cp-a2]").forEach(function(inp){ var k=inp.getAttribute("data-cp-a2"); cp.anexo2[k]=inp.value===""?null:Number(inp.value); });
   if(erro){ toast(erro); return; }
-  var antes=S.cat.custos_padrao; S.cat.custos_padrao=cp;
-  try{ await Store.salvarCatalogo("custos_padrao"); await Store.registrar("Alterou","Custos e impostos padrão",""); toast("Custos e impostos padrão salvos"); render(); }
-  catch(e){ S.cat.custos_padrao=antes; toast("Não foi possível salvar: "+e.message); }
+  try{ await gravarCadastro("custos_padrao",function(d){ Object.keys(cp).forEach(function(k){ d[k]=cp[k]; }); });
+    await Store.registrar("Alterou","Custos e impostos padrão",""); toast("Custos e impostos padrão salvos"); render(); }
+  catch(e){ toast("Não foi possível salvar: "+e.message); }
 }
 
 /* ---------- auditoria dos custos ---------- */
@@ -4621,7 +4931,7 @@ function audLista(a,o,aud){
 
   /* Contagem refeita à parte, a partir do esforço mecânico. */
   var mec=calcularEsforcos(o), recont={};
-  var soma=function(n,q){ if(!n) return; var s=String(n), m=s.match(/^([234])x(.+)$/), k=1; if(m){ k=Number(m[1]); s=m[2]; } recont[s]=(recont[s]||0)+k*(q||1); };
+  var soma=function(n,q){ if(!n) return; var s=String(n), m=s.match(/^([234])x(.+)$/), k=1; if(m){ k=Number(m[1]); s=m[2]; } s=nomeEstrutura(s); recont[s]=(recont[s]||0)+k*(q||1); };
   var porId={}; L.postes.forEach(function(P){ porId[P.id]=P; });
   mec.postes.forEach(function(r){
     var P=porId[r.id]||{};
@@ -4947,7 +5257,7 @@ function audFolha(a,o){
     linhasF.push("Tipo "+(o.tipoEmpreendimento||"(em branco)")+": "+(e&&e.kvatAdmissivel?num(e.kvatAdmissivel,3):"sem fator próprio"));
     if(e&&e.kvatAdmissivel) fc=Number(e.kvatAdmissivel);
     else {
-      var tf=S.cat.trafos&&S.cat.trafos.fatores, nuc=/núcleo/i.test(o.tipoEmpreendimento||"");
+      var tf=cat("trafos")&&cat("trafos").fatores, nuc=/núcleo/i.test(o.tipoEmpreendimento||"");
       var vf=tf&&(nuc?tf["Núcleo habitacional"]:tf["Loteamento"]);
       linhasF.push("Tabela de transformadores, "+(nuc?"núcleo habitacional":"loteamento")+": "+(vf?num(vf,3):"sem fator"));
       fc=vf?Number(vf):1.5;
@@ -5117,8 +5427,8 @@ function audDemanda(a,o,aud){
   a.confere(pn,"Demanda noturna",D.noturna,tela.noturna);
 
   a.sec("Transformador");
-  var fc=ctx.fatorCarreg, cat=((S.cat.trafos||{}).items)||[], sug=null, linhasT=[];
-  cat.forEach(function(x){
+  var fc=ctx.fatorCarreg, listaTrafos=((cat("trafos")||{}).items)||[], sug=null, linhasT=[];
+  listaTrafos.forEach(function(x){
     if(sug!==null) return;
     var max=x.nominal*fc, cabe=!!D.noturna&&D.noturna<=max;
     linhasT.push(num(x.nominal,1)+" kVA: KVAT = "+num(x.nominal,1)+" × "+num(fc,3)+" = "+num(max,2)+" kVA → "+num(max,2)+" ≥ "+num(D.noturna,2)+"? "+(cabe?"sim":"não"));
@@ -5406,13 +5716,13 @@ function audElkT2(v){ var x=Number((v*100).toPrecision(15)); return Math.trunc(x
 function audElkR2(v){ var x=Number((v*100).toPrecision(15)); return Math.round(x)/100; }
 /* Tabela 17 lida de novo: ordena por quantidade e pega a primeira que comporta n. */
 function audElkLinha(n){
-  var l=((S.cat.elektro||{}).demanda||[]).map(function(x){ return x; });
+  var l=((cat("elektro")||{}).demanda||[]).map(function(x){ return x; });
   l.sort(function(a,b){ return Number(a.qtd)-Number(b.qtd); });
   for(var i=0;i<l.length;i++) if(n>0&&Number(l[i].qtd)>=n) return l[i];
   return null;
 }
 function audElkTab17(n,tipo){
-  var l=((S.cat.elektro||{}).demanda||[]).slice().sort(function(a,b){ return Number(a.qtd)-Number(b.qtd); });
+  var l=((cat("elektro")||{}).demanda||[]).slice().sort(function(a,b){ return Number(a.qtd)-Number(b.qtd); });
   var r=audElkLinha(n);
   var txt=n>0?"Tabela 17, coluna "+(tipo||"(sem tipo)")+": "+l.map(function(x){ return "até "+num(Number(x.qtd),0)+" → "+(x[tipo]===undefined?"—":num(Number(x[tipo]),2)); }).join(" · ")+
     "\n"+num(n)+" unidade"+(n===1?"":"s")+" → linha \"até "+(r?num(Number(r.qtd),0):"—")+"\" (a menor que comporta) → "+(r&&tipo&&r[tipo]!==undefined?num(Number(r[tipo]),2)+" kVA":"sem valor"):"Nenhuma unidade → sem linha da Tabela 17";
@@ -5430,7 +5740,7 @@ function audElkSoma(c,ctx,lista){
 function audRefazElk(o,trafoId){
   var ctx=contextoCalculo(o), c=audCircuito(o,trafoId), tipo=o.tipoConsumidorElk||null;
   var fproj=Number(o.fatorProjecao)>0?Number(o.fatorProjecao):null;
-  var coefDe=function(b){ var r=null; ((S.cat.elektro||{}).cabos||[]).forEach(function(x){ if(String(x.bitola)===String(b)&&x.coef!==null&&x.coef!==undefined) r=Number(x.coef); }); return r; };
+  var coefDe=function(b){ var r=null; ((cat("elektro")||{}).cabos||[]).forEach(function(x){ if(String(x.bitola)===String(b)&&x.coef!==null&&x.coef!==undefined) r=Number(x.coef); }); return r; };
   function abaixo(k,pilha,lista){ if(pilha[k]) return lista; pilha[k]=1; lista.push(k);
     (c.filhos[k]||[]).forEach(function(t){ abaixo(String(t.para),pilha,lista); }); delete pilha[k]; return lista; }
   var bit=function(t){ return t.bitola||ctx.caboSec; };
@@ -5527,7 +5837,7 @@ function audDemandaElk(a,o,aud,tr){
       "= "+num((R.tt.v||0)*R.fproj*R.st.uc,4)+" + "+num(R.st.lum,3)+" + "+num(R.st.esp,2),"= "+num(R.carreg,4)+" kVA"]):"Sem tipo ou sem fator de projeção → 0",
     r:num(R.carreg,4)+" kVA"});
   a.confere(pc,"Carregamento",R.carreg,tela.carregamento);
-  var l19=((S.cat.elektro||{}).trafos||[]).slice().sort(function(x,y){ return Number(x.limite)-Number(y.limite); }), sug=null, ls=[];
+  var l19=((cat("elektro")||{}).trafos||[]).slice().sort(function(x,y){ return Number(x.limite)-Number(y.limite); }), sug=null, ls=[];
   l19.forEach(function(x){ if(sug) return; var cabe=R.carreg>0&&Number(x.limite)>=R.carreg;
     ls.push(num(Number(x.potencia),1)+" kVA: limite "+num(Number(x.limite),0)+" ≥ "+num(R.carreg,2)+"? "+(cabe?"sim":"não")); if(cabe) sug=Number(x.potencia); });
   var p19=a.passo({t:"Potência pela Tabela 19",f:"Potência = a menor cujo limite comporta o carregamento; nenhuma = potência excedida",
@@ -5930,7 +6240,7 @@ function audEsforco(a,o,aud){
   a.confere(pnome,"Tipo de poste",nome,r.nome);
 
   a.sec("Estrutura secundária","Coluna X da planilha.");
-  var tab=S.cat.estruturas_sec||{}, conf=tab.configuracoes||[], ests=tab.estruturas||[];
+  var tab=cat("estruturas_sec")||{}, conf=tab.configuracoes||[], ests=tab.estruturas||[];
   // Final 0 ou 1, refeito aqui sem usar o motor: conta os vãos com cabo de fase.
   var nFase=0; vaos.forEach(function(v){ if(v.tagS&&!v.neutro) nFase++; });
   var suf=(trafo||nFase<2)?"0":"1";
@@ -5941,7 +6251,7 @@ function audEsforco(a,o,aud){
   if(!vaos.some(function(v){ return !!v.tagS||v.neutro; })) motivo="Nenhum vão com secundário → sem estrutura secundária";
   else if(vaos[0]&&(vaos[0].t.classificacao==="P"||vaos[0].t.classificacao==="PR")&&!cel[0]) motivo="Vão 1 com primário e sem secundário → a planilha pede o cabo secundário desse vão";
   else if(nSec>=4){ motivo="Quatro vãos secundários → a planilha pede a estrutura digitada"; }
-  else if(trafo){ regra="ITA.ITA"; motivo="Poste do transformador "+trafo.id+" → os circuitos começam aqui para os dois lados: ITA.ITA, como na planilha"; }
+  else if(trafo){ regra=nomeEstrutura("ITA.ITA"); motivo="Poste do transformador "+trafo.id+" → os circuitos começam aqui para os dois lados: ITA.ITA, como na planilha"; }
   var chave=(cel[0]||"")+(cel[1]||"")+(cel[2]||""), codigo=null, faixaS=null, linhaCod=null, linhaEst=null, ds=null;
   if(!motivo){
     conf.some(function(c){ if(c.t1+c.t2+c.t3===chave){ codigo=c.codigo; linhaCod=c; return true; } return false; });
@@ -5968,8 +6278,9 @@ function audEsforco(a,o,aud){
     alerta:!motivo&&!linhaCod?"Combinação de cabos fora da tabela de códigos.":(!motivo&&codigo&&faixaS&&!linhaEst?"Código e faixa fora da tabela de estruturas.":null)});
   if(p.estruturaSecManual){
     var pman=a.passo({t:"Estrutura secundária usada",f:"Usada = a escolhida na grade de postes, quando houver; senão a da regra",
-      v:"Escolhida na grade: "+p.estruturaSecManual+" (a regra daria "+(regra||"nenhuma")+")",r:String(p.estruturaSecManual)});
-    a.confere(pman,"Estrutura secundária",String(p.estruturaSecManual),r.estruturaSec);
+      v:"Escolhida na grade: "+p.estruturaSecManual+(nomeEstrutura(String(p.estruturaSecManual))!==String(p.estruturaSecManual)?
+        " (hoje com o nome "+nomeEstrutura(String(p.estruturaSecManual))+")":"")+" (a regra daria "+(regra||"nenhuma")+")",r:nomeEstrutura(String(p.estruturaSecManual))});
+    a.confere(pman,"Estrutura secundária",nomeEstrutura(String(p.estruturaSecManual)),r.estruturaSec);
   } else a.confere(psec,"Estrutura secundária",regra,r.estruturaSec);
   return {seletor:seletor};
 }
@@ -5985,7 +6296,7 @@ function audCintasPoste(o,r){
   out.letra=out.lum?out.lum.charAt(0):"";
   var ped=[];
   if(r.estruturaPrim) ped.push({tipo:"Estrutura primária",estrutura:r.estruturaPrim});
-  if(r.estai) ped.push({tipo:r.estai==="ECP"?"Estai cruzeta a poste":"Estai poste a poste",estrutura:r.estai});
+  if(r.estai) ped.push({tipo:r.estai==="ECP"?"Estai cruzeta a poste":"Estai poste a poste",estrutura:nomeEstrutura(r.estai)});
   if(r.estruturaSec) ped.push({tipo:"Estrutura secundária",estrutura:r.estruturaSec});
   if(out.lum&&!/[0-9]/.test(out.letra)) ped.push({tipo:"Braço de iluminação pública",estrutura:out.letra,lum:out.lum});
   ped.forEach(function(q){
@@ -6549,7 +6860,7 @@ var TAB={
  /* ---------- usados na lista de materiais (entrega 3.1) ---------- */
  composicao:{cat:"composicao",t:"Composição das estruturas",
    d:"Materiais de cada estrutura e a quantidade por estrutura, da matriz da aba LISTA DE MATERIAIS da planilha. Na lista da obra, cada quantidade é multiplicada pelo número de vezes que a estrutura aparece nos postes.",
-   nota:"O nome da estrutura é o que sai no esforço mecânico (primária, secundária, engastamento, luminária, aterramento, estai, fly-tap). O material tem de existir no cadastro de materiais, com a mesma descrição.",
+   nota:"O nome da estrutura é o que sai no esforço mecânico (primária, secundária, engastamento, luminária, aterramento, estai, fly-tap). Trocar o nome aqui troca também na rede compacta, na estrutura secundária, nas cintas e nas ferragens: o sistema pergunta antes. O material tem de existir no cadastro de materiais, com a mesma descrição.",
    cols:[["estrutura","Estrutura",function(v){ return '<span class="mono"><strong>'+esc(v)+"</strong></span>"; }],["grupo","Grupo"],["aplicacao","Aplicação"],
          ["materiais","Materiais",function(v){ var l=v||[]; if(!l.length) return '<span class="pill">nenhum</span>';
            return '<span style="font-size:12px">'+l.length+" materia"+(l.length===1?"l":"is")+": "+esc(l.slice(0,3).map(function(m){ return num(m.qtd)+"× "+m.material; }).join(" · "))+(l.length>3?" …":"")+"</span>"; }]],
@@ -6582,7 +6893,7 @@ var TAB={
      return null; }},
  lista_modelo:{cat:"lista_modelo",t:"Lista de materiais — linhas e origem",somenteLeitura:true,
    d:"Uma linha por material, na ordem e na seção da planilha (rede de distribuição, iluminação pública, mergulho primário), com a origem da quantidade. A quantidade para cotação é a de projeto mais a margem do grupo.",
-   nota:function(){ var m=(S.cat.lista_modelo&&S.cat.lista_modelo.margemCotacao)||{};
+   nota:function(){ var m=(cat("lista_modelo")&&cat("lista_modelo").margemCotacao)||{};
      return "Margem para cotação: "+Object.keys(m).map(function(g){ return g+" "+num(m[g]*100,0)+"%"; }).join(" · ")+". As regras seguem as fórmulas da coluna C da planilha."; },
    cols:[["ordem","Nº",null,1],["material","Material"],["secao","Seção"],
          ["composicao","Origem da quantidade",function(v,r){ return '<span style="font-size:12px">'+esc(textoRegra(r))+"</span>"; }]],
@@ -6625,36 +6936,98 @@ function textoRegra(it){
 }
 
 function barraRevisao(chave){
-  var r=revisaoDe(chave);
-  var pode=can("norm.edit")&&TABELAS_NORMATIVAS.indexOf(chave)>=0;
-  return '<div class="revbar'+(r&&r.versao?"":" vazia")+'">'+
-    '<div><strong>Revisão vigente:</strong> '+esc(rotuloRevisao(chave))+
-    (r&&r.atualizadoEm?' <span class="note">· informada por '+esc(r.atualizadoPor||"—")+" em "+fmtDT(r.atualizadoEm)+"</span>":"")+
-    "</div>"+
-    (pode?'<button class="btn ghost sm" data-rev="'+esc(chave)+'">Atualizar revisão</button>':"")+"</div>";
+  var base=S.cat[chave], hoje=hojeISO(), vig=versaoEm(base,{data:hoje,instante:null}), r=(vig&&vig.revisao)||null;
+  var pode=can("norm.edit")&&ehNormativa(chave);
+  var agendadas=((base&&base.versoes)||[]).filter(function(v){ return v.vigenteDesde>hoje; });
+  var rasc=rascunhoDe(chave);
+  var h='<div class="revbar'+(r&&r.versao?"":" vazia")+'"><div>'+
+    "<strong>Revisão vigente:</strong> "+esc(r&&r.versao?r.versao:"não informada")+
+    (vig&&vig.vigenteDesde?' <span class="note">· desde '+esc(dataBR(vig.vigenteDesde))+"</span>"
+      :(r&&r.atualizadoEm?' <span class="note">· informada por '+esc(r.atualizadoPor||"—")+" em "+fmtDT(r.atualizadoEm)+"</span>":""))+
+    agendadas.map(function(v){ return ' <span class="chip warn">Agendada: '+esc((v.revisao&&v.revisao.versao)||"sem nome")+
+      " a partir de "+esc(dataBR(v.vigenteDesde))+"</span>"; }).join("")+
+    '</div><div class="actions">'+
+    (base&&base.versoes&&base.versoes.length?'<button class="btn ghost sm" data-hist="'+esc(chave)+'">Histórico</button>':"")+
+    (pode&&!rasc?'<button class="btn ghost sm" data-rev="'+esc(chave)+'">Informar revisão</button>':"")+
+    "</div></div>";
+  var juntas=tabelasDaTroca(), ligada=juntas.length>1&&juntas.indexOf(chave)>=0;
+  if(rasc&&pode) h+='<div class="revbar rascunho"><div><strong>Alterações não publicadas.</strong> '+
+    '<span class="note">Só entram no cálculo depois de publicadas, a partir da data de vigência que você escolher. Obras concluídas não mudam.'+
+    (ligada?" Inclui a troca de nome "+esc(S.trocasEstrutura.map(function(t){ return t.de+" → "+t.para; }).join(", "))+
+      ", publicada junto com "+esc(juntas.filter(function(k){ return k!==chave; }).map(function(k){ return NOME_TABELA[k]||k; }).join(", "))+".":"")+"</span></div>"+
+    '<div class="actions"><button class="btn ghost sm" data-desc-rasc="'+esc(chave)+'">Descartar</button>'+
+    '<button class="btn sm" data-pub="'+esc(chave)+'">Publicar revisão</button></div></div>';
+  return h;
 }
+/* Dá nome à revisão vigente, sem mexer nos dados nem na data. */
 function editarRevisao(chave){
-  var r=revisaoDe(chave)||{};
+  var base=S.cat[chave]||{}, vig=versaoEm(base,{data:hojeISO(),instante:null}), alvo=null;
+  (base.versoes||[]).forEach(function(v){ if(vig&&v.vigenteDesde===vig.vigenteDesde&&v.revisao===vig.revisao) alvo=v; });
+  var r=(alvo?alvo.revisao:base.revisao)||{};
   modal("Revisão de "+(NOME_TABELA[chave]||chave),
     '<div class="fgrid">'+
     '<div class="fld c6"><label>Identificação da revisão</label><input type="text" data-f="versao" value="'+esc(r.versao||"")+
       '" placeholder="REV. 09/11/23"></div>'+
     '<div class="fld c3"><label>Data da revisão</label><input type="date" data-f="data" value="'+esc(r.data||"")+'"></div>'+
     "</div>"+
-    '<p class="note" style="margin-top:12px">As obras salvas guardam qual revisão estava vigente. Ao mudar aqui, as obras calculadas sobre a revisão anterior passam a exibir aviso de base desatualizada.</p>',
+    '<p class="note" style="margin-top:12px">Só dá nome à revisão que está vigente. Para mudar valores, edite os registros e publique uma revisão nova com data de vigência.</p>',
     async function(bg){
       var v={}; bg.querySelectorAll("[data-f]").forEach(function(x){ v[x.getAttribute("data-f")]=x.value; });
       if(!v.versao.trim()){ toast("Informe a identificação da revisão"); return false; }
+      var rev={versao:v.versao.trim(),data:v.data||null,atualizadoEm:new Date().toISOString(),atualizadoPor:S.sess.nome};
+      var antes=S.cat[chave]?JSON.parse(JSON.stringify(S.cat[chave])):null;
       S.cat[chave]=S.cat[chave]||{items:[]};
-      S.cat[chave].revisao={versao:v.versao.trim(),data:v.data||null,
-        atualizadoEm:new Date().toISOString(),atualizadoPor:S.sess.nome};
-      try{ await Store.salvarCatalogo(chave); }catch(e){ toast(e.message); return false; }
+      if(alvo) alvo.revisao=rev; else S.cat[chave].revisao=rev;
+      try{ await Store.salvarCatalogo(chave); }catch(e){ if(antes) S.cat[chave]=antes; toast(e.message); return false; }
       await Store.registrar("Atualizou revisão",chave,(NOME_TABELA[chave]||chave)+" · "+v.versao.trim());
       toast("Revisão registrada"); render();
     });
 }
+function publicarRevisao(chave){
+  var hoje=hojeISO(), juntas=tabelasDaTroca();
+  if(juntas.indexOf(chave)<0) juntas=[chave]; else juntas=[chave].concat(juntas.filter(function(k){ return k!==chave; }));
+  modal("Publicar revisão de "+(NOME_TABELA[chave]||chave),
+    (juntas.length>1?'<div class="consist warn" style="margin-bottom:12px"><div><strong>Publica junto</strong><div class="note">A troca de nome '+
+      esc(S.trocasEstrutura.map(function(t){ return t.de+" → "+t.para; }).join(", "))+" mexeu também em: "+
+      esc(juntas.slice(1).map(function(k){ return NOME_TABELA[k]||k; }).join(", "))+
+      ". Todas saem com a mesma revisão e a mesma vigência, para os nomes baterem.</div></div></div>":"")+
+    '<div class="fgrid">'+
+    '<div class="fld c6"><label>Identificação da revisão</label><input type="text" data-f="versao" placeholder="REV. 12/2026"></div>'+
+    '<div class="fld c3"><label>Data da revisão</label><input type="date" data-f="data"></div>'+
+    '<div class="fld c3"><label>Vigente a partir de</label><input type="date" data-f="vigencia" min="'+hoje+'" value="'+hoje+'"></div>'+
+    "</div>"+
+    '<p class="note" style="margin-top:12px">Obras em andamento passam a usar esta revisão a partir da data de vigência, inclusive as que forem concluídas depois dela. '+
+    "Obras concluídas antes continuam com a revisão da época. A data não pode ser anterior a hoje, para não mudar obra já concluída.</p>",
+    async function(bg){
+      var v={}; bg.querySelectorAll("[data-f]").forEach(function(x){ v[x.getAttribute("data-f")]=x.value; });
+      if(!v.versao.trim()){ toast("Informe a identificação da revisão"); return false; }
+      if(!v.vigencia){ toast("Informe a data de início de vigência"); return false; }
+      if(v.vigencia<hoje){ toast("A vigência não pode começar antes de hoje"); return false; }
+      var rev={versao:v.versao.trim(),data:v.data||null,atualizadoEm:new Date().toISOString(),atualizadoPor:S.sess.nome};
+      for(var i=0;i<juntas.length;i++){
+        try{ await publicarRascunho(juntas[i],rev,v.vigencia); }
+        catch(err){ toast((i?"Publicadas "+i+" de "+juntas.length+". ":"")+err.message); render(); return false; }
+        await Store.registrar("Publicou revisão",juntas[i],(NOME_TABELA[juntas[i]]||juntas[i])+" · "+rev.versao+" · vigente a partir de "+dataBR(v.vigencia)+
+          (S.trocasEstrutura.length&&juntas.length>1?" · troca de nome "+S.trocasEstrutura.map(function(t){ return t.de+" → "+t.para; }).join(", "):""));
+      }
+      if(!rascunhoDe("composicao")) S.trocasEstrutura=[];
+      toast(juntas.length>1?"Revisão publicada em "+juntas.length+" tabelas":"Revisão publicada"); render();
+    },"Publicar");
+}
+function historicoRevisoes(chave){
+  var base=S.cat[chave]||{}, hoje=hojeISO(), vig=versaoEm(base,{data:hoje,instante:null});
+  var linhas=[{vigenteDesde:null,revisao:base.revisao,publicadoPor:"Carga inicial"}].concat(base.versoes||[]);
+  modal("Histórico de "+(NOME_TABELA[chave]||chave),
+    '<div class="tbl-wrap"><table><thead><tr><th>Vigente a partir de</th><th>Revisão</th><th>Publicada por</th><th></th></tr></thead><tbody>'+
+    linhas.slice().reverse().map(function(v){
+      var atual=vig&&(vig.vigenteDesde||null)===(v.vigenteDesde||null)&&(!v.vigenteDesde||vig.revisao===v.revisao);
+      return "<tr><td>"+(v.vigenteDesde?esc(dataBR(v.vigenteDesde)):"Original")+"</td><td>"+esc((v.revisao&&v.revisao.versao)||"não informada")+
+        "</td><td>"+esc(v.publicadoPor||"—")+(v.publicadoEm?' <span class="note">'+fmtDT(v.publicadoEm)+"</span>":"")+"</td><td>"+
+        (atual?'<span class="chip ok">vigente</span>':(v.vigenteDesde&&v.vigenteDesde>hoje?'<span class="chip warn">agendada</span>':""))+"</td></tr>"; }).join("")+
+    "</tbody></table></div>",function(){},"Fechar");
+}
 function viewTabela(rota){
-  var cfg=TAB[rota], lista=listaTab(cfg), c=S.cat[cfg.cat];
+  var cfg=TAB[rota], lista=listaTab(cfg), c=catTela(cfg.cat);
   var q=S.q.trim().toLowerCase();
   var fil=!q?lista:lista.filter(function(r){ return cfg.busca.some(function(k){ return String(r[k]||"").toLowerCase().indexOf(q)>=0; }); });
   var editavel=!cfg.somenteLeitura&&can(cfg.perm+".edit");
@@ -6715,7 +7088,7 @@ function viewCintas(){
 }
 
 function viewAnexo1(){
-  var l=anexo1Tipos(), lig=anexo1Ligacoes(), c=S.cat.anexo1;
+  var c=catTela("anexo1"), l=(c&&c.items)||[], lig=(c&&c.ligacoes)||[];
   var editavel=can("norm.edit");
   var h='<div class="phead"><div><h2>Anexo 1 — previsão de consumo</h2>'+
     '<p class="desc">'+esc((c&&c.referencia)||"")+". Substitui a GED 3738 como base do cálculo de kVA.</p></div>"+
@@ -6731,12 +7104,12 @@ function viewAnexo1(){
         '<button class="btn danger sm" data-rm="'+i+'">Excluir</button></td>':"")+"</tr>"; }).join("")+
     '</tbody></table></div><div class="tbl-foot"><span>'+l.length+" tipos · "+lig.length+" ligações</span>"+
     "<span>Os traços são combinações que o Anexo 1 não prevê</span></div></div>";
-  h+='<p class="note" style="margin-top:10px">'+(editavel?"Alterações valem na hora para o cálculo das obras que usam o tipo alterado. Quando a concessionária publicar revisão nova, registre também em Atualizar revisão.":
+  h+='<p class="note" style="margin-top:10px">'+(editavel?"Alterar abre um rascunho. Ele só entra no cálculo depois de publicado, a partir da data de vigência escolhida; obras concluídas antes dessa data não mudam.":
     "Tabela publicada pela concessionária. Só Administrador e Engenharia alteram.")+"</p>";
   return h;
 }
 function viewGed3738(){
-  var l=items("ged3738"), lig=(S.cat.ged3738&&S.cat.ged3738.ligacoes)||[], c=S.cat.ged3738;
+  var l=items("ged3738"), lig=(cat("ged3738")&&cat("ged3738").ligacoes)||[], c=cat("ged3738");
   var q=S.q.trim().toLowerCase();
   var fil=!q?l:l.filter(function(r){ return r.atividade.toLowerCase().indexOf(q)>=0; });
   var h='<div class="phead"><div><h2>GED 3738 — consumo por atividade</h2><p class="desc">'+
@@ -6879,9 +7252,19 @@ function editarRegistro(rota,idx,clonar){
       if(alem){ toast("O ponto "+alem+" passa do comprimento do poste"); return false; }
       cfg.derivar(rec);
     }
-    if(novo) lista.push(rec); else lista[idx]=rec;
-    gravarListaTab(cfg,lista);
-    try{ await Store.salvarCatalogo(cfg.cat); }catch(e){ toast(e.message); return false; }
+    /* Tabela normativa: vai para o rascunho e só vale publicada, com data de
+       vigência. Cadastro comum: vale na hora, sem mexer em obra concluída. */
+    var campo=cfg.campo||"items";
+    if(ehNormativa(cfg.cat)){
+      var ee=estruturaEmTab(cfg), velho=!novo&&ee?lerNomeEst(ee,lista[idx]).trim():"", nn=ee?lerNomeEst(ee,rec).trim():"";
+      var r=abrirRascunho(cfg.cat); r[campo]=r[campo]||[];
+      if(novo) r[campo].push(rec); else r[campo][idx]=rec;
+      toast("Alteração guardada no rascunho. Publique a revisão para valer."); render();
+      if(velho&&nn&&velho!==nn) perguntarTrocaEstrutura(velho,nn);
+      return;
+    }
+    try{ await gravarCadastro(cfg.cat,function(d){ d[campo]=(d[campo]||[]).slice(); if(novo) d[campo].push(rec); else d[campo][idx]=rec; }); }
+    catch(e){ toast(e.message); return false; }
     await Store.registrar(clonar?"Clonou registro":(novo?"Incluiu registro":"Alterou registro"),cfg.cat,cfg.t+" · "+String(rec[cfg.form[0][0]]));
     toast(clonar?"Registro clonado":(novo?"Registro incluído":"Registro alterado")); render();
   });
@@ -6891,8 +7274,13 @@ function excluirRegistro(rota,idx){
   var cfg=TAB[rota], lista=listaTab(cfg), r=lista[idx];
   modal("Excluir registro","<p>Excluir <strong>"+esc(String(r[cfg.form[0][0]]))+"</strong> de "+esc(cfg.t.toLowerCase())+
     '?</p><p class="note">A operação fica registrada no log com o seu usuário.</p>',async function(){
-    lista.splice(idx,1); gravarListaTab(cfg,lista);
-    try{ await Store.salvarCatalogo(cfg.cat); }catch(e){ toast(e.message); return false; }
+    var campo=cfg.campo||"items";
+    if(ehNormativa(cfg.cat)){
+      var ra=abrirRascunho(cfg.cat); (ra[campo]||[]).splice(idx,1);
+      toast("Exclusão guardada no rascunho. Publique a revisão para valer."); render(); return;
+    }
+    try{ await gravarCadastro(cfg.cat,function(d){ d[campo]=(d[campo]||[]).slice(); d[campo].splice(idx,1); }); }
+    catch(e){ toast(e.message); return false; }
     await Store.registrar("Excluiu registro",cfg.cat,cfg.t+" · "+String(r[cfg.form[0][0]]));
     toast("Registro excluído"); render();
   },"Excluir");
@@ -6959,11 +7347,30 @@ function render(){
   desenhando=true;
   try{ desenhar(); } finally { desenhando=false; }
 }
+/* Escolha da concessionária antes de ver ou criar obras: as tabelas e as
+   contas mudam com ela. Usuários e registro não dependem dela. */
+var ROTAS_SEM_CONCESSIONARIA=["usuarios","registro"];
+function viewEscolhaConcessionaria(){
+  var l=concessionariasAtivas();
+  var h='<div class="phead"><div><h2>Escolha a concessionária</h2>'+
+    '<p class="desc">As obras, as tabelas e as contas mudam conforme a concessionária. A obra criada fica presa a ela.</p></div></div>';
+  if(!l.length) return h+'<div class="panel"><div class="empty"><h4>Nenhuma concessionária cadastrada</h4></div></div>';
+  return h+'<div class="conc-grid">'+l.map(function(c){
+    var n=S.obras.filter(function(o){ return o.concessionaria===c.nome; }).length;
+    return '<button class="conc-card" data-conc="'+esc(c.nome)+'"><span class="nome">'+esc(c.nome)+"</span>"+
+      '<span class="grupo">'+esc(c.grupo||"")+"</span>"+
+      '<span class="norma">'+esc(c.gedVigente?(/^\d+$/.test(c.gedVigente)?"GED "+c.gedVigente:c.gedVigente):"")+"</span>"+
+      '<span class="n">'+n+" obra"+(n===1?"":"s")+"</span></button>"; }).join("")+"</div>";
+}
 function desenhar(){
   var app=document.getElementById("app");
   if(!S.ready){ app.innerHTML='<div class="loading">Carregando…</div>'; return; }
   if(!S.sess){ app.innerHTML=viewLogin(); ligarLogin(); return; }
   var corpo="";
+  if(!S.concessionaria&&!S.rascunho&&ROTAS_SEM_CONCESSIONARIA.indexOf(S.route)<0&&concessionariasAtivas().length){
+    app.innerHTML='<div class="shell">'+viewRail()+'<div class="main">'+viewTop()+'<div class="content">'+viewEscolhaConcessionaria()+"</div></div></div>";
+    ligarEventos(); return;
+  }
   switch(S.route){
     case "painel": corpo=viewPainel(); break;
     case "obras": corpo=viewObras(); break;
@@ -7003,6 +7410,11 @@ async function irPara(destino){
 }
 /* Põe o foco no campo que o Enter escolheu, depois que a tela foi redesenhada. */
 function focarGuardado(){
+  if(S.focoSeq){
+    S.focoSeq=false;
+    var sq=document.getElementById("seqVaos");
+    if(sq){ sq.focus(); try{ sq.setSelectionRange(sq.value.length,sq.value.length); }catch(e){} }
+  }
   var fg=S.focoGrade;
   if(fg){
     S.focoGrade=null;
@@ -7039,6 +7451,15 @@ function ligarEventos(){
       irPara(destino);
     });
   });
+  document.querySelectorAll("[data-conc]").forEach(function(b){
+    b.addEventListener("click",function(){ lembrarConcessionaria(b.getAttribute("data-conc")); render(); }); });
+  var btc=document.getElementById("btnTrocarConc");
+  if(btc) btc.addEventListener("click",function(){
+    var n=Object.keys(S.rascunhoTab).length;
+    var trocar=function(){ S.rascunhoTab={}; lembrarConcessionaria(null); render(); };
+    if(n) modal("Trocar de concessionária","<p>Há alterações não publicadas em "+n+" tabela"+(n>1?"s":"")+". Elas serão perdidas.</p>",trocar,"Trocar");
+    else trocar();
+  });
   var sair=document.getElementById("btnSair");
   if(sair) sair.addEventListener("click",async function(){ await Store.sair(); S.sess=null; S.route="painel"; render(); });
 
@@ -7049,7 +7470,9 @@ function ligarEventos(){
 
   var nova=document.getElementById("btnNovaObra");
   if(nova) nova.addEventListener("click",async function(){
-    var o=Object.assign({_id:uid(),criadoEm:new Date().toISOString(),criadoPor:S.sess.nome},PADROES);
+    if(!S.concessionaria) return toast("Escolha a concessionária antes de criar a obra");
+    var o=Object.assign({_id:uid(),criadoEm:new Date().toISOString(),criadoPor:S.sess.nome},PADROES,
+      {concessionaria:S.concessionaria,status:"andamento"});
     /* A empreiteira costuma ser sempre a mesma, então já vem preenchida da obra
        anterior. O usuário pode trocar qualquer campo depois. */
     var fonte=null, melhor="";
@@ -7081,6 +7504,43 @@ function ligarEventos(){
       },"Excluir");
     });
   });
+  /* Concluir: a obra passa a calcular com as tabelas vigentes neste momento e
+     fica só leitura. Reabrir é do administrador e mantém a base da conclusão
+     até a obra ser concluída de novo. */
+  var bcon=document.getElementById("btnConcluir");
+  if(bcon) aoAcionar(bcon,function(){
+    var o=S.rascunho; if(!o) return;
+    var pend=validarObra(o).filter(function(e){ return e.tipo==="obrigatorio"; }).length, hoje=hojeISO();
+    modal("Concluir obra",
+      "<p>A obra será concluída em <strong>"+esc(dataBR(hoje))+"</strong>. O cálculo fica preso às tabelas vigentes neste momento "+
+      "e não muda mais quando elas forem revisadas. A obra fica só leitura; só o administrador pode reabrir.</p>"+
+      (folhaAlterada()?'<p class="note">As alterações ainda não salvas serão gravadas junto.</p>':"")+
+      (pend?'<p class="chip warn" style="display:inline-block;margin-top:8px">'+pend+" campo"+(pend>1?"s":"")+" obrigatório"+(pend>1?"s":"")+" ainda em branco</p>":""),
+      async function(){
+        var antes={status:o.status,dataConclusao:o.dataConclusao,concluidaEm:o.concluidaEm,concluidaPor:o.concluidaPor,baseReaberta:o.baseReaberta};
+        o.status="concluida"; o.dataConclusao=hoje; o.concluidaEm=new Date().toISOString(); o.concluidaPor=S.sess.nome; delete o.baseReaberta;
+        var ok=await salvarFolha();
+        if(!ok){ Object.keys(antes).forEach(function(k){ if(antes[k]===undefined) delete o[k]; else o[k]=antes[k]; }); render(); return false; }
+        await Store.registrar("Concluiu obra",o._id,(o.empreendimento||"")+" · "+dataBR(hoje));
+        render();
+      },"Concluir");
+  },"concluir");
+  var brea=document.getElementById("btnReabrir");
+  if(brea) aoAcionar(brea,function(){
+    var o=S.rascunho; if(!o) return;
+    modal("Reabrir obra",
+      "<p>A obra volta a ser editável. Até ser concluída de novo, continua calculando com as tabelas de <strong>"+
+      esc(dataBR(o.dataConclusao))+"</strong>. Na nova conclusão, passa para as tabelas vigentes naquele momento.</p>",
+      async function(){
+        var antes={status:o.status,dataConclusao:o.dataConclusao,concluidaEm:o.concluidaEm,concluidaPor:o.concluidaPor,baseReaberta:o.baseReaberta};
+        o.baseReaberta={data:o.dataConclusao,instante:o.concluidaEm||null};
+        o.status="andamento"; delete o.dataConclusao; delete o.concluidaEm; delete o.concluidaPor;
+        var ok=await salvarFolha();
+        if(!ok){ Object.keys(antes).forEach(function(k){ if(antes[k]===undefined) delete o[k]; else o[k]=antes[k]; }); render(); return false; }
+        await Store.registrar("Reabriu obra",o._id,o.empreendimento||"");
+        render();
+      },"Reabrir");
+  },"reabrir");
   var volta=document.getElementById("btnVoltar");
   if(volta) volta.addEventListener("click",function(){
     confirmarSaida(function(){ S.route="obras"; render(); }); });
@@ -7101,20 +7561,43 @@ function ligarEventos(){
   });
 
   // grades de topologia
+  /* Adicionar e Excluir agem no mousedown: com o cursor numa célula, o clique
+     comum se perdia no redesenho que a saída da célula provoca. */
   document.querySelectorAll("[data-add]").forEach(function(b){
-    b.addEventListener("click",function(){
+    aoAcionar(b,function(){
       var o=S.rascunho, chave=b.getAttribute("data-add");
       if(!o) return;
       o[chave]=o[chave]||[];
       if(chave==="trafos") o[chave].push({id:proximoId(o[chave],"T"),ponto:"",potencia:""});
       else if(chave==="pontos") o[chave].push({id:proximoId(o[chave],""),consT1:0,consT2:0,lumT1:0,lumT2:0,cargaEspecial:0});
       else if(chave==="circuitosSub") o[chave].push({nome:"",comprimento:"",quantidade:1,fase:"",neutro:""});
-      else o[chave].push({trafo:(o.trafos&&o.trafos[0]&&o.trafos[0].id)||"",de:"",para:"",comprimento:"",classificacao:"S",bitola:o.caboSecundario||""});
-      render();
-    });
+      else{
+        // O vão novo continua do anterior: mesmo trafo, classificação e bitola, saindo de onde o último chegou.
+        var ult=o[chave][o[chave].length-1];
+        o[chave].push(ult?{trafo:ult.trafo||"",de:ult.para||"",para:"",comprimento:"",classificacao:ult.classificacao||"S",bitola:ult.bitola||o.caboSecundario||""}
+                        :{trafo:(o.trafos&&o.trafos[0]&&o.trafos[0].id)||"",de:"",para:"",comprimento:"",classificacao:"S",bitola:o.caboSecundario||""});
+      }
+      marcarSujo(); render();
+    },"add-"+b.getAttribute("data-add"));
   });
+  var bsq=document.getElementById("btnSeqVaos"), isq=document.getElementById("seqVaos");
+  var rodarSeq=function(){
+    var o=S.rascunho; if(!o||!isq) return;
+    var r=gerarVaosSequencia(o,isq.value);
+    if(r.erro) return toast(r.erro);
+    if(!r.novos) return toast(r.repetidos?"Esses vãos já existem.":"Nenhum vão gerado.");
+    toast(r.novos+" vão"+(r.novos>1?"s":"")+" gerado"+(r.novos>1?"s":"")+(r.repetidos?", "+r.repetidos+" já existia"+(r.repetidos>1?"m":""):"")+". Falta só o comprimento.");
+    S.seqTexto="";
+    S.focoGrade={g:"trechos",i:String(r.primeiro),k:"comprimento"};
+    marcarSujo(); render();
+  };
+  if(bsq) aoAcionar(bsq,rodarSeq,"seqvaos");
+  if(isq){
+    isq.addEventListener("input",function(){ S.seqTexto=isq.value; });
+    isq.addEventListener("keydown",function(e){ if(e.key==="Enter"){ e.preventDefault(); S.seqTexto=isq.value; rodarSeq(); } });
+  }
   document.querySelectorAll("[data-del]").forEach(function(b){
-    b.addEventListener("click",function(){
+    aoAcionar(b,function(){
       var o=S.rascunho, chave=b.getAttribute("data-del"), i=Number(b.getAttribute("data-i"));
       if(!o||!o[chave]) return;
       var alvo=o[chave][i];
@@ -7127,8 +7610,8 @@ function ligarEventos(){
         var comTrecho=(o.trechos||[]).some(function(t){ return String(t.trafo)===String(alvo.id); });
         if(comTrecho) return toast("O transformador "+alvo.id+" ainda tem trechos ligados a ele");
       }
-      o[chave].splice(i,1); render();
-    });
+      o[chave].splice(i,1); marcarSujo(); render();
+    },"del-"+b.getAttribute("data-del")+"-"+b.getAttribute("data-i"));
   });
   document.querySelectorAll("[data-g]").forEach(function(inp){
     var ev=(inp.tagName==="SELECT")?"change":"input";
@@ -7149,6 +7632,7 @@ function ligarEventos(){
       var indo=e&&e.relatedTarget;
       if(indo&&indo.getAttribute&&indo.getAttribute("data-g"))
         S.focoGrade={g:indo.getAttribute("data-g"),i:indo.getAttribute("data-i"),k:indo.getAttribute("data-k")};
+      if(indo&&indo.id==="seqVaos") S.focoSeq=true;
       render();
     });
   });
@@ -7299,6 +7783,18 @@ function ligarEventos(){
     toast("Empreiteira trazida de "+(fonte.empreendimento||"obra anterior")+".");
   });
 
+  document.querySelectorAll("[data-pub]").forEach(function(b){
+    b.addEventListener("click",function(){ publicarRevisao(b.getAttribute("data-pub")); }); });
+  document.querySelectorAll("[data-hist]").forEach(function(b){
+    b.addEventListener("click",function(){ historicoRevisoes(b.getAttribute("data-hist")); }); });
+  document.querySelectorAll("[data-desc-rasc]").forEach(function(b){
+    b.addEventListener("click",function(){
+      var k=b.getAttribute("data-desc-rasc"), juntas=tabelasDaTroca(), grupo=juntas.length>1&&juntas.indexOf(k)>=0?juntas:[k];
+      modal("Descartar alterações",grupo.length>1?
+        "<p>Esta tabela faz parte da troca de nome de estrutura. Descartar desfaz a troca nas "+grupo.length+" tabelas: "+
+          esc(grupo.map(function(x){ return NOME_TABELA[x]||x; }).join(", "))+".</p>":
+        "<p>As alterações não publicadas desta tabela serão perdidas.</p>",function(){
+        grupo.forEach(descartarRascunho); render(); },"Descartar"); }); });
   document.querySelectorAll("[data-rev]").forEach(function(b){
     b.addEventListener("click",function(){ editarRevisao(b.getAttribute("data-rev")); }); });
 
@@ -7350,7 +7846,7 @@ document.addEventListener("keydown",function(e){
   if(e.key==="Escape"&&S.aud) fecharAuditoria();
 });
 window.addEventListener("beforeunload",function(e){
-  if(emObra()&&folhaAlterada()){ e.preventDefault(); e.returnValue=""; }
+  if((emObra()&&folhaAlterada())||Object.keys(S.rascunhoTab||{}).length){ e.preventDefault(); e.returnValue=""; }
 });
 
 (async function(){

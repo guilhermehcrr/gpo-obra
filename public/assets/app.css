@@ -191,6 +191,25 @@ tbody tr.fora:hover{background:var(--alert-soft);filter:brightness(.97)}
   border-radius:var(--r);background:var(--surface);font-size:12.5px}
 .revbar.vazia{border-left-color:var(--warn);background:var(--warn-soft)}
 .revbar .note{color:var(--muted)}
+.revbar .actions{display:flex;gap:6px;flex-wrap:wrap}
+/* Faixa com concessionária, norma e situação da obra, logo acima das abas. */
+.obra-base{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;padding:8px 12px;margin:0 0 12px;background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--line-strong);border-radius:var(--r);font-size:12.5px}
+.obra-base.concluida{border-left-color:var(--accent);background:var(--accent-soft)}
+.revbar .chip{margin-left:4px}
+.revbar.rascunho{border-left-color:var(--warn);background:var(--warn-soft);margin-top:-6px}
+.consist.warn{border-left-color:var(--warn);background:var(--warn-soft)}
+/* Concessionária em uso, no topo, e a escolha antes das obras. */
+.conc-chip{display:inline-flex;align-items:center;gap:8px;padding:3px 4px 3px 10px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--r);background:var(--surface-2);font-size:12.5px;font-weight:600}
+.conc-chip .norma{font-weight:400;color:var(--muted)}
+.conc-chip .linkbtn{font-size:12px;padding:2px 6px}
+.conc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.conc-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:16px 18px;border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:var(--r);background:var(--surface);color:var(--text);font:inherit;cursor:pointer}
+.conc-card:hover{border-color:var(--accent);background:var(--accent-soft)}
+.conc-card .nome{font-size:16px;font-weight:600}
+.conc-card .grupo,.conc-card .norma{font-size:12px;color:var(--muted)}
+.conc-card .n{margin-top:6px;font-size:12.5px;color:var(--text-2)}
+/* Sequência de pontos que gera os vãos. */
+.seq-vaos{width:290px;max-width:100%;height:28px;padding:4px 8px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);color:var(--text);font:inherit;font-size:12.5px}
 .panel.aviso-rev{border-color:var(--warn);border-left:3px solid var(--warn)}
 .salvabar{position:sticky;top:56px;z-index:15;display:flex;align-items:center;justify-content:space-between;
   gap:14px;padding:9px 14px;margin-bottom:14px;border:1px solid var(--line);border-radius:var(--r);

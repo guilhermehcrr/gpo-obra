@@ -162,6 +162,13 @@ async function api(req, res, url) {
       if (!pode(s, "obra.edit")) return json(res, 403, { erro: "Sem permissão." });
       const o = await lerCorpo(req);
       o._id = id || o._id || uid();
+      /* Obra concluída é só leitura. A única alteração aceita é a reabertura,
+         e só pelo administrador. */
+      const gravada = (await bd.lerObras()).find((x) => x._id === o._id);
+      if (gravada && gravada.status === "concluida") {
+        if (o.status === "concluida") return json(res, 409, { erro: "Obra concluída: reabra antes de alterar." });
+        if (s.perfil !== "admin") return json(res, 403, { erro: "Só o administrador reabre uma obra concluída." });
+      }
       o.atualizadoEm = new Date().toISOString();
       o.atualizadoPor = s.nome;
       await bd.gravarObra(o);
@@ -169,6 +176,9 @@ async function api(req, res, url) {
     }
     if (m === "DELETE") {
       if (!pode(s, "obra.edit")) return json(res, 403, { erro: "Sem permissão." });
+      const gravada = (await bd.lerObras()).find((x) => x._id === id);
+      if (gravada && gravada.status === "concluida" && s.perfil !== "admin")
+        return json(res, 403, { erro: "Só o administrador exclui uma obra concluída." });
       await bd.excluirObra(id);
       return json(res, 200, { ok: true });
     }
