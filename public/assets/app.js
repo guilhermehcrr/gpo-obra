@@ -59,7 +59,7 @@ function linhaOcultaTab(cfg,lista,r,i){
 function revisaoDe(k){ var c=S.cat[k]; return (c&&c.revisao)||null; }
 function rotuloRevisao(k){ var r=revisaoDe(k); return r&&r.versao?r.versao:"não informada"; }
 // Tabelas cuja revisão é carimbada na obra, porque entram no cálculo ou no memorial.
-var TABELAS_NORMATIVAS=["composicao","lista_modelo","lista_tabelas","elektro","anexo1","cabos_qt","trafos","luminarias","empreendimentos","estruturas","tracao","postes","estruturas_rc","cintas_estruturas","estruturas_sec","ged","ged3738","normas","padroes","especificacoes","fornecedores_aprovados","cintas","cabos"];
+var TABELAS_NORMATIVAS=["composicao","lista_modelo","lista_tabelas","elektro","elektro_materiais","elektro_estruturas","elektro_equivalencias","anexo1","cabos_qt","trafos","luminarias","empreendimentos","estruturas","tracao","postes","estruturas_rc","cintas_estruturas","estruturas_sec","ged","ged3738","normas","padroes","especificacoes","fornecedores_aprovados","cintas","cabos"];
 function revisoesAtuais(){
   var o={};
   TABELAS_NORMATIVAS.forEach(function(k){ var r=revisaoDe(k); if(r&&r.versao) o[k]=r.versao; });
@@ -74,7 +74,7 @@ function revisoesDefasadas(obra){
   });
   return fora;
 }
-var NOME_TABELA={composicao:"Composição das estruturas",lista_modelo:"Lista de materiais — linhas",lista_tabelas:"Lista de materiais — tabelas de apoio",elektro:"Elektro — DIS-NOR-012",anexo1:"Anexo 1 — previsão de consumo",
+var NOME_TABELA={composicao:"Composição das estruturas",lista_modelo:"Lista de materiais — linhas",lista_tabelas:"Lista de materiais — tabelas de apoio",elektro:"Elektro — DIS-NOR-012",elektro_materiais:"Elektro — materiais",elektro_estruturas:"Elektro — estruturas",elektro_equivalencias:"Elektro — equivalência de estruturas",anexo1:"Anexo 1 — previsão de consumo",
   cabos_qt:"Cabos — queda de tensão",trafos:"Transformadores",luminarias:"Luminárias",
   empreendimentos:"Tipos de empreendimento",estruturas:"Estruturas por ângulo",tracao:"Tração de cabos — GED 3648",postes:"Postes — capacidade e geometria",estruturas_rc:"Estruturas da rede compacta",cintas_estruturas:"Cintas por estrutura",estruturas_sec:"Estrutura secundária",ged:"GED aplicável",ged3738:"GED 3738 — consumo",normas:"Normas técnicas",
   padroes:"Padrões de instalação",especificacoes:"Especificações técnicas",
@@ -1522,7 +1522,7 @@ function modeloEfetivoLista(porMat,X,catM,avisos){
   });
   return out;
 }
-function calcularLista(obra){
+function calcularListaPlanilha(obra){
   var par=parLista(), ligacao=ligacaoConsumidores(obra);
   var C=calcularCintas(obra), ctx=C.ctx, mi=municipioInfo(obra.municipio);
   var info={classe:mi?mi.classe15_25:null, ff:mi?mi.tensaoSecFF:null, fn:mi?mi.tensaoSecFN:null, prim:ctx.caboPrim,
@@ -1709,6 +1709,196 @@ function calcularLista(obra){
 }
 
 /* ==========================================================================
+   LISTA NO PADRÃO ELEKTRO (homologação parte 03)
+
+   O roteiro de cálculo não muda: a lista sai do cálculo da planilha, como
+   sempre, e na obra Elektro é convertida para os materiais da Elektro:
+   1. Cada estrutura de cada poste (o nome que o esforço mecânico escolhe)
+      vira o componente da Elektro pela tabela de equivalência (no
+      secundário, pela bitola do cabo no poste) e entra com os materiais da
+      ficha da Elektro, na coluna do tipo de poste da obra.
+   2. Estrutura sem equivalência entra com a composição da planilha, com cada
+      material trocado pelo código Elektro do cadastro de materiais.
+   3. As contas próprias (cabos, postes, cintas, transformadores, elos,
+      espaçadores, ramais…) entram com o material trocado pelo código Elektro.
+      As ferragens do secundário pela tabela (alças, laços, conectores) saem
+      dos postes cuja estrutura secundária virou componente da Elektro, que
+      já traz as dela. A cinta "de diâmetro adequado" das fichas também fica
+      de fora: as cintas vêm do cálculo de cintas por diâmetro.
+   Material sem código Elektro continua na lista, com a descrição da planilha.
+   ========================================================================== */
+var BITOLAS_ELK=["35","50","70","120","misto"];
+var POSTE_ELK=[["circular","Circular"],["duploT","Duplo T"],["madeira","Madeira"]];
+function usaListaElektro(o){ return !!o&&ehElektro(o)&&o.padraoLista!=="CPFL"; }
+function colunaPosteElk(o){ var c=o&&o.posteElk; return c==="duploT"||c==="madeira"?c:"circular"; }
+var _elkCache={m:null,e:null,mapaM:{},mapaE:{},chave:{},porChave:{},cpflDe:{}};
+function elkIndices(){
+  var im=(S.cat.elektro_materiais||{}).items, ie=(S.cat.elektro_estruturas||{}).items, ic=(S.cat.materiais||{}).items;
+  if(_elkCache.m===im&&_elkCache.e===ie&&_elkCache.c===ic) return _elkCache;
+  var mapaM={}, mapaE={}, nDesc={}, chave={}, porChave={}, cpflDe={};
+  (im||[]).forEach(function(x){ mapaM[String(x.codigo)]=x; nDesc[x.descricao]=(nDesc[x.descricao]||0)+1; });
+  // Chave da linha na lista: a descrição; com descrição repetida no cadastro, mais o código.
+  (im||[]).forEach(function(x){ var k=nDesc[x.descricao]>1?x.descricao+" ("+x.codigo+")":x.descricao; chave[String(x.codigo)]=k; porChave[k]=x; });
+  (ie||[]).forEach(function(x){ mapaE[String(x.componente)]=x; });
+  (ic||[]).forEach(function(x){ var c=String(x.codigoElektro||"").trim(); if(c&&!cpflDe[c]) cpflDe[c]=x.descricao; });
+  _elkCache={m:im,e:ie,c:ic,mapaM:mapaM,mapaE:mapaE,chave:chave,porChave:porChave,cpflDe:cpflDe};
+  return _elkCache;
+}
+/* Material da Elektro pela chave da linha da lista (para preço, grupo e cronograma). */
+function materialElk(chave){ var I=elkIndices(), x=I.porChave[chave]; if(!x) return null;
+  return Object.assign({},x,{_elk:true,_cpfl:I.cpflDe[String(x.codigo)]||null}); }
+/* Bitola do secundário no poste, para a equivalência: 35, 50, 70, 120 ou misto (120 com 50 ou 70). */
+function bitolaElkDe(cel){
+  var b={}; (cel||[]).forEach(function(c){ if(!/^\d+$/.test(c)) return; b[/^3/.test(c)?35:Number(c.slice(0,-1)+"0")]=1; });
+  if(b[120]&&(b[50]||b[70])) return "misto";
+  return [120,70,50,35].filter(function(x){ return b[x]; }).map(String)[0]||"";
+}
+/* Componentes da Elektro de uma estrutura da planilha: [{comp,n}] ou null sem equivalência. */
+function equivalenciaElk(tag,bitola){
+  var l=items("elektro_equivalencias").filter(function(x){ return String(x.cpfl)===String(tag); });
+  var r=l.filter(function(x){ return String(x.bitola||"")===String(bitola||""); })[0]||l.filter(function(x){ return !x.bitola; })[0];
+  if(!r||!String(r.elektro||"").trim()) return null;
+  var out=String(r.elektro).split("+").map(function(p){ var s=p.trim(), m=s.match(/^(\d+)\s*x\s*(.+)$/i);
+    return m?{comp:m[2].trim(),n:Number(m[1])}:{comp:s,n:1}; }).filter(function(x){ return x.comp; });
+  return out.length?{itens:out,linha:r}:null;
+}
+/* Código Elektro de um material da planilha. O cabo primário segue a bitola da obra. */
+function codigoElkDe(mat,descNaObra){
+  var m=String(descNaObra||"").match(/^Cabo de alumínio protegido XLPE (\d+)mm²/);
+  if(m){ var I=elkIndices(), alvo={"35":"CABO AL PROT. 35MM2 - 15KV","50":"CABO AL PROT. 50MM2 - 15KV","70":"CABO AL PROT. 70MM2 - 15KV"}[m[1]], cod=null;
+    if(alvo) Object.keys(I.mapaM).some(function(k){ if(I.mapaM[k].descricao===alvo){ cod=k; return true; } return false; });
+    return cod; }
+  var c=materialCad(mat); return c&&String(c.codigoElektro||"").trim()?String(c.codigoElektro).trim():null;
+}
+function secaoPorGrupoComp(g){
+  g=String(g||"");
+  if(/LUMIN/i.test(g)) return "Iluminação pública";
+  if(/ENGASTAMENTO/i.test(g)) return "Concretagem de postes";
+  if(/ATERRAMENTO TEMPOR/i.test(g)) return "Aterramento temporário";
+  if(/MERGULHO/i.test(g)) return "Mergulho primário";
+  return "Rede de distribuição";
+}
+function converterListaElektro(obra,L){
+  var I=elkIndices(), col=colunaPosteElk(obra), avisos=L.avisos.slice();
+  var secCpfl={}; items("lista_modelo").forEach(function(it){ if(!secCpfl[it.material]) secCpfl[it.material]=it.secao; });
+  L.linhas.forEach(function(l){ if(!secCpfl[l.material]) secCpfl[l.material]=l.secao; });
+  var comp={}; items("composicao").forEach(function(e){ comp[e.estrutura]=e; });
+  var acc={}, ordem=[];
+  // Soma v na linha do material: código Elektro ou, sem código, o material da planilha.
+  var somar=function(codigo,cpflMat,descCpfl,v,secao,parte,extra){
+    if(!v) return;
+    var e=codigo?I.mapaM[codigo]:null, k=e?I.chave[codigo]:cpflMat;
+    var a=acc[k];
+    if(!a){ a=acc[k]={material:k, codigo:e?String(e.codigo):"", elk:e||null, cpfl:cpflMat||(e?I.cpflDe[String(e.codigo)]||null:null),
+      descricao:e?e.descricao:(descCpfl||cpflMat), unidade:e?e.unidade:"", secao:secao, soma:0, partes:[], extras:[]}; ordem.push(k); }
+    if(!a.cpfl&&cpflMat) a.cpfl=cpflMat;
+    a.soma+=v;
+    var ult=a.partes[a.partes.length-1];
+    if(parte.tipo!=="extra"&&ult&&ult.tipo===parte.tipo&&ult.chave===parte.chave){ ult.v+=v; ult.itens=ult.itens.concat(parte.itens); }
+    else a.partes.push(Object.assign({v:v},parte));
+    if(extra) a.extras.push(extra);
+  };
+  // 1 e 2. Estruturas de cada poste e dos pontos de fly-tap.
+  var grupos={}, ordemG=[], secMapeado={}, usadas={};
+  var registrar=function(tag,poste,bitola,ehSec){
+    if(tag===null||tag===undefined||tag===""||tag===0) return;
+    var s=String(tag), mm=s.match(/^([234])x(.+)$/), n=1; if(mm){ n=Number(mm[1]); s=mm[2]; }
+    if(/^\d+(,\d+)?\/\d+$/.test(s)) return; // tipo de poste: entra pela conta dos postes
+    var eq=equivalenciaElk(s,bitola), chave=s+"|"+(eq?bitola:"");
+    var g=grupos[chave];
+    if(!g){ g=grupos[chave]={tag:s, bitola:eq?bitola:"", eq:eq, n:0, postes:[]}; ordemG.push(chave); }
+    g.n+=n; g.postes.push(n>1?poste+" ("+n+"x)":poste);
+    if(eq&&ehSec) secMapeado[poste]=1;
+  };
+  L.postes.forEach(function(P){
+    var r=P.r, id=String(r.id), b=bitolaElkDe(P.cel);
+    registrar(r.estruturaPrim,id,""); registrar(r.estruturaSec,id,b,true);
+    registrar(P.eng,id,""); if(P.ramal==="IP") registrar("IP",id,"");
+    registrar(P.lum,id,""); registrar(P.at,id,""); registrar(r.estai,id,"");
+  });
+  (L.flyTaps||[]).forEach(function(f){
+    var bs={}; (obra.trechos||[]).forEach(function(t){
+      if(String(t.de)!==f.id&&String(t.para)!==f.id) return;
+      if(t.classificacao==="P"||t.classificacao==="S"||t.classificacao==="IP"){ var x=String(t.bitola||obra.caboSecundario||""); if(x) bs[x==="30"?"35":x]=1; } });
+    var b=bs["120"]&&(bs["50"]||bs["70"])?"misto":(["120","70","50","35"].filter(function(x){ return bs[x]; })[0]||"");
+    registrar(f.ftp,f.id,""); registrar(f.fts,f.id,b);
+  });
+  var resumo=[];
+  ordemG.forEach(function(chave){
+    var g=grupos[chave];
+    if(g.eq){
+      var falta=[];
+      g.eq.itens.forEach(function(it){
+        var E=I.mapaE[it.comp]; if(!E){ falta.push(it.comp); return; }
+        usadas[it.comp]=1;
+        (E.materiais||[]).forEach(function(m){
+          var q=Number(m[col])||0, cod=String(m.codigo); if(!q||cod==="CINTA") return;
+          if(!I.mapaM[cod]) avisos.push("Componente "+it.comp+": material "+cod+" fora do cadastro de materiais da Elektro.");
+          var cp=I.cpflDe[cod]||null;
+          somar(I.mapaM[cod]?cod:null,cp,cod,g.n*it.n*q,secCpfl[cp]||"Rede de distribuição",
+            {tipo:"elektro",chave:it.comp+"|"+g.tag,itens:[{estrutura:it.comp,cpfl:g.tag,bitola:g.bitola,n:g.n*it.n,qtd:q,postes:g.postes}]});
+        });
+      });
+      if(falta.length) avisos.push("Equivalência de "+g.tag+(g.bitola?" ("+g.bitola+")":"")+": componente "+falta.join(", ")+" sem ficha nas estruturas da Elektro.");
+      resumo.push({tag:g.tag, bitola:g.bitola, n:g.n, postes:g.postes, como:"elektro", componentes:g.eq.itens, conferido:!!g.eq.linha.conferido, falta:falta});
+    } else {
+      var e=comp[g.tag], mats=(e&&e.materiais)||[];
+      mats.forEach(function(m){
+        var q=Number(m.qtd)||0; if(!q) return;
+        var cod=codigoElkDe(m.material,m.material);
+        somar(cod&&I.mapaM[cod]?cod:null,m.material,m.material,g.n*q,secCpfl[m.material]||secaoPorGrupoComp(e.grupo),
+          {tipo:"composicao",chave:"cpfl|"+g.tag,cpfl:m.material,itens:[{estrutura:g.tag,n:g.n,qtd:q,postes:g.postes,material:m.material}]});
+      });
+      resumo.push({tag:g.tag, bitola:"", n:g.n, postes:g.postes, como:mats.length?"cpfl":"vazia", componentes:[]});
+    }
+  });
+  // 3. Contas próprias da planilha, com o material trocado pelo código Elektro.
+  L.linhas.forEach(function(l){
+    if(l.mergulho) return;
+    var cod=codigoElkDe(l.material,l.descricao);
+    l.partes.forEach(function(p){
+      if(p.tipo==="composicao"||p.tipo==="mergulho") return;
+      var v=p.v, de=p.de;
+      if(p.tipo==="tabSec"){
+        de=(p.de||[]).filter(function(d){ return !secMapeado[String(d.poste)]; });
+        v=de.reduce(function(s,d){ return s+(Number(d.qtd)||0); },0);
+      }
+      somar(cod&&I.mapaM[cod]?cod:null,l.material,l.descricao,v,l.secao,{tipo:"extra",rot:p.rot,de:de,extra:p.extra,cpfl:l.material},p.extra);
+    });
+  });
+  // Linhas: por seção, em ordem de descrição (como a relação do Proredis).
+  var margens=(S.cat.lista_modelo&&S.cat.lista_modelo.margemCotacao)||{};
+  var ajustes=(obra.lista&&obra.lista.ajustes)||{};
+  var semCodigo=[];
+  var linhas=ordem.map(function(k){
+    var a=acc[k], cc=a.cpfl?materialCad(a.cpfl):null, e=a.elk;
+    if(!e) semCodigo.push(a.material);
+    var soma=Number(Number(a.soma).toPrecision(15)), projeto=arredCima(soma);
+    var aj=ajustes[k], temAj=aj!==undefined&&aj!==null&&aj!=="";
+    var final=temAj?Number(aj):projeto;
+    var grupo=e?(e.grupo||(cc?cc.grupo:"")):(cc?cc.grupo:""), mg=Number(margens[grupo]||0);
+    var cad=e?{codigo:String(e.codigo),descricao:e.descricao,unidade:e.unidade,grupo:grupo,precoUnitario:e.precoUnitario,
+      fabricante:cc?cc.fabricante:"",fornecedor:cc?cc.fornecedor:"",ged:String(e.codigo),elektro:true}:cc;
+    return {material:k, descricao:a.descricao, codigo:a.codigo, cad:cad, secao:a.secao, grupo:grupo, unidade:e?e.unidade:(cc?cc.unidade:""),
+            projeto:projeto, soma:soma, ajuste:temAj?Number(aj):null, final:final, margem:mg,
+            cotacao:final?arredCima(final+final*mg):0, partes:a.partes, regra:{arred:true,extras:a.extras}, mergulho:false, auto:null,
+            elektro:!!e, cpfl:a.cpfl};
+  });
+  var pos={}; SECOES_LISTA.forEach(function(s,i){ pos[s]=i; });
+  linhas.sort(function(x,y){ return (pos[x.secao]-pos[y.secao])||String(x.descricao).localeCompare(String(y.descricao),"pt"); });
+  var semEq=resumo.filter(function(x){ return x.como==="cpfl"; });
+  if(semEq.length) avisos.push("Padrão Elektro: "+semEq.length+" estrutura"+(semEq.length>1?"s":"")+" sem equivalência na Elektro sa"+(semEq.length>1?"em":"i")+
+    " com a composição da planilha ("+semEq.map(function(x){ return x.tag; }).join(", ")+"). Veja Tabelas normativas, Elektro, equivalência de estruturas.");
+  if(semCodigo.length) avisos.push("Padrão Elektro: "+semCodigo.length+" materia"+(semCodigo.length>1?"is":"l")+" da planilha sem código Elektro, na lista com a descrição da planilha. Preencha o código Elektro no cadastro de materiais.");
+  return Object.assign({},L,{linhas:linhas, avisos:avisos, padrao:"Elektro", linhasPlanilha:L.linhas,
+    elektro:{coluna:col, estruturas:resumo, semCodigo:semCodigo, secMapeado:secMapeado}});
+}
+function calcularLista(obra){
+  var L=calcularListaPlanilha(obra);
+  return usaListaElektro(obra)?converterListaElektro(obra,L):L;
+}
+
+/* ==========================================================================
    CUSTOS E RESULTADO (entrega 3.2) — LISTA DE MATERIAIS colunas K a Y e
    aba CUSTOS DE SERVIÇOS da planilha
 
@@ -1746,10 +1936,12 @@ function calcularCustos(obra,L){
   // Obra com cotações no formato antigo continua com elas até o usuário trocar para automático.
   var precos=cu.precos||{}, legado=Object.keys(cot).some(function(m){ return grupos.some(function(g){ return Number((cot[m]||{})[g])>0; }); });
   var linhas=L.linhas.map(function(l){
-    var q=cot[l.material]||{}, menor=null, grupo="";
+    var q=cot[l.material]||(l.cpfl&&cot[l.cpfl])||{}, menor=null, grupo="";
     grupos.forEach(function(g){ var v=Number(q[g]); if(excl.indexOf(g)>=0||!(v>0)) return; if(menor===null||v<menor){ menor=v; grupo=g; } });
     var novo=temValor(precos[l.material])?Number(precos[l.material]):null;
     var mc=materialCad(l.material), cad=mc&&temValor(mc.precoUnitario)&&Number(mc.precoUnitario)>0?Number(mc.precoUnitario):null, rf=ref[l.material]||null;
+    // Lista da Elektro: sem preço no cadastro da Elektro, vale o do material equivalente da planilha.
+    if(l.cpfl&&l.cpfl!==l.material){ var mq=materialCad(l.cpfl); if(cad===null&&mq&&temValor(mq.precoUnitario)&&Number(mq.precoUnitario)>0) cad=Number(mq.precoUnitario); if(!rf) rf=ref[l.cpfl]||null; }
     var auto=legado?(menor||null):(cad!==null?cad:(rf>0?rf:null));
     var origem=novo!==null?"obra":(auto===null?"":(legado?"antigo":(cad!==null?"cadastro":"ref")));
     var qtd=porCotacao?l.cotacao:l.final, unit=novo!==null?novo:(auto||0);
@@ -1835,8 +2027,23 @@ function categoriaPorRegra(desc){
   if(/^(Cinta|Parafuso|Suporte|Braço|Mão francesa|Arruela|Porca|Cruzeta|Sela|Perfil|Placa de aço|Olhal|Armação|Estribo|Manilha|Sapatilha|Haste|Arame)/i.test(d)) return "FERRAGENS";
   return "DIVERSOS";
 }
+/* Grupo de pagamento de material da Elektro sem equivalente na planilha: as mesmas regras,
+   nas descrições em maiúsculas e sem acento do Proredis. */
+function categoriaPorRegraElk(desc){
+  var d=String(desc||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toUpperCase();
+  if(/^POSTE /.test(d)) return "POSTES";
+  if(/^TRAFO/.test(d)) return "TRAFOS";
+  if(/LUMINARIA|RELE FOTO/.test(d)) return "LUMINÁRIAS";
+  if(/^(ALCA|LACO)/.test(d)) return "PRÉ-FORMADOS";
+  if(/CHAVE FUS|PARA-?RAIOS|^ELO FUS/.test(d)) return "PROTEÇÃO";
+  if(/^CORDOALHA/.test(d)) return "CABOS PRIMÁRIOS";
+  if(/^CABO/.test(d)) return /15 ?KV|PROT\./.test(d)?"CABOS PRIMÁRIOS":"CABOS SECUNDÁRIOS";
+  if(/^(CINTA|PARAFUSO|SUPORTE|BRACO|MAO FRANCESA|ARRUELA|PORCA|CRUZETA|SELA|PERFIL|OLHAL|ARMACAO|ESTRIBO|MANILHA|SAPATILHA|HASTE|ARAME|GANCHO|PINO)/.test(d)) return "FERRAGENS";
+  return "DIVERSOS";
+}
 function categoriaMaterial(desc){
   var m=materialCad(desc); if(m&&m.categoria&&CATEGORIAS_CRONO.indexOf(m.categoria)>=0) return m.categoria;
+  if(m&&m._elk) return m._cpfl?categoriaMaterial(m._cpfl):categoriaPorRegraElk(m.descricao);
   return categoriaPorRegra(desc);
 }
 /* Curva ABC dos materiais: do maior valor para o menor; A até 80% do valor acumulado,
@@ -2337,6 +2544,9 @@ var MENU=[
    {r:"elk_demanda",l:"Elektro — demanda por unidade (Tab. 17)",c:"elektro"},
    {r:"elk_trafos",l:"Elektro — limite do transformador (Tab. 19)",c:"elektro"},
    {r:"elk_cabos",l:"Elektro — cabos de BT (Tab. 26)",c:"elektro"},
+   {r:"elektro_mat",l:"Elektro — materiais",c:"elektro_materiais"},
+   {r:"elektro_est",l:"Elektro — estruturas (fichas)",c:"elektro_estruturas"},
+   {r:"elektro_eq",l:"Elektro — equivalência de estruturas",c:"elektro_equivalencias"},
    {r:"composicao",l:"Composição das estruturas",c:"composicao"},
    {r:"lista_modelo",l:"Lista — linhas e origem",c:"lista_modelo"},
    {r:"lista_sec",l:"Lista — ferragens do secundário",c:"lista_tabelas"},
@@ -3439,6 +3649,12 @@ function viewLista(){
       [[LIGACAO_RABICHO,"Rabichos (padrão da planilha)"],[LIGACAO_CONECTOR,"Conector de 4 derivações"]].map(function(x){
         return '<option value="'+(x[0]===LIGACAO_RABICHO?"":esc(x[0]))+'"'+(L.ligacao===x[0]?" selected":"")+">"+esc(x[1])+"</option>"; }).join("")+"</select>"+
       '<div class="drv">Rabicho: cunha e cabo nos ramais. Conector: 3 conectores de 4 saídas por conjunto de ramal.</div></div>'+
+    (ehElektro(o)?'<div class="fld c2"><label>Padrão da lista</label><select data-mec="padraoLista"'+(ed?"":" disabled")+">"+
+      '<option value=""'+(o.padraoLista!=="CPFL"?" selected":"")+'>Elektro (materiais e estruturas da Elektro)</option><option value="CPFL"'+(o.padraoLista==="CPFL"?" selected":"")+">Planilha (como a CPFL)</option></select>"+
+      '<div class="drv">O cálculo é o mesmo; muda só o material de cada linha.</div></div>'+
+      (L.padrao?'<div class="fld c2"><label>Tipo de poste (fichas da Elektro)</label><select data-mec="posteElk"'+(ed?"":" disabled")+">"+
+        POSTE_ELK.map(function(x){ return '<option value="'+(x[0]==="circular"?"":x[0])+'"'+(colunaPosteElk(o)===x[0]?" selected":"")+">"+x[1]+"</option>"; }).join("")+"</select>"+
+        '<div class="drv">Coluna de quantidade das fichas dos componentes.</div></div>':""):"")+
     '<div class="fld c2"><label>Mostrar</label><select data-ui="listaVer"><option value="com"'+(ver==="com"?" selected":"")+
       ">Só materiais com quantidade</option><option value=\"todos\""+(ver==="todos"?" selected":"")+">Todos os materiais</option></select></div>"+
     "</div>"+'<p class="note" style="margin:10px 0 0">Margem para cotação, por grupo: '+esc(Object.keys(margens).map(function(g){ return g+" "+num(margens[g]*100,0)+"%"; }).join(" · "))+".</p>"+
@@ -3460,7 +3676,7 @@ function viewLista(){
   h+='<div class="panel" style="margin-bottom:14px"><div class="panel-h"><div><h3>Lista de materiais</h3>'+
     '<p class="sub">Quantidade final = o ajuste, quando digitado; senão a de projeto. Para cotação = final + margem do grupo, para cima. "Origem" mostra de quais postes e estruturas vem cada quantidade. Os preços vêm da cotação, na aba Custos e resultado.</p></div></div>'+
     '<div class="tbl-wrap"><table class="lista-mat"><thead><tr><th class="num">Qtd. p/ cotação</th><th>Grupo</th><th class="num">Qtd. de projeto</th>'+
-    '<th class="num" style="min-width:110px">Ajuste</th><th class="num">Qtd. final</th><th>Un.</th><th>Descrição</th><th>Fabricante</th><th>Fornecedor</th><th>GED</th>'+
+    '<th class="num" style="min-width:110px">Ajuste</th><th class="num">Qtd. final</th><th>Un.</th><th>Descrição</th><th>Fabricante</th><th>Fornecedor</th><th>'+(L.padrao?"Código Elektro":"GED")+"</th>"+
     '<th class="num">Valor unit.</th><th class="num">Valor total</th><th></th></tr></thead><tbody>';
   secoesVisiveis(L.linhas).forEach(function(sec){
     var ls=L.linhas.map(function(l,i){ return {l:l,i:i}; }).filter(function(x){ return x.l.secao===sec&&(ver==="todos"||x.l.final||x.l.ajuste!==null||x.l.projeto); });
@@ -3472,7 +3688,7 @@ function viewLista(){
       h+="<tr"+(l.ajuste!==null?' class="ajustado"':"")+'><td class="num"><strong>'+fmtQtd(l.cotacao)+'</strong></td><td style="font-size:12px">'+esc(l.grupo||"—")+
         '</td><td class="num">'+fmtQtd(l.projeto)+'</td><td class="num"><input type="number" step="any" min="0" data-ajuste="'+x.i+'" value="'+(l.ajuste===null?"":esc(l.ajuste))+
         '" placeholder="—" style="width:90px;text-align:right"'+(ed?"":" disabled")+'></td><td class="num"><strong>'+fmtQtd(l.final)+"</strong></td><td>"+esc(l.unidade||"")+
-        "</td><td>"+esc(l.descricao)+(l.cad?"":' <span class="chip warn">fora do cadastro de materiais</span>')+(l.mergulho?' <span class="pill">mergulho</span>':"")+
+        "</td><td>"+esc(l.descricao)+(L.padrao&&!l.elektro?' <span class="chip warn">sem código Elektro</span>':(l.cad?"":' <span class="chip warn">fora do cadastro de materiais</span>'))+(l.mergulho?' <span class="pill">mergulho</span>':"")+
         '</td><td style="font-size:12px">'+esc(c.fabricante||"")+'</td><td style="font-size:12px">'+esc(c.fornecedor||"")+'</td><td class="mono" style="font-size:12px">'+esc(c.ged||"")+
         '</td><td class="num">'+(CC.linhas[x.i].unit?num(CC.linhas[x.i].unit,2):"—")+'</td><td class="num">'+(CC.linhas[x.i].total?num(CC.linhas[x.i].total,2):"—")+
         '</td><td><button class="btn ghost sm" data-origem="'+x.i+'">Origem</button></td></tr>';
@@ -3483,6 +3699,21 @@ function viewLista(){
   h+='<tr class="subtotal-lista"><td colspan="11"><strong>Total de materiais</strong>'+(CC.porCotacao?" (quantidade para cotação)":"")+
     '</td><td class="num"><strong>'+brl(CC.materiais)+"</strong></td><td></td></tr>";
   h+="</tbody></table></div></div>";
+
+  /* Padrão Elektro: o que cada estrutura da planilha virou. */
+  if(L.padrao){
+    var re=L.elektro.estruturas.slice().sort(function(a,b){ return String(a.tag).localeCompare(String(b.tag))||String(a.bitola).localeCompare(String(b.bitola)); });
+    h+='<div class="panel" style="margin-bottom:14px"><div class="panel-h"><div><h3>Estruturas no padrão Elektro</h3>'+
+      '<p class="sub">Cada estrutura que o esforço mecânico escolheu e o componente da Elektro que entrou no lugar, pela tabela de equivalência (no secundário, pela bitola do cabo no poste). Sem equivalência, entra a composição da planilha com os códigos Elektro do cadastro de materiais. Quantidades da coluna '+
+      esc(POSTE_ELK.filter(function(x){ return x[0]===L.elektro.coluna; })[0][1].toLowerCase())+" das fichas.</p></div></div>"+
+      '<div class="tbl-wrap"><table><thead><tr><th>Estrutura (planilha)</th><th>Bitola</th><th class="num">Quantidade</th><th>Componente Elektro</th><th>Postes</th></tr></thead><tbody>'+
+      re.map(function(x){
+        var c=x.como==="elektro"?'<span class="mono"><strong>'+esc(x.componentes.map(function(i){ return (i.n>1?i.n+"x":"")+i.comp; }).join(" + "))+"</strong></span> "+
+          (x.falta&&x.falta.length?'<span class="chip warn">sem ficha: '+esc(x.falta.join(", "))+"</span>":(x.conferido?'<span class="chip ok">conferido</span>':'<span class="pill">a conferir</span>')):
+          (x.como==="cpfl"?'<span class="chip warn">sem equivalência: composição da planilha</span>':'<span class="pill">sem materiais</span>');
+        return '<tr><td class="mono"><strong>'+esc(x.tag)+"</strong></td><td>"+esc(x.bitola||"—")+'</td><td class="num">'+x.n+"</td><td>"+c+'</td><td style="font-size:12px">'+esc(x.postes.join(", "))+"</td></tr>"; }).join("")+
+      "</tbody></table></div></div>";
+  }
 
   /* Estruturas da obra: a linha 4 da planilha. */
   var nomes=Object.keys(L.cont).sort();
@@ -4752,9 +4983,11 @@ function relatoriosObra(o){
   R.push({rota:"cintasobra",nome:"Cintas e suporte",colunas:[{t:"Poste",w:8},{t:"Tipo",w:9},{t:"Item",w:26},{t:"Estrutura",w:16},{t:"Cintas (posição, diâmetro, cinta)",w:70},{t:"Suportes",w:22}],linhas:cl});
   var L=calcularLista(o), C=calcularCustos(o,L), ll=[];
   SECOES_LISTA.forEach(function(sec){ var ls=C.linhas.filter(function(x){ return x.l.secao===sec&&(Number(x.l.final)||Number(x.l.cotacao)); }); if(!ls.length) return;
-    ll.push({secao:sec}); ls.forEach(function(x){ ll.push([x.l.descricao,x.l.unidade||"",Number(x.l.final)||0,Number(x.l.ajuste)||0,Number(x.l.cotacao)||0,x.unit||0,x.categoria||"",x.total||0]); }); });
-  R.push({rota:"lista",nome:"Lista de materiais",colunas:[{t:"Descrição",w:60},{t:"Un.",w:6},{t:"Qtd. de projeto",w:14,f:"q"},{t:"Ajuste",w:9,f:"q"},{t:"Qtd. p/ cotação",w:14,f:"q"},{t:"Valor unit. (R$)",w:14,f:"2"},{t:"Grupo de pagamento",w:18},{t:"Valor total (R$)",w:16,f:"2"}],
-    linhas:ll,totais:secoesVisiveis(C.linhas).map(function(s){ return ["Subtotal "+s.toLowerCase(),"","","","","","",C.subtotais[s]||0]; }).concat([["Total de materiais","","","","","","",C.materiais]])});
+    ll.push({secao:sec}); ls.forEach(function(x){ ll.push((L.padrao?[x.l.codigo||""]:[]).concat([x.l.descricao,x.l.unidade||"",Number(x.l.final)||0,Number(x.l.ajuste)||0,Number(x.l.cotacao)||0,x.unit||0,x.categoria||"",x.total||0])); }); });
+  // Lista no padrão Elektro: o código da Elektro na primeira coluna.
+  var pre=L.padrao?[{t:"Código Elektro",w:14}]:[], vz=L.padrao?[""]:[];
+  R.push({rota:"lista",nome:"Lista de materiais",colunas:pre.concat([{t:"Descrição",w:60},{t:"Un.",w:6},{t:"Qtd. de projeto",w:14,f:"q"},{t:"Ajuste",w:9,f:"q"},{t:"Qtd. p/ cotação",w:14,f:"q"},{t:"Valor unit. (R$)",w:14,f:"2"},{t:"Grupo de pagamento",w:18},{t:"Valor total (R$)",w:16,f:"2"}]),
+    linhas:ll,totais:secoesVisiveis(C.linhas).map(function(s){ return vz.concat(["Subtotal "+s.toLowerCase(),"","","","","","",C.subtotais[s]||0]); }).concat([vz.concat(["Total de materiais","","","","","","",C.materiais])])});
   var sv=C.servicos, op=C.operacionais;
   R.push({rota:"custos",nome:"Custos e resultado",colunas:[{t:"Item",w:48},{t:"Valor (R$)",w:18,f:"2"},{t:"% do total de serviços",w:22}],
     linhas:[["Total de materiais",C.materiais,""]].concat(C.assessoriaMateriais.valor?[["Assessoria na compra de materiais",C.assessoriaMateriais.valor,num(C.assessoriaMateriais.pct*100,2)+"% dos materiais"]]:[]).concat([["Total de serviços",sv.total||0,""],["Valor do contrato",C.contrato,""],
@@ -5256,6 +5489,7 @@ function audCustos(a,o,aud){
   var legado=Object.keys(cu.cotacoes||{}).some(function(mt){ return grupos.some(function(gr){ return Number(((cu.cotacoes||{})[mt]||{})[gr])>0; }); });
   var precoDe=function(x){ var pn=(cu.precos||{})[x.l.material]; if(temValor(pn)) return {m:Number(pn),g:"preço desta obra"};
     if(!legado){ var mc=materialCad(x.l.material); if(mc&&Number(mc.precoUnitario)>0) return {m:Number(mc.precoUnitario),g:"cadastro de materiais"};
+      var mq=x.l.cpfl&&x.l.cpfl!==x.l.material?materialCad(x.l.cpfl):null; if(mq&&Number(mq.precoUnitario)>0) return {m:Number(mq.precoUnitario),g:"cadastro de materiais (equivalente da planilha)"};
       return x.ref>0?{m:x.ref,g:"referência"}:{m:0,g:""}; }
     var m=0, g=""; grupos.forEach(function(gr){ var v=Number((x.cot||{})[gr]); if(excl.indexOf(gr)<0&&v>0&&(!m||v<m)){ m=v; g=gr; } }); return {m:m,g:g}; };
   if(alvo==="__materiais"){
@@ -5331,8 +5565,16 @@ function audCustos(a,o,aud){
 function textoOrigem(l){
   var t=[];
   l.partes.forEach(function(p){
-    if(p.tipo==="composicao"){
-      t.push("Composição das estruturas:");
+    if(p.tipo==="elektro"){
+      t.push("Fichas da Elektro (coluna do tipo de poste da obra):");
+      p.itens.forEach(function(x){ t.push("  "+x.estrutura+" (no lugar de "+x.cpfl+(x.bitola?", bitola "+x.bitola:"")+"): "+x.n+" na obra × "+fmtQtd(x.qtd)+" = "+fmtQtd(x.n*x.qtd)+"   (postes "+x.postes.join(", ")+")"); });
+      t.push("  Soma = "+fmtQtd(p.v));
+    } else if(p.tipo==="extra"){
+      t.push(p.rot+(p.cpfl&&p.cpfl!==l.material?" ["+p.cpfl+"]":"")+" = "+fmtQtd(p.v));
+      (p.de||[]).slice(0,80).forEach(function(d){ t.push("  "+textoDe(d)); });
+      if((p.de||[]).length>80) t.push("  …");
+    } else if(p.tipo==="composicao"){
+      t.push(p.cpfl&&p.cpfl!==l.material?"Composição da planilha (sem ficha da Elektro), material "+p.cpfl+":":"Composição das estruturas:");
       p.itens.forEach(function(x){ t.push("  "+x.estrutura+": "+x.n+" na obra × "+fmtQtd(x.qtd)+" = "+fmtQtd(x.n*x.qtd)+"   (postes "+x.postes.join(", ")+")"); });
       t.push("  Soma = "+fmtQtd(p.v));
     } else {
@@ -5364,7 +5606,7 @@ function abrirOrigem(i){
   var o=S.rascunho; if(!o) return;
   var L=calcularLista(o), l=L.linhas[i]; if(!l) return;
   var bg=modal("Origem da quantidade",'<p style="margin:0 0 8px"><strong>'+esc(l.descricao)+"</strong></p>"+
-    '<p class="note" style="margin:0 0 10px">'+esc(textoRegra(l.regra))+"</p>"+
+    '<p class="note" style="margin:0 0 10px">'+esc(L.padrao?(l.elektro?"Código Elektro "+l.codigo+(l.cpfl?" · equivale a "+l.cpfl+" da planilha":""):"Sem código Elektro: material da planilha")+". Lista no padrão Elektro, arredondada para cima.":textoRegra(l.regra))+"</p>"+
     '<pre class="mono" style="white-space:pre-wrap;font-size:12px;line-height:1.55;margin:0">'+esc(textoOrigem(l))+"</pre>",function(){},"Fechar");
   var c=bg.querySelector(".modal-f .btn.ghost"); if(c) c.remove();
 }
@@ -5441,8 +5683,11 @@ function ligarListaApoio(){
 /* ---------- auditoria da lista de materiais ---------- */
 function audLista(a,o,aud){
   if(!items("lista_modelo").length) return {aviso:"As tabelas da lista de materiais não estão carregadas."};
-  var L=calcularLista(o);
+  // Obra Elektro: a auditoria refaz a lista da planilha (o roteiro). A troca de cada
+  // linha pelo material da Elektro vem depois e aparece no botão Origem da lista.
+  var L=calcularListaPlanilha(o);
   if(!L.postes.length) return {aviso:"Nenhum poste com vãos. A lista sai dos postes e vãos da obra."};
+  if(usaListaElektro(o)) a.sec("Lista da planilha, antes da troca pelos materiais da Elektro","Na obra Elektro a lista da tela é a da planilha com cada material trocado pelo da Elektro (botão Origem de cada linha). Aqui se refaz a conta da planilha.");
   var com=L.linhas.map(function(l,i){ return {l:l,i:i}; }).filter(function(x){ return x.l.final||x.l.projeto||x.l.ajuste!==null; });
   var alvo=String(aud.alvo||"__estruturas");
   var valido=alvo==="__estruturas"||alvo==="__postes"||com.some(function(x){ return String(x.i)===alvo; });
@@ -7170,9 +7415,9 @@ var TAB={
  materiais:{cat:"materiais",t:"Materiais",d:"Cadastro próprio, independente dos projetos. O preço unitário entra com a tabela vigente.",
    cols:[["codigo","Código",function(v){ return v?'<span class="mono">'+esc(v)+"</span>":'<span class="pill">sem código</span>'; }],
          ["descricao","Descrição"],["grupo","Classe"],["unidade","Un."],["fabricante","Fabricante"],["fornecedor","Fornecedor"],
-         ["ged","GED"],["precoUnitario","Preço unitário",function(v){ return v===null||v===undefined?'<span class="pill">pendente</span>':num(v,2); },1],
+         ["ged","GED"],["codigoElektro","Código Elektro",function(v){ return v?'<span class="mono">'+esc(v)+"</span>":"—"; }],["precoUnitario","Preço unitário",function(v){ return v===null||v===undefined?'<span class="pill">pendente</span>':num(v,2); },1],
          ["descricao","Pagamento",function(v,r){ var c=categoriaMaterial(v); return '<span style="font-size:12px">'+esc(c)+(r.categoria?"":' <span class="pill" title="Pela descrição; escolha no Editar para fixar">regra</span>')+"</span>"; }]],
-   busca:["codigo","descricao","grupo","fabricante","fornecedor","ged"],perm:"cad",
+   busca:["codigo","descricao","grupo","fabricante","fornecedor","ged","codigoElektro"],perm:"cad",
    novo:{codigo:"",descricao:"",grupo:"DIVERSOS",unidade:"pç",fabricante:"",fornecedor:"",ged:"",precoUnitario:null},
    clonar:true,
    nota:"O código é opcional. Ao mudar a descrição de um material, as composições, as linhas da lista e os preços de referência que usam o nome antigo passam para o novo.",
@@ -7180,7 +7425,7 @@ var TAB={
    validar:function(rec,idx,lista){ var d=String(rec.descricao||"").trim(); if(lista.some(function(x,i){ return i!==idx&&String(x.descricao||"").trim()===d; })) return "Já existe um material com essa descrição"; return null; },
    form:[["codigo","Código (até 12 caracteres)","text",12],["descricao","Descrição"],["grupo","Classe"],
          ["unidade","Unidade"],["fabricante","Fabricante"],["fornecedor","Fornecedor"],["ged","GED"],
-         ["precoUnitario","Preço unitário (R$)","number"]],
+         ["precoUnitario","Preço unitário (R$)","number"],["codigoElektro","Código Elektro (lista das obras Elektro)"]],
    formExtra:function(b){
      return '<div class="fgrid" style="margin-top:10px"><div class="fld c3"><label>Grupo no cronograma de pagamentos</label><select data-mat-cat><option value="">Pela descrição ('+esc(categoriaPorRegra(b.descricao))+")</option>"+
        CATEGORIAS_CRONO.map(function(c){ return "<option"+(b.categoria===c?" selected":"")+">"+esc(c)+"</option>"; }).join("")+"</select></div></div>"; },
@@ -7384,6 +7629,71 @@ var TAB={
    cols:[["bitola","Bitola (mm²)"],["formacao","Formação"],["coef","Queda unitária",function(v){ return num(v,4); },1]],
    busca:["bitola","formacao"],perm:"norm",novo:{bitola:"",formacao:"",coef:null},
    form:[["bitola","Bitola (mm²)"],["formacao","Formação"],["coef","Queda unitária (% por kVA × 100 m)","number"]]},
+ /* ---------- padrão Elektro: listas do Proredis (homologação parte 03) ---------- */
+ elektro_mat:{cat:"elektro_materiais",t:"Elektro — materiais",
+   d:"Relação de materiais do padrão Elektro, do Proredis. Na obra Elektro, a lista de materiais sai com estes códigos e descrições.",
+   nota:"O preço unitário daqui entra nos custos da obra Elektro; sem ele, vale o do material equivalente da planilha (o que tem este código no campo Código Elektro do cadastro de materiais).",
+   cols:[["codigo","Código",function(v){ return '<span class="mono">'+esc(v)+"</span>"; }],["descricao","Descrição"],["unidade","Un."],["tipo","Tipo"],["grupo","Classe"],
+         ["codigo","Equivale a",function(v){ var c=elkIndices().cpflDe[String(v)]; return c?'<span style="font-size:12px">'+esc(c)+"</span>":"—"; }],
+         ["precoUnitario","Preço unitário",function(v){ return v===null||v===undefined?'<span class="pill">pendente</span>':num(v,2); },1]],
+   busca:["codigo","descricao","tipo","grupo"],perm:"norm",obrigatorio:"codigo",clonar:true,
+   novo:{codigo:"",descricao:"",unidade:"PC",tipo:"Outros",grupo:"DIVERSOS",precoUnitario:null},
+   validar:function(rec,idx,lista){ var c=String(rec.codigo||"").trim(); if(lista.some(function(x,i){ return i!==idx&&String(x.codigo).trim()===c; })) return "Já existe um material com esse código";
+     if(!String(rec.descricao||"").trim()) return "Preencha a descrição"; return null; },
+   form:[["codigo","Código"],["descricao","Descrição"],["unidade","Unidade"],["tipo","Tipo"],["grupo","Classe (margem de cotação)"],["precoUnitario","Preço unitário (R$)","number"]]},
+ elektro_est:{cat:"elektro_estruturas",t:"Elektro — estruturas (fichas dos componentes)",
+   d:"Fichas dos componentes do padrão Elektro, do Proredis: materiais de cada estrutura, com a quantidade para poste circular, duplo T e de madeira.",
+   nota:"A cinta de diâmetro adequado (código CINTA) não entra na lista: as cintas saem do cálculo de cintas por diâmetro. As fixações vêm do Proredis e ficam só para consulta.",
+   cols:[["componente","Componente",function(v){ return '<span class="mono"><strong>'+esc(v)+"</strong></span>"; }],["descricao","Descrição"],["tipo","Rede"],
+         ["materiais","Materiais (circular)",function(v){ var l=v||[], I=elkIndices(); if(!l.length) return '<span class="pill">nenhum</span>';
+           return '<span style="font-size:12px">'+l.length+" materia"+(l.length===1?"l":"is")+": "+esc(l.slice(0,3).map(function(m){ var e=I.mapaM[String(m.codigo)]; return num(m.circular)+"× "+(e?e.descricao:m.codigo); }).join(" · "))+(l.length>3?" …":"")+"</span>"; }]],
+   busca:["componente","descricao","tipo"],perm:"norm",clonar:true,
+   novo:{componente:"",descricao:"",tipo:"Primária",classe:"",observacao:"",materiais:[],fixacoes:[]},
+   form:[["componente","Componente (código da Elektro)"],["descricao","Descrição"],["tipo","Rede (Primária ou Secundária)"],["observacao","Observação"]],
+   formExtra:function(b){
+     return '<div style="margin-top:14px"><label style="font-size:12px;font-weight:600;color:var(--muted)">Materiais da ficha</label>'+
+       '<div class="tbl-wrap" style="margin-top:6px;max-height:360px;overflow:auto"><table><thead><tr><th>Código Elektro</th><th>Descrição</th><th class="num" style="width:90px">Circular</th><th class="num" style="width:90px">Duplo T</th><th class="num" style="width:90px">Madeira</th><th style="width:60px"></th></tr></thead>'+
+       '<tbody data-elk>'+(b.materiais||[]).map(linhaFichaElk).join("")+"</tbody></table></div>"+
+       '<button class="btn ghost sm" type="button" data-eadd style="margin-top:8px">Incluir material</button>'+
+       '<datalist id="dlElkMat">'+items("elektro_materiais").map(function(m){ return '<option value="'+esc(m.codigo)+'">'+esc(m.descricao)+"</option>"; }).join("")+"</datalist></div>"; },
+   aoAbrir:function(bg){
+     var tb=bg.querySelector("[data-elk]");
+     bg.querySelector("[data-eadd]").addEventListener("click",function(){ tb.insertAdjacentHTML("beforeend",linhaFichaElk({codigo:"",circular:1,duploT:1,madeira:1}));
+       var l=tb.querySelectorAll("[data-ec]"); if(l.length) l[l.length-1].focus(); });
+     tb.addEventListener("click",function(e){ var b=e.target.closest("[data-erm]"); if(b) b.closest("tr").remove(); });
+     tb.addEventListener("change",function(e){ var i=e.target.closest("[data-ec]"); if(!i) return; var m=elkIndices().mapaM[String(i.value).trim()];
+       i.closest("tr").querySelector("[data-ed]").textContent=m?m.descricao+" ("+m.unidade+")":"fora do cadastro da Elektro"; }); },
+   lerExtra:function(bg,rec){
+     var l=[]; bg.querySelectorAll("[data-elk] tr").forEach(function(tr){
+       var c=String(tr.querySelector("[data-ec]").value||"").trim(), q=function(k){ var v=Number(tr.querySelector("[data-eq="+k+"]").value); return v>0?v:0; };
+       if(c) l.push({codigo:c,circular:q("circular"),duploT:q("duploT"),madeira:q("madeira")}); });
+     rec.materiais=l; },
+   validar:function(rec,idx,lista){
+     var I=elkIndices(), fora=(rec.materiais||[]).filter(function(m){ return !I.mapaM[m.codigo]; }).map(function(m){ return m.codigo; });
+     if(fora.length) return "Fora do cadastro de materiais da Elektro: "+fora.slice(0,3).join(", ")+(fora.length>3?"…":"");
+     var vis={}, rep=(rec.materiais||[]).filter(function(m){ if(vis[m.codigo]) return true; vis[m.codigo]=1; return false; });
+     if(rep.length) return "Material repetido na ficha: "+rep[0].codigo;
+     if(lista.some(function(x,i){ return i!==idx&&String(x.componente)===String(rec.componente); })) return "Já existe o componente "+rec.componente;
+     return null; }},
+ elektro_eq:{cat:"elektro_equivalencias",t:"Elektro — equivalência de estruturas",
+   d:"Para a obra Elektro: cada estrutura que o esforço mecânico escolhe (nome da planilha) e o componente da Elektro que entra no lugar dela na lista de materiais. No secundário, uma linha por bitola do cabo no poste.",
+   nota:"Mais de um componente: separe com + (ex.: STBIT35 + FLBIT35); 2x na frente conta duas vezes. Bitola vazia vale para qualquer bitola. Estrutura sem linha aqui sai na lista com a composição da planilha, com os materiais trocados pelo código Elektro do cadastro de materiais. Marque Conferido nas linhas que o engenheiro confirmar.",
+   cols:[["cpfl","Estrutura (planilha)",function(v){ return '<span class="mono"><strong>'+esc(v)+"</strong></span>"; }],["bitola","Bitola",function(v){ return v?esc(v):"qualquer"; }],
+         ["elektro","Componente Elektro",function(v){ return '<span class="mono">'+esc(v||"—")+"</span>"; }],
+         ["conferido","Situação",function(v){ return v?'<span class="chip ok">conferido</span>':'<span class="pill">a conferir</span>'; }],["nota","Nota"]],
+   busca:["cpfl","elektro","bitola","nota"],perm:"norm",clonar:true,
+   novo:{cpfl:"",bitola:"",elektro:"",conferido:false,nota:""},
+   form:[["cpfl","Estrutura da planilha (como sai no esforço mecânico)"],["elektro","Componente(s) da Elektro"],["nota","Nota"]],
+   formExtra:function(b){
+     return '<div class="fgrid" style="margin-top:10px"><div class="fld c2"><label>Bitola do cabo secundário no poste</label><select data-eqb><option value="">Qualquer (primária e demais)</option>'+
+       BITOLAS_ELK.map(function(x){ return '<option value="'+x+'"'+(String(b.bitola||"")===x?" selected":"")+">"+(x==="misto"?"Misto (120 com 50 ou 70)":x+" mm²")+"</option>"; }).join("")+"</select></div>"+
+       '<div class="fld c2"><label>Situação</label><select data-eqc><option value="">A conferir</option><option value="1"'+(b.conferido?" selected":"")+">Conferido</option></select></div></div>"; },
+   lerExtra:function(bg,rec){ rec.bitola=bg.querySelector("[data-eqb]").value; rec.conferido=bg.querySelector("[data-eqc]").value==="1"; },
+   validar:function(rec,idx,lista){
+     var I=elkIndices(), fora=String(rec.elektro||"").split("+").map(function(p){ return p.trim().replace(/^\d+\s*x\s*/i,""); }).filter(function(p){ return p&&!I.mapaE[p]; });
+     if(fora.length) return "Componente sem ficha nas estruturas da Elektro: "+fora.join(", ");
+     if(lista.some(function(x,i){ return i!==idx&&String(x.cpfl)===String(rec.cpfl)&&String(x.bitola||"")===String(rec.bitola||""); })) return "Já existe a equivalência de "+rec.cpfl+(rec.bitola?" para "+rec.bitola:"");
+     return null; }},
  est_sec_cod:{cat:"estruturas_sec",campo:"configuracoes",t:"Estrutura secundária — códigos",
    d:"Primeira etapa da estrutura secundária: os cabos secundários dos vãos 1 a 3 viram um código. I são bitolas iguais, D diferentes, N vão de neutro; o dígito é o final da tag do cabo.",
    cols:[["t1","Vão 1",function(v){ return v?'<span class="mono">'+esc(v)+"</span>":"—"; }],["t2","Vão 2",function(v){ return v?'<span class="mono">'+esc(v)+"</span>":"—"; }],
@@ -7541,7 +7851,7 @@ function lerQtdItens(bg){ var q={}; bg.querySelectorAll("[data-qi]").forEach(fun
 var _matCache={ref:null,mapa:{}};
 function materialCad(desc){
   var c=(S.cat.materiais||{}).items; if(_matCache.ref!==c){ var m={}; items("materiais").forEach(function(x){ m[x.descricao]=x; }); _matCache={ref:c,mapa:m}; }
-  return _matCache.mapa[desc]||null;
+  return _matCache.mapa[desc]||materialElk(desc)||null;
 }
 var _refCache={ref:null,mapa:{}};
 function precoRefDe(desc){
@@ -7563,6 +7873,11 @@ function editarMargensLista(){
 }
 var NOME_FERRAGEM={perf120:"conector perfuração 120",CN6:"cunha CN6",CN10:"cunha CN10",CN13:"cunha CN13",
   alca10:"alça 1/0",alca35:"alça 35",alca50:"alça 50",alca70:"alça 70",laco10:"laço 1/0",laco35:"laço 35",laco50:"laço 50",laco70:"laço 70"};
+function linhaFichaElk(m){
+  var e=elkIndices().mapaM[String(m.codigo||"")], q=function(k){ return '<td class="num"><input type="number" step="any" min="0" data-eq="'+k+'" value="'+esc(m[k]===undefined||m[k]===null?"":m[k])+'" style="width:80px;text-align:right"></td>'; };
+  return '<tr><td><input type="text" list="dlElkMat" data-ec value="'+esc(m.codigo||"")+'" style="width:110px"></td><td data-ed style="font-size:12px">'+esc(e?e.descricao+" ("+e.unidade+")":(m.codigo?"fora do cadastro da Elektro":""))+"</td>"+
+    q("circular")+q("duploT")+q("madeira")+'<td style="text-align:right"><button class="btn danger sm" type="button" data-erm>Tirar</button></td></tr>';
+}
 function linhaComposicao(m){
   return '<tr><td><input type="text" list="dlMateriais" data-cm value="'+esc(m.material||"")+'" style="width:100%"></td>'+
     '<td class="num"><input type="number" step="any" min="0" data-cq value="'+esc(m.qtd===undefined?"":m.qtd)+'" style="width:90px;text-align:right"></td>'+
@@ -8169,7 +8484,7 @@ function ligarEventos(){
     sel.addEventListener("change",function(){ S[sel.getAttribute("data-ui")]=sel.value; render(); }); });
   document.querySelectorAll("[data-ajuste]").forEach(function(inp){
     inp.addEventListener("change",function(){
-      var o=S.rascunho, it=items("lista_modelo")[Number(inp.getAttribute("data-ajuste"))];
+      var o=S.rascunho, it=o?calcularLista(o).linhas[Number(inp.getAttribute("data-ajuste"))]:null;
       if(!o||!it) return;
       o.lista=o.lista||{}; o.lista.ajustes=o.lista.ajustes||{};
       if(inp.value===""||isNaN(Number(inp.value))) delete o.lista.ajustes[it.material];

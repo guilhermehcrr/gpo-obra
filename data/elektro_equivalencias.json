@@ -1,0 +1,908 @@
+{
+ "origem": "Sugestão da NestFlowIA a partir das tabelas de estruturas da rede compacta (coluna Neoenergia) e do conteúdo das fichas da Elektro. Cada linha fica \"a conferir\" até o João confirmar.",
+ "regra": "Na obra Elektro, cada estrutura que o esforço mecânico escolhe (nome da CPFL) vira o componente da Elektro desta tabela. No secundário vale a bitola do cabo no poste (35, 50, 70, 120 ou misto, quando há 120 com 50 ou 70). Mais de um componente: separe com +; 2x na frente conta duas vezes. Estrutura sem linha aqui sai com a composição da CPFL, com os materiais trocados pelo código Elektro do cadastro de materiais.",
+ "revisao": {
+  "versao": "Sugestão inicial",
+  "data": "2026-11-30",
+  "atualizadoEm": null,
+  "atualizadoPor": null
+ },
+ "items": [
+  {
+   "cpfl": "CE1T",
+   "bitola": "",
+   "elektro": "CE1",
+   "conferido": false,
+   "nota": "Tangente; a Neoenergia chama de CE1."
+  },
+  {
+   "cpfl": "CE1A",
+   "bitola": "",
+   "elektro": "CE1A",
+   "conferido": false,
+   "nota": ""
+  },
+  {
+   "cpfl": "CE1H",
+   "bitola": "",
+   "elektro": "CE2",
+   "conferido": false,
+   "nota": "Ângulo até 30°: a Elektro não tem CE1H; usa a CE2."
+  },
+  {
+   "cpfl": "CE1HA",
+   "bitola": "",
+   "elektro": "CE2",
+   "conferido": false,
+   "nota": "Ângulo até 30°: a Elektro não tem CE1HA; usa a CE2."
+  },
+  {
+   "cpfl": "CE2",
+   "bitola": "",
+   "elektro": "CE2",
+   "conferido": false,
+   "nota": ""
+  },
+  {
+   "cpfl": "CE3",
+   "bitola": "",
+   "elektro": "CE3",
+   "conferido": false,
+   "nota": "A CE3 da Elektro já traz os pára-raios."
+  },
+  {
+   "cpfl": "CE4",
+   "bitola": "",
+   "elektro": "CE4",
+   "conferido": false,
+   "nota": ""
+  },
+  {
+   "cpfl": "CE3.CE3",
+   "bitola": "",
+   "elektro": "2CE3",
+   "conferido": false,
+   "nota": ""
+  },
+  {
+   "cpfl": "CE3CE3",
+   "bitola": "",
+   "elektro": "2CE3",
+   "conferido": false,
+   "nota": ""
+  },
+  {
+   "cpfl": "CE2.CE3DH",
+   "bitola": "",
+   "elektro": "CE2.3",
+   "conferido": false,
+   "nota": "Derivação frontal a 90°."
+  },
+  {
+   "cpfl": "CE1H.CE3D",
+   "bitola": "",
+   "elektro": "CE2_CE3",
+   "conferido": false,
+   "nota": "Derivação frontal variável."
+  },
+  {
+   "cpfl": "CE2.CE3D",
+   "bitola": "",
+   "elektro": "CE2_CE3",
+   "conferido": false,
+   "nota": "Derivação frontal variável."
+  },
+  {
+   "cpfl": "CE1H.CE3DLO",
+   "bitola": "",
+   "elektro": "CE2CE3",
+   "conferido": false,
+   "nota": "Derivação oposta variável."
+  },
+  {
+   "cpfl": "CE1H.CE3D.CFus",
+   "bitola": "",
+   "elektro": "CE2-CE3 CF LP",
+   "conferido": false,
+   "nota": "Derivação frontal com chave fusível."
+  },
+  {
+   "cpfl": "CE2.CE3D.CFus",
+   "bitola": "",
+   "elektro": "CE2-CE3 CF LP",
+   "conferido": false,
+   "nota": "Derivação frontal com chave fusível."
+  },
+  {
+   "cpfl": "CE1H.CE3DLO.CFus",
+   "bitola": "",
+   "elektro": "CE2-CE3 CF",
+   "conferido": false,
+   "nota": "Derivação oposta com chave fusível."
+  },
+  {
+   "cpfl": "CE2.CE3DLO.CFus",
+   "bitola": "",
+   "elektro": "CE2-CE3 CF",
+   "conferido": false,
+   "nota": "Derivação oposta com chave fusível."
+  },
+  {
+   "cpfl": "CE3.PR",
+   "bitola": "",
+   "elektro": "CE3",
+   "conferido": false,
+   "nota": "A CE3 da Elektro já traz os pára-raios."
+  },
+  {
+   "cpfl": "CE3TN",
+   "bitola": "",
+   "elektro": "N3CE3",
+   "conferido": false,
+   "nota": "Transição nua x compacta."
+  },
+  {
+   "cpfl": "CE3TM",
+   "bitola": "",
+   "elektro": "N3CE3",
+   "conferido": false,
+   "nota": "Transição nua x compacta."
+  },
+  {
+   "cpfl": "CE3TB",
+   "bitola": "",
+   "elektro": "N3CE3",
+   "conferido": false,
+   "nota": "Transição nua x compacta."
+  },
+  {
+   "cpfl": "EN3T.CE3.CFus",
+   "bitola": "",
+   "elektro": "N3CE3SUI",
+   "conferido": false,
+   "nota": "Transição com chaves."
+  },
+  {
+   "cpfl": "CE.CFus",
+   "bitola": "",
+   "elektro": "CE4CFSH",
+   "conferido": false,
+   "nota": "Chave fusível em suporte afastador horizontal."
+  },
+  {
+   "cpfl": "CE3.CEB.CFus.ECs",
+   "bitola": "",
+   "elektro": "CE3DS",
+   "conferido": false,
+   "nota": "Entrada de cliente fim de linha; a Neoenergia chama de CE3 DS."
+  },
+  {
+   "cpfl": "FTP",
+   "bitola": "",
+   "elektro": "FTP",
+   "conferido": false,
+   "nota": ""
+  },
+  {
+   "cpfl": "CE1A.FTA",
+   "bitola": "",
+   "elektro": "CEJ1",
+   "conferido": false,
+   "nota": "Calçada estreita tangente."
+  },
+  {
+   "cpfl": "CE.AF",
+   "bitola": "",
+   "elektro": "CEJ2",
+   "conferido": false,
+   "nota": "Calçada estreita."
+  },
+  {
+   "cpfl": "CE1H.ETRSsp",
+   "bitola": "",
+   "elektro": "CE2TR",
+   "conferido": false,
+   "nota": "Transformador meio de linha."
+  },
+  {
+   "cpfl": "CE1H.CETRBsp",
+   "bitola": "",
+   "elektro": "CE2TR",
+   "conferido": false,
+   "nota": "Transformador meio de linha."
+  },
+  {
+   "cpfl": "CE1H.ETRMsp",
+   "bitola": "",
+   "elektro": "CE2TR",
+   "conferido": false,
+   "nota": "Transformador meio de linha."
+  },
+  {
+   "cpfl": "CE1H.ETRNsp",
+   "bitola": "",
+   "elektro": "CE2TR",
+   "conferido": false,
+   "nota": "Transformador meio de linha."
+  },
+  {
+   "cpfl": "CE1HA.ETRSsp",
+   "bitola": "",
+   "elektro": "CE2TR",
+   "conferido": false,
+   "nota": "Transformador meio de linha."
+  },
+  {
+   "cpfl": "CE1HA.CETRBsp",
+   "bitola": "",
+   "elektro": "CE2TR",
+   "conferido": false,
+   "nota": "Transformador meio de linha."
+  },
+  {
+   "cpfl": "CE1HA.ETRMsp",
+   "bitola": "",
+   "elektro": "CE2TR",
+   "conferido": false,
+   "nota": "Transformador meio de linha."
+  },
+  {
+   "cpfl": "CE1HA.ETRNsp",
+   "bitola": "",
+   "elektro": "CE2TR",
+   "conferido": false,
+   "nota": "Transformador meio de linha."
+  },
+  {
+   "cpfl": "CE3.ETRSsp",
+   "bitola": "",
+   "elektro": "CE3TR",
+   "conferido": false,
+   "nota": "Transformador fim de linha."
+  },
+  {
+   "cpfl": "CE3.ETRMsp",
+   "bitola": "",
+   "elektro": "CE3TR",
+   "conferido": false,
+   "nota": "Transformador fim de linha."
+  },
+  {
+   "cpfl": "IF",
+   "bitola": "35",
+   "elektro": "FLBIT35",
+   "conferido": false,
+   "nota": "Fim de linha."
+  },
+  {
+   "cpfl": "IF",
+   "bitola": "50",
+   "elektro": "FLBIT57",
+   "conferido": false,
+   "nota": "Fim de linha."
+  },
+  {
+   "cpfl": "IF",
+   "bitola": "70",
+   "elektro": "FLBIT57",
+   "conferido": false,
+   "nota": "Fim de linha."
+  },
+  {
+   "cpfl": "IF",
+   "bitola": "120",
+   "elektro": "FLBIT12",
+   "conferido": false,
+   "nota": "Fim de linha."
+  },
+  {
+   "cpfl": "IF",
+   "bitola": "misto",
+   "elektro": "FLBIT12",
+   "conferido": false,
+   "nota": "Fim de linha."
+  },
+  {
+   "cpfl": "IT",
+   "bitola": "35",
+   "elektro": "STBIT35",
+   "conferido": false,
+   "nota": "Tangente."
+  },
+  {
+   "cpfl": "IT",
+   "bitola": "50",
+   "elektro": "STBIT57",
+   "conferido": false,
+   "nota": "Tangente."
+  },
+  {
+   "cpfl": "IT",
+   "bitola": "70",
+   "elektro": "STBIT57",
+   "conferido": false,
+   "nota": "Tangente."
+  },
+  {
+   "cpfl": "IT",
+   "bitola": "120",
+   "elektro": "STBI12",
+   "conferido": false,
+   "nota": "Tangente."
+  },
+  {
+   "cpfl": "IT",
+   "bitola": "misto",
+   "elektro": "STBI12",
+   "conferido": false,
+   "nota": "Tangente."
+  },
+  {
+   "cpfl": "IA",
+   "bitola": "35",
+   "elektro": "SDBIT35",
+   "conferido": false,
+   "nota": "Ângulo."
+  },
+  {
+   "cpfl": "IA",
+   "bitola": "50",
+   "elektro": "SDBIT57",
+   "conferido": false,
+   "nota": "Ângulo."
+  },
+  {
+   "cpfl": "IA",
+   "bitola": "70",
+   "elektro": "SDBIT57",
+   "conferido": false,
+   "nota": "Ângulo."
+  },
+  {
+   "cpfl": "IA",
+   "bitola": "120",
+   "elektro": "SDBIT12",
+   "conferido": false,
+   "nota": "Ângulo."
+  },
+  {
+   "cpfl": "IA",
+   "bitola": "misto",
+   "elektro": "SDBIT12",
+   "conferido": false,
+   "nota": "Ângulo."
+  },
+  {
+   "cpfl": "IF.IF.0",
+   "bitola": "35",
+   "elektro": "ITAFLBI35",
+   "conferido": false,
+   "nota": "Duplo fim de linha aberto = topo aberto."
+  },
+  {
+   "cpfl": "IF.IF.0",
+   "bitola": "50",
+   "elektro": "ITAFLBI50",
+   "conferido": false,
+   "nota": "Duplo fim de linha aberto = topo aberto."
+  },
+  {
+   "cpfl": "IF.IF.0",
+   "bitola": "70",
+   "elektro": "ITAFLBI70",
+   "conferido": false,
+   "nota": "Duplo fim de linha aberto = topo aberto."
+  },
+  {
+   "cpfl": "IF.IF.0",
+   "bitola": "120",
+   "elektro": "ITAFLBI12",
+   "conferido": false,
+   "nota": "Duplo fim de linha aberto = topo aberto."
+  },
+  {
+   "cpfl": "IF.IF.0",
+   "bitola": "misto",
+   "elektro": "ITAFLBI12",
+   "conferido": false,
+   "nota": "Duplo fim de linha aberto = topo aberto."
+  },
+  {
+   "cpfl": "IF.IF.C",
+   "bitola": "35",
+   "elektro": "ITAFLBI35",
+   "conferido": false,
+   "nota": "Duplo fim de linha aberto = topo aberto."
+  },
+  {
+   "cpfl": "IF.IF.C",
+   "bitola": "50",
+   "elektro": "ITAFLBI50",
+   "conferido": false,
+   "nota": "Duplo fim de linha aberto = topo aberto."
+  },
+  {
+   "cpfl": "IF.IF.C",
+   "bitola": "70",
+   "elektro": "ITAFLBI70",
+   "conferido": false,
+   "nota": "Duplo fim de linha aberto = topo aberto."
+  },
+  {
+   "cpfl": "IF.IF.C",
+   "bitola": "120",
+   "elektro": "ITAFLBI12",
+   "conferido": false,
+   "nota": "Duplo fim de linha aberto = topo aberto."
+  },
+  {
+   "cpfl": "IF.IF.C",
+   "bitola": "misto",
+   "elektro": "ITAFLBI12",
+   "conferido": false,
+   "nota": "Duplo fim de linha aberto = topo aberto."
+  },
+  {
+   "cpfl": "ITA",
+   "bitola": "35",
+   "elektro": "ITAFLBI35",
+   "conferido": false,
+   "nota": "Topo aberto."
+  },
+  {
+   "cpfl": "ITA",
+   "bitola": "50",
+   "elektro": "ITAFLBI50",
+   "conferido": false,
+   "nota": "Topo aberto."
+  },
+  {
+   "cpfl": "ITA",
+   "bitola": "70",
+   "elektro": "ITAFLBI70",
+   "conferido": false,
+   "nota": "Topo aberto."
+  },
+  {
+   "cpfl": "ITA",
+   "bitola": "120",
+   "elektro": "ITAFLBI12",
+   "conferido": false,
+   "nota": "Topo aberto."
+  },
+  {
+   "cpfl": "ITA",
+   "bitola": "misto",
+   "elektro": "ITAFLBI12",
+   "conferido": false,
+   "nota": "Topo aberto."
+  },
+  {
+   "cpfl": "IF.IF.1",
+   "bitola": "35",
+   "elektro": "FLABIT35",
+   "conferido": false,
+   "nota": "Duplo fim de linha fechado (com conectores)."
+  },
+  {
+   "cpfl": "IF.IF.1",
+   "bitola": "50",
+   "elektro": "FLABIT57",
+   "conferido": false,
+   "nota": "Duplo fim de linha fechado (com conectores)."
+  },
+  {
+   "cpfl": "IF.IF.1",
+   "bitola": "70",
+   "elektro": "FLABIT57",
+   "conferido": false,
+   "nota": "Duplo fim de linha fechado (com conectores)."
+  },
+  {
+   "cpfl": "IF.IF.1",
+   "bitola": "120",
+   "elektro": "FLABIT12",
+   "conferido": false,
+   "nota": "Duplo fim de linha fechado (com conectores)."
+  },
+  {
+   "cpfl": "IF.IF.1",
+   "bitola": "misto",
+   "elektro": "FLABIT5712",
+   "conferido": false,
+   "nota": "Duplo fim de linha fechado (com conectores)."
+  },
+  {
+   "cpfl": "ITF",
+   "bitola": "35",
+   "elektro": "FLABIT35",
+   "conferido": false,
+   "nota": "Topo fechado (com conectores)."
+  },
+  {
+   "cpfl": "ITF",
+   "bitola": "50",
+   "elektro": "FLABIT57",
+   "conferido": false,
+   "nota": "Topo fechado (com conectores)."
+  },
+  {
+   "cpfl": "ITF",
+   "bitola": "70",
+   "elektro": "FLABIT57",
+   "conferido": false,
+   "nota": "Topo fechado (com conectores)."
+  },
+  {
+   "cpfl": "ITF",
+   "bitola": "120",
+   "elektro": "FLABIT12",
+   "conferido": false,
+   "nota": "Topo fechado (com conectores)."
+  },
+  {
+   "cpfl": "ITF",
+   "bitola": "misto",
+   "elektro": "FLABIT5712",
+   "conferido": false,
+   "nota": "Topo fechado (com conectores)."
+  },
+  {
+   "cpfl": "IT.IF",
+   "bitola": "35",
+   "elektro": "STBIT35 + FLBIT35",
+   "conferido": false,
+   "nota": "Tangente + fim de linha."
+  },
+  {
+   "cpfl": "IT.IF",
+   "bitola": "50",
+   "elektro": "STBIT57 + FLBIT57",
+   "conferido": false,
+   "nota": "Tangente + fim de linha."
+  },
+  {
+   "cpfl": "IT.IF",
+   "bitola": "70",
+   "elektro": "STBIT57 + FLBIT57",
+   "conferido": false,
+   "nota": "Tangente + fim de linha."
+  },
+  {
+   "cpfl": "IT.IF",
+   "bitola": "120",
+   "elektro": "STBI12 + FLBIT12",
+   "conferido": false,
+   "nota": "Tangente + fim de linha."
+  },
+  {
+   "cpfl": "IT.IF",
+   "bitola": "misto",
+   "elektro": "STBI12 + FLBIT12",
+   "conferido": false,
+   "nota": "Tangente + fim de linha."
+  },
+  {
+   "cpfl": "IA.IF",
+   "bitola": "35",
+   "elektro": "SDBIT35 + FLBIT35",
+   "conferido": false,
+   "nota": "Ângulo + fim de linha."
+  },
+  {
+   "cpfl": "IA.IF",
+   "bitola": "50",
+   "elektro": "SDBIT57 + FLBIT57",
+   "conferido": false,
+   "nota": "Ângulo + fim de linha."
+  },
+  {
+   "cpfl": "IA.IF",
+   "bitola": "70",
+   "elektro": "SDBIT57 + FLBIT57",
+   "conferido": false,
+   "nota": "Ângulo + fim de linha."
+  },
+  {
+   "cpfl": "IA.IF",
+   "bitola": "120",
+   "elektro": "SDBIT12 + FLBIT12",
+   "conferido": false,
+   "nota": "Ângulo + fim de linha."
+  },
+  {
+   "cpfl": "IA.IF",
+   "bitola": "misto",
+   "elektro": "SDBIT12 + FLBIT12",
+   "conferido": false,
+   "nota": "Ângulo + fim de linha."
+  },
+  {
+   "cpfl": "ITA.IF",
+   "bitola": "35",
+   "elektro": "ITAFLBI35 + FLBIT35",
+   "conferido": false,
+   "nota": "Topo aberto + fim de linha."
+  },
+  {
+   "cpfl": "ITA.ITA",
+   "bitola": "35",
+   "elektro": "2xITAFLBI35",
+   "conferido": false,
+   "nota": "Dois topos abertos."
+  },
+  {
+   "cpfl": "ITF.ITF",
+   "bitola": "35",
+   "elektro": "2xFLABIT35",
+   "conferido": false,
+   "nota": "Dois topos fechados."
+  },
+  {
+   "cpfl": "ITF.ITA",
+   "bitola": "35",
+   "elektro": "FLABIT35 + ITAFLBI35",
+   "conferido": false,
+   "nota": "Topo fechado + topo aberto."
+  },
+  {
+   "cpfl": "ITF.IF.0",
+   "bitola": "35",
+   "elektro": "FLABIT35 + FLBIT35",
+   "conferido": false,
+   "nota": "Topo fechado + fim de linha."
+  },
+  {
+   "cpfl": "ITF.IF.1",
+   "bitola": "35",
+   "elektro": "FLABIT35 + FLBIT35",
+   "conferido": false,
+   "nota": "Topo fechado + fim de linha."
+  },
+  {
+   "cpfl": "ITF.IF.2",
+   "bitola": "35",
+   "elektro": "FLABIT35 + FLBIT35",
+   "conferido": false,
+   "nota": "Topo fechado + fim de linha."
+  },
+  {
+   "cpfl": "ITA.IF",
+   "bitola": "50",
+   "elektro": "ITAFLBI50 + FLBIT57",
+   "conferido": false,
+   "nota": "Topo aberto + fim de linha."
+  },
+  {
+   "cpfl": "ITA.ITA",
+   "bitola": "50",
+   "elektro": "2xITAFLBI50",
+   "conferido": false,
+   "nota": "Dois topos abertos."
+  },
+  {
+   "cpfl": "ITF.ITF",
+   "bitola": "50",
+   "elektro": "2xFLABIT57",
+   "conferido": false,
+   "nota": "Dois topos fechados."
+  },
+  {
+   "cpfl": "ITF.ITA",
+   "bitola": "50",
+   "elektro": "FLABIT57 + ITAFLBI50",
+   "conferido": false,
+   "nota": "Topo fechado + topo aberto."
+  },
+  {
+   "cpfl": "ITF.IF.0",
+   "bitola": "50",
+   "elektro": "FLABIT57 + FLBIT57",
+   "conferido": false,
+   "nota": "Topo fechado + fim de linha."
+  },
+  {
+   "cpfl": "ITF.IF.1",
+   "bitola": "50",
+   "elektro": "FLABIT57 + FLBIT57",
+   "conferido": false,
+   "nota": "Topo fechado + fim de linha."
+  },
+  {
+   "cpfl": "ITF.IF.2",
+   "bitola": "50",
+   "elektro": "FLABIT57 + FLBIT57",
+   "conferido": false,
+   "nota": "Topo fechado + fim de linha."
+  },
+  {
+   "cpfl": "ITA.IF",
+   "bitola": "70",
+   "elektro": "ITAFLBI70 + FLBIT57",
+   "conferido": false,
+   "nota": "Topo aberto + fim de linha."
+  },
+  {
+   "cpfl": "ITA.ITA",
+   "bitola": "70",
+   "elektro": "2xITAFLBI70",
+   "conferido": false,
+   "nota": "Dois topos abertos."
+  },
+  {
+   "cpfl": "ITF.ITF",
+   "bitola": "70",
+   "elektro": "2xFLABIT57",
+   "conferido": false,
+   "nota": "Dois topos fechados."
+  },
+  {
+   "cpfl": "ITF.ITA",
+   "bitola": "70",
+   "elektro": "FLABIT57 + ITAFLBI70",
+   "conferido": false,
+   "nota": "Topo fechado + topo aberto."
+  },
+  {
+   "cpfl": "ITF.IF.0",
+   "bitola": "70",
+   "elektro": "FLABIT57 + FLBIT57",
+   "conferido": false,
+   "nota": "Topo fechado + fim de linha."
+  },
+  {
+   "cpfl": "ITF.IF.1",
+   "bitola": "70",
+   "elektro": "FLABIT57 + FLBIT57",
+   "conferido": false,
+   "nota": "Topo fechado + fim de linha."
+  },
+  {
+   "cpfl": "ITF.IF.2",
+   "bitola": "70",
+   "elektro": "FLABIT57 + FLBIT57",
+   "conferido": false,
+   "nota": "Topo fechado + fim de linha."
+  },
+  {
+   "cpfl": "ITA.IF",
+   "bitola": "120",
+   "elektro": "ITAFLBI12 + FLBIT12",
+   "conferido": false,
+   "nota": "Topo aberto + fim de linha."
+  },
+  {
+   "cpfl": "ITA.ITA",
+   "bitola": "120",
+   "elektro": "2xITAFLBI12",
+   "conferido": false,
+   "nota": "Dois topos abertos."
+  },
+  {
+   "cpfl": "ITF.ITF",
+   "bitola": "120",
+   "elektro": "2xFLABIT12",
+   "conferido": false,
+   "nota": "Dois topos fechados."
+  },
+  {
+   "cpfl": "ITF.ITA",
+   "bitola": "120",
+   "elektro": "FLABIT12 + ITAFLBI12",
+   "conferido": false,
+   "nota": "Topo fechado + topo aberto."
+  },
+  {
+   "cpfl": "ITF.IF.0",
+   "bitola": "120",
+   "elektro": "FLABIT12 + FLBIT12",
+   "conferido": false,
+   "nota": "Topo fechado + fim de linha."
+  },
+  {
+   "cpfl": "ITF.IF.1",
+   "bitola": "120",
+   "elektro": "FLABIT12 + FLBIT12",
+   "conferido": false,
+   "nota": "Topo fechado + fim de linha."
+  },
+  {
+   "cpfl": "ITF.IF.2",
+   "bitola": "120",
+   "elektro": "FLABIT12 + FLBIT12",
+   "conferido": false,
+   "nota": "Topo fechado + fim de linha."
+  },
+  {
+   "cpfl": "ITA.IF",
+   "bitola": "misto",
+   "elektro": "ITAFLBI12 + FLBIT12",
+   "conferido": false,
+   "nota": "Topo aberto + fim de linha."
+  },
+  {
+   "cpfl": "ITA.ITA",
+   "bitola": "misto",
+   "elektro": "2xITAFLBI12",
+   "conferido": false,
+   "nota": "Dois topos abertos."
+  },
+  {
+   "cpfl": "ITF.ITF",
+   "bitola": "misto",
+   "elektro": "2xFLABIT5712",
+   "conferido": false,
+   "nota": "Dois topos fechados."
+  },
+  {
+   "cpfl": "ITF.ITA",
+   "bitola": "misto",
+   "elektro": "FLABIT5712 + ITAFLBI12",
+   "conferido": false,
+   "nota": "Topo fechado + topo aberto."
+  },
+  {
+   "cpfl": "ITF.IF.0",
+   "bitola": "misto",
+   "elektro": "FLABIT5712 + FLBIT12",
+   "conferido": false,
+   "nota": "Topo fechado + fim de linha."
+  },
+  {
+   "cpfl": "ITF.IF.1",
+   "bitola": "misto",
+   "elektro": "FLABIT5712 + FLBIT12",
+   "conferido": false,
+   "nota": "Topo fechado + fim de linha."
+  },
+  {
+   "cpfl": "ITF.IF.2",
+   "bitola": "misto",
+   "elektro": "FLABIT5712 + FLBIT12",
+   "conferido": false,
+   "nota": "Topo fechado + fim de linha."
+  },
+  {
+   "cpfl": "FTS",
+   "bitola": "",
+   "elektro": "CAB",
+   "conferido": false,
+   "nota": "Fly-tap secundário interligado."
+  },
+  {
+   "cpfl": "FTSS",
+   "bitola": "35",
+   "elektro": "SAB35",
+   "conferido": false,
+   "nota": "Fly-tap secundário seccionado."
+  },
+  {
+   "cpfl": "FTSS",
+   "bitola": "50",
+   "elektro": "SAB50",
+   "conferido": false,
+   "nota": "Fly-tap secundário seccionado."
+  },
+  {
+   "cpfl": "FTSS",
+   "bitola": "70",
+   "elektro": "SAB70",
+   "conferido": false,
+   "nota": "Fly-tap secundário seccionado."
+  },
+  {
+   "cpfl": "FTSS",
+   "bitola": "120",
+   "elektro": "SAB12",
+   "conferido": false,
+   "nota": "Fly-tap secundário seccionado."
+  },
+  {
+   "cpfl": "FTSS",
+   "bitola": "misto",
+   "elektro": "SAB12",
+   "conferido": false,
+   "nota": "Fly-tap secundário seccionado."
+  }
+ ]
+}

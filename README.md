@@ -129,12 +129,16 @@ npm run migrar            # aplica
 O `migrar` faz nos cadastros só as mudanças combinadas com o João
 (`server/migracoes.js`), cada uma uma vez. O que já foi aplicado fica no
 cadastro `migracoes` e no registro de operações, então rodar de novo não refaz
-nada e não desfaz o que tiver sido alterado depois. Mudanças desta versão:
+nada e não desfaz o que tiver sido alterado depois. Mudanças até esta versão:
 
 - estrutura secundária D1D1 até 90°: `IA` no lugar de `IF.IF.1` (regra de norma);
 - material **Estribo para Jampe**, na lista (seção Aterramento temporário) e
   em todas as composições de chave, um por chave (editável na composição);
-- areia, cimento e pedra na seção **Concretagem de postes** da lista.
+- areia, cimento e pedra na seção **Concretagem de postes** da lista;
+- listas da Elektro (homologação parte 03): materiais e fichas das estruturas
+  do Proredis, a equivalência de estruturas planilha → Elektro e o código
+  Elektro em cada material do cadastro. Cadastro que já existir no banco fica
+  como está.
 
 Os modelos de documento (memorial e Anexo 1) são atualizados pelo próprio
 sistema ao abrir, sem precisar do `migrar`.

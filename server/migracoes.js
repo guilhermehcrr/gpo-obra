@@ -1,7 +1,8 @@
 /**
  * Mudanças de dados pedidas pelo João (respostas às dúvidas das homologações
- * 01 e 02). Cada migração recebe os cadastros, muda só o que ainda está como
- * no original e devolve quais cadastros mudou. O registro de quais já rodaram
+ * 01 e 02 e as listas da Elektro da parte 03). Cada migração recebe os
+ * cadastros, muda só o que ainda está como no original e devolve quais
+ * cadastros mudou. O registro de quais já rodaram
  * fica no cadastro "migracoes", então rodar de novo não refaz nada, nem volta
  * o que o João tiver alterado depois.
  */
@@ -11,6 +12,8 @@ const ESTRIBO = "Estribo para Jampe";
 const CONCRETAGEM = ["Areia grossa", "Cimento saco 50kg", "Pedra brita nº 1"];
 const igual = (a, b) => String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
 const itens = (cat, k) => (cat[k] && Array.isArray(cat[k].items) ? cat[k].items : null);
+// Cadastro como está em data/ (a carga desta versão).
+const dados = (k) => JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "..", "data", k + ".json"), "utf8"));
 
 const MIGRACOES = [
   {
@@ -68,6 +71,27 @@ const MIGRACOES = [
       let n = 0;
       lm.forEach((x) => { if (CONCRETAGEM.some((m) => igual(m, x.material)) && x.secao === "Rede de distribuição") { x.secao = "Concretagem de postes"; n++; } });
       return n ? [["lista_modelo", n + " materiais de concretagem na seção Concretagem de postes"]] : [];
+    },
+  },
+  {
+    id: "2026-12-elektro-listas",
+    titulo: "Listas da Elektro: materiais, estruturas, equivalência e código Elektro nos materiais",
+    aplicar(cat) {
+      const mud = [];
+      for (const k of ["elektro_materiais", "elektro_estruturas", "elektro_equivalencias"]) {
+        if (itens(cat, k)) continue;
+        cat[k] = dados(k);
+        mud.push([k, cat[k].items.length + " registros" + (k === "elektro_equivalencias" ? " (sugestão para o João conferir)" : " (listas do Proredis enviadas pelo João)")]);
+      }
+      const mats = itens(cat, "materiais");
+      if (mats) {
+        const cod = {};
+        dados("materiais").items.forEach((m) => { if (m.codigoElektro) cod[m.descricao] = m.codigoElektro; });
+        let n = 0;
+        mats.forEach((m) => { if (!m.codigoElektro && cod[m.descricao]) { m.codigoElektro = cod[m.descricao]; n++; } });
+        if (n) mud.push(["materiais", "código Elektro em " + n + " materiais"]);
+      }
+      return mud;
     },
   },
 ];

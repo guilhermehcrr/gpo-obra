@@ -169,7 +169,7 @@ async function api(req, res, url) {
   }
 
   if (rec === "catalogo" && m === "PUT") {
-    const NORMATIVAS = ["composicao", "lista_modelo", "lista_tabelas", "elektro", "anexo1", "cabos_qt", "trafos", "luminarias", "empreendimentos", "estruturas", "tracao", "postes", "estruturas_rc", "cintas_estruturas", "estruturas_sec", "normas", "padroes", "especificacoes", "fornecedores_aprovados", "ged", "ged3738", "cintas", "cabos"];
+    const NORMATIVAS = ["composicao", "lista_modelo", "lista_tabelas", "elektro", "elektro_materiais", "elektro_estruturas", "elektro_equivalencias", "anexo1", "cabos_qt", "trafos", "luminarias", "empreendimentos", "estruturas", "tracao", "postes", "estruturas_rc", "cintas_estruturas", "estruturas_sec", "normas", "padroes", "especificacoes", "fornecedores_aprovados", "ged", "ged3738", "cintas", "cabos"];
     const perm = NORMATIVAS.includes(id) ? "norm.edit" : "cad.edit";
     if (!pode(s, perm)) return json(res, 403, { erro: "Sem permissão." });
     await bd.gravarCatalogo(id, await lerCorpo(req));

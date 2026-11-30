@@ -1,0 +1,6216 @@
+{
+ "origem": "Proredis, padrão Elektro: relação de materiais (RED002, 27/11/2026) e fichas dos componentes (RED021, 24/11/2026), enviadas pelo João na homologação parte 03",
+ "regra": "Materiais de cada componente (estrutura) da Elektro, com a quantidade para poste circular, duplo T e de madeira. A cinta de diâmetro adequado (código CINTA) fica de fora da lista: as cintas saem do cálculo de cintas por diâmetro, como na CPFL.",
+ "revisao": {
+  "versao": "Proredis 24/11/2026",
+  "data": "2026-11-24",
+  "atualizadoEm": null,
+  "atualizadoPor": null
+ },
+ "items": [
+  {
+   "componente": "2CE3",
+   "descricao": "ESTRUTURA PRIMARIA COMPACTA 2CE3",
+   "tipo": "Primária",
+   "classe": "Primaria protegida",
+   "observacao": "CONFORME DIS-NOR 13 29/05/2020",
+   "materiais": [
+    {
+     "codigo": "1000000034",
+     "circular": 0.2,
+     "duploT": 0.2,
+     "madeira": 0.2
+    },
+    {
+     "codigo": "1000000085",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "1000000089",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "1000000092",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "1000000103",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "1000000134",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "1000000146",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "1000000150",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000165",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5210027786",
+     "circular": 10.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5210027799",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5230000670",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5230006370",
+     "circular": 0.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "53015EX",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "53037",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5760006220",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5760009739",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5760012572",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5760016141",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5760016170",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5970004148",
+     "circular": 0.1,
+     "duploT": 0.1,
+     "madeira": 0.1
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 6.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "PROT041",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 04 pto 1 a 20cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT043",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 04 pto 3 a 69cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT044",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 04 pto 4 a 90cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT045",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 04 pto 5 a 105cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT066",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 06 pto 5 a 155cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT13",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim Protegido pto 13 a 175cm do topo ver",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "CE1",
+   "descricao": "ESTRUTURA PRIMARIA COMPACTA CE1",
+   "tipo": "Primária",
+   "classe": "Primaria protegida",
+   "observacao": "CONFORME DIS-NOR 13 29/05/2020",
+   "materiais": [
+    {
+     "codigo": "1000000088",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5210027786",
+     "circular": 2.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    },
+    {
+     "codigo": "5230000670",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 2.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "PROT011",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 01 pto 1 a 20cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT012",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 01 pto 2 a 40cm do topo ver",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "CE1A",
+   "descricao": "ESTRUTURA PRIMARIA COMPACTA CE1A",
+   "tipo": "Primária",
+   "classe": "Primaria protegida",
+   "observacao": "CONFORME DIS-NOR 13 29/05/2020",
+   "materiais": [
+    {
+     "codigo": "1000000067",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000088",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000090",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000122",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000134",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5210027786",
+     "circular": 3.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    },
+    {
+     "codigo": "5210027799",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5230000670",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 3.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "PROT021",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 02 pto 1 a 20cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT022",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 02 pto 2 a 40cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT023",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 02 pto 3 a 72cm do topo ver",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "CE1D",
+   "descricao": "ESTRUTURA PRIMARIA COMPACTA CE1_CIRCUITO DUPLO",
+   "tipo": "Primária",
+   "classe": "Primaria protegida",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000088",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5210027786",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5230000670",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 4.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "PROT011",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 01 pto 1 a 20cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT012",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 01 pto 2 a 40cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT_CE1_D01",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim Protegido pto 01 a 160cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT_CE1_D02",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim Protegido pto 02 a 180cm do topo ver",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "CE2-CE3 CF LP",
+   "descricao": "ESTRUTURA PRIMARIA COMPACTA CE2-CE3 CF",
+   "tipo": "Primária",
+   "classe": "Primaria protegida",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000012",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000034",
+     "circular": 0.4,
+     "duploT": 0.4,
+     "madeira": 0.4
+    },
+    {
+     "codigo": "1000000088",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000092",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000103",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000121",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000145",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "1000000146",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000150",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "3419255",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "50685",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5210004459",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5210027786",
+     "circular": 5.0,
+     "duploT": 5.0,
+     "madeira": 5.0
+    },
+    {
+     "codigo": "5210027799",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5210027813",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5230000670",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5230006370",
+     "circular": 9.0,
+     "duploT": 9.0,
+     "madeira": 9.0
+    },
+    {
+     "codigo": "5230011627",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5290008207",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "53015EX",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "53037",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760006220",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5760009075",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760009739",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760010971",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760012572",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5760016141",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760016170",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5930029673",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5935022040",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5935041007",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5970004148",
+     "circular": 0.2,
+     "duploT": 0.2,
+     "madeira": 0.2
+    },
+    {
+     "codigo": "59992",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 6.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    },
+    {
+     "codigo": "PARAFUSO",
+     "circular": 2.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "PROT008",
+     "tipo": "Parafuso",
+     "espessura": "PRITRIS23PC",
+     "descricao": "Prim Protegido pto 8 a 160cm do topo ver",
+     "qtd": 2
+    },
+    {
+     "codigo": "PROT012",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 01 pto 2 a 40cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT031",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 1 a 20cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT032",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 2 a 69cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT033",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 3 a 90cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT055",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 05 pto 5 a 160cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT14",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim Protegido pto 14 a 205cm do topo ver",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "CE2-CE3 CF",
+   "descricao": "ESTRUTURA PRIMARIA COMPACTA CE2-CE3 CF",
+   "tipo": "Primária",
+   "classe": "Primaria protegida",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000012",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000034",
+     "circular": 0.4,
+     "duploT": 0.4,
+     "madeira": 0.4
+    },
+    {
+     "codigo": "1000000088",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000092",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000103",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000121",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000145",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "1000000146",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000150",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "3419255",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "50685",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5210004459",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5210027786",
+     "circular": 5.0,
+     "duploT": 5.0,
+     "madeira": 5.0
+    },
+    {
+     "codigo": "5210027799",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5210027813",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5230000670",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5230006370",
+     "circular": 9.0,
+     "duploT": 9.0,
+     "madeira": 9.0
+    },
+    {
+     "codigo": "5230011627",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5290008207",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "53015EX",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "53037",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760006220",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5760009075",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760009739",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760010971",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760012572",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5760016141",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760016170",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5930029673",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5935022040",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5935041007",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5970004148",
+     "circular": 0.2,
+     "duploT": 0.2,
+     "madeira": 0.2
+    },
+    {
+     "codigo": "59992",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 6.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    },
+    {
+     "codigo": "PARAFUSO",
+     "circular": 2.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "PROT008",
+     "tipo": "Parafuso",
+     "espessura": "PRITRIS23PC",
+     "descricao": "Prim Protegido pto 8 a 160cm do topo ver",
+     "qtd": 2
+    },
+    {
+     "codigo": "PROT012",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 01 pto 2 a 40cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT031",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 1 a 20cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT032",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 2 a 69cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT033",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 3 a 90cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT055",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 05 pto 5 a 160cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT14",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim Protegido pto 14 a 205cm do topo ver",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "CE2.3",
+   "descricao": "ESTRUTURA PRIMARIA COMPACTA CE2-3",
+   "tipo": "Primária",
+   "classe": "Primaria protegida",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000034",
+     "circular": 0.2,
+     "duploT": 0.2,
+     "madeira": 0.2
+    },
+    {
+     "codigo": "1000000085",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000089",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000092",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000146",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000150",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "50685",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5210027786",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5210027799",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5230000670",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "53015EX",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "53037",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760006220",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760009739",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760012572",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760016141",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760016170",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5935041007",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5970004148",
+     "circular": 0.2,
+     "duploT": 0.2,
+     "madeira": 0.2
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 3.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "PROT031",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 1 a 20cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT032",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 2 a 69cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT033",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 3 a 90cm do topo ver",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "CE2",
+   "descricao": "ESTRUTURA PRIMARIA COMPACTA CE2",
+   "tipo": "Primária",
+   "classe": "Primaria protegida",
+   "observacao": "CONFORME DIS-NOR 13 29/05/2020",
+   "materiais": [
+    {
+     "codigo": "1000000085",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000092",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000103",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000150",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5210027786",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5210027799",
+     "circular": 2.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    },
+    {
+     "codigo": "5230000670",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5230006370",
+     "circular": 0.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760006220",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5760012572",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5760016170",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 3.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "PROT031",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 1 a 20cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT032",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 2 a 69cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT033",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 3 a 90cm do topo ver",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "CE2_CE3",
+   "descricao": "ESTRUTURA PRIMARIA COMPACTA CE2-3",
+   "tipo": "Primária",
+   "classe": "Primaria protegida",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000012",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000034",
+     "circular": 0.2,
+     "duploT": 0.2,
+     "madeira": 0.2
+    },
+    {
+     "codigo": "1000000088",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000092",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000103",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "1000000121",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000145",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "1000000146",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000150",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "3419255",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "50685",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5210004459",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5210027786",
+     "circular": 5.0,
+     "duploT": 5.0,
+     "madeira": 5.0
+    },
+    {
+     "codigo": "5210027799",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5210027813",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5230000670",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5230006370",
+     "circular": 9.0,
+     "duploT": 9.0,
+     "madeira": 9.0
+    },
+    {
+     "codigo": "5230011627",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5290008207",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "53015EX",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "53037",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760006220",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5760009075",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760009739",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760012572",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5760016141",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760016170",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5935022040",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5935041007",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5970004148",
+     "circular": 0.2,
+     "duploT": 0.2,
+     "madeira": 0.2
+    },
+    {
+     "codigo": "59834",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "59992",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 6.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    },
+    {
+     "codigo": "PARAFUSO",
+     "circular": 2.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "PROT008",
+     "tipo": "Parafuso",
+     "espessura": "PRITRIS23PC",
+     "descricao": "Prim Protegido pto 8 a 160cm do topo ver",
+     "qtd": 2
+    },
+    {
+     "codigo": "PROT012",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 01 pto 2 a 40cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT031",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 1 a 20cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT032",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 2 a 69cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT033",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 3 a 90cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT055",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 05 pto 5 a 160cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT14",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim Protegido pto 14 a 205cm do topo ver",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "CE2CE3",
+   "descricao": "ESTRUTURA PRIMARIA COMPACTA CE2.CE3",
+   "tipo": "Primária",
+   "classe": "Primaria protegida",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000034",
+     "circular": 0.2,
+     "duploT": 0.2,
+     "madeira": 0.2
+    },
+    {
+     "codigo": "1000000085",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "1000000089",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000092",
+     "circular": 5.0,
+     "duploT": 5.0,
+     "madeira": 5.0
+    },
+    {
+     "codigo": "1000000146",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000150",
+     "circular": 10.0,
+     "duploT": 10.0,
+     "madeira": 10.0
+    },
+    {
+     "codigo": "50685",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5210027786",
+     "circular": 8.0,
+     "duploT": 8.0,
+     "madeira": 8.0
+    },
+    {
+     "codigo": "5210027799",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5230000670",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "53015EX",
+     "circular": 5.0,
+     "duploT": 5.0,
+     "madeira": 5.0
+    },
+    {
+     "codigo": "53037",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760006220",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760009739",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760012572",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760016141",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760016170",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5935041007",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5970004148",
+     "circular": 0.2,
+     "duploT": 0.2,
+     "madeira": 0.2
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 3.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "PROT031",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 1 a 20cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT032",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 2 a 69cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT033",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 3 a 90cm do topo ver",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "CE2D",
+   "descricao": "ESTRUTURA PRIMARIA COMPACTA CE2_CIRCUITO DUPLO",
+   "tipo": "Primária",
+   "classe": "Primaria protegida",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000085",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "1000000092",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "1000000103",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "1000000150",
+     "circular": 12.0,
+     "duploT": 12.0,
+     "madeira": 12.0
+    },
+    {
+     "codigo": "5210027786",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5210027799",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5230000670",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5230006370",
+     "circular": 0.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5760006220",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5760012572",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5760016170",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 6.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "PROT031",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 1 a 20cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT032",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 2 a 69cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT033",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 3 a 90cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT_CE2_D01",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim Protegido pto D01_Mens. a 200cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT_CE2_D02",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim Protegido pto D02_CE2_4 a 250cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT_CE2_D03",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim Protegido pto D03_CE2_4 a 280cm do topo ver",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "CE2TR",
+   "descricao": "ESTRUTURA PRIMARIA TRAFO MEIO LINHA",
+   "tipo": "Primária",
+   "classe": "Primaria protegida",
+   "observacao": "CONFORME DIS-NOR 13 29/05/2020",
+   "materiais": [
+    {
+     "codigo": "1000000034",
+     "circular": 0.3,
+     "duploT": 0.3,
+     "madeira": 0.3
+    },
+    {
+     "codigo": "1000000066",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000088",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000092",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000103",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000120",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "1000000121",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000144",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "1000000145",
+     "circular": 14.0,
+     "duploT": 14.0,
+     "madeira": 14.0
+    },
+    {
+     "codigo": "1000000150",
+     "circular": 4.5,
+     "duploT": 4.5,
+     "madeira": 4.5
+    },
+    {
+     "codigo": "1000000165",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "3419255",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "50685",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "50697",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5210004433",
+     "circular": 4.0,
+     "duploT": 1.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5210027786",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5210027799",
+     "circular": 2.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    },
+    {
+     "codigo": "5230000670",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5230006370",
+     "circular": 8.0,
+     "duploT": 8.0,
+     "madeira": 8.0
+    },
+    {
+     "codigo": "56367",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5740001373",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760009075",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5935022040",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5970004148",
+     "circular": 0.3,
+     "duploT": 0.3,
+     "madeira": 0.3
+    },
+    {
+     "codigo": "59805",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 6.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "PRI024",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim mono simples pto 4 a 80cm do topo par",
+     "qtd": 1
+    },
+    {
+     "codigo": "PRI035",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim mono composto pto 5 a 100cm do topo par",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT011",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 01 pto 1 a 20cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT012",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 01 pto 2 a 40cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT13",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim Protegido pto 13 a 175cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT14",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim Protegido pto 14 a 205cm do topo ver",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "CE3",
+   "descricao": "ESTRUTURA PRIMARIA COMPACTA CE3",
+   "tipo": "Primária",
+   "classe": "Primaria protegida",
+   "observacao": "CONFORME DIS-NOR 13 29/05/2020",
+   "materiais": [
+    {
+     "codigo": "1000000034",
+     "circular": 0.2,
+     "duploT": 0.2,
+     "madeira": 0.2
+    },
+    {
+     "codigo": "1000000061",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000066",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000085",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000089",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000134",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000144",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "1000000145",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "1000000146",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000165",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "50685",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "50697",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5210004433",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5210027786",
+     "circular": 2.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    },
+    {
+     "codigo": "5210027799",
+     "circular": 3.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    },
+    {
+     "codigo": "5230000670",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5230006370",
+     "circular": 0.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "53015EX",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "53037",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5740001373",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760006220",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5760009739",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760012572",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5760016141",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760016170",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5935041007",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5970004148",
+     "circular": 0.2,
+     "duploT": 0.2,
+     "madeira": 0.2
+    },
+    {
+     "codigo": "ALCA4",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 3.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "PROT031",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 1 a 20cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT032",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 2 a 69cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT033",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 3 a 90cm do topo ver",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "CE3D",
+   "descricao": "ESTRUTURA PRIMARIA COMPACTA CE3_CIRCUITO DUPLO",
+   "tipo": "Primária",
+   "classe": "Primaria protegida",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000034",
+     "circular": 0.4,
+     "duploT": 0.4,
+     "madeira": 0.4
+    },
+    {
+     "codigo": "1000000061",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "1000000066",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "1000000085",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "1000000089",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "1000000134",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "1000000144",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "1000000145",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "1000000146",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "1000000165",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "50685",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "50697",
+     "circular": 8.0,
+     "duploT": 8.0,
+     "madeira": 8.0
+    },
+    {
+     "codigo": "5210004433",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5210027786",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5210027799",
+     "circular": 6.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    },
+    {
+     "codigo": "5230000670",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5230006370",
+     "circular": 0.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "53015EX",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "53037",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5740001373",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5760006220",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5760009739",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5760012572",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5760016141",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5760016170",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5935041007",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5970004148",
+     "circular": 0.4,
+     "duploT": 0.4,
+     "madeira": 0.4
+    },
+    {
+     "codigo": "ALCA4",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 5.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "PROT031",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 1 a 20cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT032",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 2 a 69cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT033",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 3 a 90cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT_CE1_D02",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim Protegido pto 02 a 180cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT_CE2_D01",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim Protegido pto D01_Mens. a 200cm do topo ver",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "CE3DS",
+   "descricao": "ESTRUTURA PRIMARIA COMPACTA CE4CF",
+   "tipo": "Primária",
+   "classe": "Primaria protegida",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000012",
+     "circular": 8.0,
+     "duploT": 8.0,
+     "madeira": 8.0
+    },
+    {
+     "codigo": "1000000034",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000061",
+     "circular": 15.0,
+     "duploT": 15.0,
+     "madeira": 5.0
+    },
+    {
+     "codigo": "1000000066",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000091",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000107",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000121",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000145",
+     "circular": 5.0,
+     "duploT": 5.0,
+     "madeira": 5.0
+    },
+    {
+     "codigo": "50685",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "50697",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "51770",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5210004405",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5210004433",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5210027786",
+     "circular": 7.0,
+     "duploT": 7.0,
+     "madeira": 7.0
+    },
+    {
+     "codigo": "5210027799",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5210027813",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5230000670",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5230006370",
+     "circular": 17.0,
+     "duploT": 17.0,
+     "madeira": 17.0
+    },
+    {
+     "codigo": "5230011627",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5290008207",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "53015EX",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "53037",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "56367",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5740001373",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5750003724",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5760006220",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5760006750",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5760009075",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760009739",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760010971",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5760012572",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5760016141",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760016170",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5935022040",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5970004148",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "59805",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "59992",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "ALCA4",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 7.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    },
+    {
+     "codigo": "PARAFUSO",
+     "circular": 2.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "PROT007",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim Protegido pto 7 a 145cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT007",
+     "tipo": "Parafuso",
+     "espessura": "PRITRIS23PC",
+     "descricao": "Prim Protegido pto 7 a 145cm do topo ver",
+     "qtd": 2
+    },
+    {
+     "codigo": "PROT022",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 02 pto 2 a 40cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT031",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 1 a 20cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT042",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 04 pto 2 a 55cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT_CE1_D01",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim Protegido pto 01 a 160cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT_CE2_D02",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim Protegido pto D02_CE2_4 a 250cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "TEL_CD_01",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Rede Fibra Optica a 290cm do topo ver",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "CE3TR",
+   "descricao": "ESTRUTURA PRIMARIA COMPACTA CE3-TR",
+   "tipo": "Primária",
+   "classe": "Primaria protegida",
+   "observacao": "CONFORME DIS-NOR 13 29/05/2020",
+   "materiais": [
+    {
+     "codigo": "1000000066",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000091",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000120",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "1000000121",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000144",
+     "circular": 4.5,
+     "duploT": 4.5,
+     "madeira": 4.5
+    },
+    {
+     "codigo": "1000000145",
+     "circular": 14.0,
+     "duploT": 14.0,
+     "madeira": 14.0
+    },
+    {
+     "codigo": "1000000165",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "50685",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "50697",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5210004433",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5210027786",
+     "circular": 7.0,
+     "duploT": 5.0,
+     "madeira": 5.0
+    },
+    {
+     "codigo": "5210027799",
+     "circular": 2.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    },
+    {
+     "codigo": "5230000670",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5230006370",
+     "circular": 8.0,
+     "duploT": 14.0,
+     "madeira": 16.0
+    },
+    {
+     "codigo": "53015EX",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "53037",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "56367",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5740001373",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760006220",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5760006750",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5760009075",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760009739",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760012572",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5760016141",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760016170",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5935022040",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "59805",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "ALCA4",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 4.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "PROT055",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 05 pto 5 a 160cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT061",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 06 pto 1 a 20cm do topo par",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT062",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 06 pto 2 a 59cm do topo par",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT064",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 06 pto 4 a 194cm do topo par",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "CE3TRSC",
+   "descricao": "ESTRUTURA PRIMARIA COMPACTA CE3TRSC",
+   "tipo": "Primária",
+   "classe": "Primaria protegida",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000091",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000092",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000120",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "1000000144",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "1000000145",
+     "circular": 14.0,
+     "duploT": 14.0,
+     "madeira": 14.0
+    },
+    {
+     "codigo": "1000000150",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "1000000165",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "3419255",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "50685",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "50697",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5210004433",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5210027786",
+     "circular": 7.0,
+     "duploT": 5.0,
+     "madeira": 5.0
+    },
+    {
+     "codigo": "5210027799",
+     "circular": 2.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    },
+    {
+     "codigo": "5230000670",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5230006370",
+     "circular": 8.0,
+     "duploT": 14.0,
+     "madeira": 16.0
+    },
+    {
+     "codigo": "53015EX",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "53037",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5740001373",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760006220",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5760006750",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5760009075",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760009739",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760012572",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5760016141",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760016170",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5935022040",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "ALCA4",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 4.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "PROT055",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 05 pto 5 a 160cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT061",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 06 pto 1 a 20cm do topo par",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT062",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 06 pto 2 a 59cm do topo par",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT063",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 06 pto 3 a 139cm do topo par",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "CE4",
+   "descricao": "ESTRUTURA PRIMARIA COMPACTA CE4",
+   "tipo": "Primária",
+   "classe": "Primaria protegida",
+   "observacao": "CONFORME DIS-NOR 13 29/05/2020",
+   "materiais": [
+    {
+     "codigo": "1000000034",
+     "circular": 0.2,
+     "duploT": 0.2,
+     "madeira": 0.2
+    },
+    {
+     "codigo": "1000000085",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000092",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000103",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000150",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "1000000165",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5210004433",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5210027786",
+     "circular": 1.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    },
+    {
+     "codigo": "5210027799",
+     "circular": 2.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    },
+    {
+     "codigo": "5230000670",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5230006370",
+     "circular": 0.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "53015EX",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "53037",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5760006220",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5760009739",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5760012572",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5760016141",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5760016170",
+     "circular": 7.0,
+     "duploT": 7.0,
+     "madeira": 7.0
+    },
+    {
+     "codigo": "5935010379",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5935041390",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5970004148",
+     "circular": 0.2,
+     "duploT": 0.2,
+     "madeira": 0.2
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 3.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "PROT031",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 1 a 20cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT032",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 2 a 69cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT033",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 3 a 90cm do topo ver",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "CE4CFSH",
+   "descricao": "ESTRUTURA PRIMARIA COMPACTA CE4CF",
+   "tipo": "Primária",
+   "classe": "Primaria protegida",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000034",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000066",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000091",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "1000000107",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000121",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000145",
+     "circular": 14.0,
+     "duploT": 14.0,
+     "madeira": 14.0
+    },
+    {
+     "codigo": "1000000165",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "50685",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "50697",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5210004433",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5210027786",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5210027799",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5230000670",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5230006370",
+     "circular": 12.0,
+     "duploT": 12.0,
+     "madeira": 12.0
+    },
+    {
+     "codigo": "5230011627",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "53015EX",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "53037",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "56367",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5760006220",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5760006750",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5760009075",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760009739",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5760012572",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5760016141",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5760016170",
+     "circular": 8.0,
+     "duploT": 8.0,
+     "madeira": 8.0
+    },
+    {
+     "codigo": "5935022040",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5970004148",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "59805",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "ALCA4",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 4.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    },
+    {
+     "codigo": "PARAFUSO",
+     "circular": 2.0,
+     "duploT": 0.0,
+     "madeira": 1.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "PROT004",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim Protegido pto 4 a 90cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT005",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim Protegido pto 5 a 105cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT061",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 06 pto 1 a 20cm do topo par",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT061",
+     "tipo": "Parafuso",
+     "espessura": "POBF01",
+     "descricao": "Prim protegido 06 pto 1 a 20cm do topo par 2",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT062",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 06 pto 2 a 59cm do topo par",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "CE4D",
+   "descricao": "ESTRUTURA PRIMARIA COMPACTA CE4_CIRCUITO DUPLO",
+   "tipo": "Primária",
+   "classe": "Primaria protegida",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000034",
+     "circular": 0.5,
+     "duploT": 0.5,
+     "madeira": 0.5
+    },
+    {
+     "codigo": "1000000085",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "1000000092",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "1000000103",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "1000000150",
+     "circular": 12.0,
+     "duploT": 12.0,
+     "madeira": 12.0
+    },
+    {
+     "codigo": "1000000165",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5210004433",
+     "circular": 12.0,
+     "duploT": 12.0,
+     "madeira": 12.0
+    },
+    {
+     "codigo": "5210027786",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5210027799",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5230000670",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5230006370",
+     "circular": 0.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "53015EX",
+     "circular": 12.0,
+     "duploT": 12.0,
+     "madeira": 12.0
+    },
+    {
+     "codigo": "53037",
+     "circular": 12.0,
+     "duploT": 12.0,
+     "madeira": 12.0
+    },
+    {
+     "codigo": "5760006220",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5760009739",
+     "circular": 12.0,
+     "duploT": 12.0,
+     "madeira": 12.0
+    },
+    {
+     "codigo": "5760012572",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5760016141",
+     "circular": 12.0,
+     "duploT": 12.0,
+     "madeira": 12.0
+    },
+    {
+     "codigo": "5760016170",
+     "circular": 14.0,
+     "duploT": 14.0,
+     "madeira": 14.0
+    },
+    {
+     "codigo": "5935010379",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5935041390",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5970004148",
+     "circular": 0.5,
+     "duploT": 0.5,
+     "madeira": 0.5
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 6.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "PROT031",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 1 a 20cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT032",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 2 a 69cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT033",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 03 pto 3 a 90cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT_CE2_D01",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim Protegido pto D01_Mens. a 200cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT_CE2_D02",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim Protegido pto D02_CE2_4 a 250cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT_CE2_D03",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim Protegido pto D03_CE2_4 a 280cm do topo ver",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "CEJ1",
+   "descricao": "ESTRUTURA PRIMARIA COMPACTA CEJ1",
+   "tipo": "Primária",
+   "classe": "Primaria protegida",
+   "observacao": "CONFORME DIS-NOR 13 29/05/2020",
+   "materiais": [
+    {
+     "codigo": "1000000090",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000122",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000139",
+     "circular": 3.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5230000670",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5230006370",
+     "circular": 1.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "59830",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 2.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "PROT011",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 01 pto 1 a 20cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT042",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 04 pto 2 a 55cm do topo ver",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "CEJ2",
+   "descricao": "ESTRUTURA PRIMARIA COMPACTA CEJ2",
+   "tipo": "Primária",
+   "classe": "Primaria protegida",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000092",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000103",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000150",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5230000670",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "59830",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 4.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "PROT005",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim Protegido pto 5 a 105cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT007",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim Protegido pto 7 a 145cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT011",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 01 pto 1 a 20cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT042",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 04 pto 2 a 55cm do topo ver",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "FTP",
+   "descricao": "FLY TAP PRIMÁRIO 70 MM 15KV",
+   "tipo": "Primária",
+   "classe": "Primaria protegida",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000025",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "1000000034",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000095",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "1000000122",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "1000000133",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "50685",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5935041390",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5970004148",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    }
+   ],
+   "fixacoes": []
+  },
+  {
+   "componente": "N3CE3",
+   "descricao": "ESTRUTURA PRIMARIA TRANSIÇÃO NUA/COMPACTA",
+   "tipo": "Primária",
+   "classe": "Primaria protegida",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000061",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000066",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000089",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000103",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000144",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000145",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "1000000150",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "1000000154",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "1000000165",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "50685",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "50697",
+     "circular": 5.0,
+     "duploT": 5.0,
+     "madeira": 5.0
+    },
+    {
+     "codigo": "5210004433",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5210027786",
+     "circular": 8.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5210027813",
+     "circular": 2.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    },
+    {
+     "codigo": "5230006370",
+     "circular": 10.0,
+     "duploT": 10.0,
+     "madeira": 10.0
+    },
+    {
+     "codigo": "5230011627",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5290008207",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "53015EX",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "53037",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "57346",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5740001373",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760006220",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5760006326",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760006750",
+     "circular": 5.0,
+     "duploT": 5.0,
+     "madeira": 5.0
+    },
+    {
+     "codigo": "5760009075",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760009739",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5760012572",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5760016141",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5760016170",
+     "circular": 7.0,
+     "duploT": 7.0,
+     "madeira": 7.0
+    },
+    {
+     "codigo": "5935022040",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5935041007",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "59991",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "ALCA4",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 5.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    },
+    {
+     "codigo": "PARAFUSO",
+     "circular": 2.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "ISOL061",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim isolado 06 pto 1 a 210cm do topo par",
+     "qtd": 1
+    },
+    {
+     "codigo": "PRI_N015",
+     "tipo": "Parafuso",
+     "espessura": "PRITRIS3PC",
+     "descricao": "Prim trif normal composto pto 5 a 80cm do topo par",
+     "qtd": 2
+    },
+    {
+     "codigo": "PROT003",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim Protegido pto 3 a 70cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT045",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 04 pto 5 a 105cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT055",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 05 pto 5 a 160cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT061",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 06 pto 1 a 20cm do topo par",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "N3CE3SUI",
+   "descricao": "ESTRUTURA PRIMARIA TRANSIÇÃO NUA/COMPACTA",
+   "tipo": "Primária",
+   "classe": "Primaria protegida",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000012",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "1000000103",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "1000000145",
+     "circular": 9.0,
+     "duploT": 9.0,
+     "madeira": 9.0
+    },
+    {
+     "codigo": "1000000150",
+     "circular": 4.5,
+     "duploT": 4.5,
+     "madeira": 4.5
+    },
+    {
+     "codigo": "1000000165",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "50685",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "50697",
+     "circular": 5.0,
+     "duploT": 5.0,
+     "madeira": 5.0
+    },
+    {
+     "codigo": "5210004433",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5210027786",
+     "circular": 8.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5210027813",
+     "circular": 2.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    },
+    {
+     "codigo": "5230006370",
+     "circular": 25.0,
+     "duploT": 25.0,
+     "madeira": 25.0
+    },
+    {
+     "codigo": "5230011627",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5290008207",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "53015EX",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "53037",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5740001373",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760006220",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5760006326",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760009075",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5760009739",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5760010971",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5760012572",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5760016141",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5760016170",
+     "circular": 7.0,
+     "duploT": 7.0,
+     "madeira": 7.0
+    },
+    {
+     "codigo": "5930029673",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5935022040",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "5935041007",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "59834",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "59992",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "ALCA4",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 5.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    },
+    {
+     "codigo": "PARAFUSO",
+     "circular": 4.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "PRI_N014",
+     "tipo": "Parafuso",
+     "espessura": "PRITRIS4PC",
+     "descricao": "Prim trif normal composto pto 4 a 54cm do topo par",
+     "qtd": 2
+    },
+    {
+     "codigo": "PROT007",
+     "tipo": "Parafuso",
+     "espessura": "PRITRIS4PC",
+     "descricao": "Prim Protegido pto 7 a 145cm do topo ver",
+     "qtd": 2
+    },
+    {
+     "codigo": "PROT041",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 04 pto 1 a 20cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT042",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 04 pto 2 a 55cm do topo ver",
+     "qtd": 1
+    },
+    {
+     "codigo": "PROT044",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 04 pto 4 a 90cm do topo ver",
+     "qtd": 2
+    },
+    {
+     "codigo": "PROT066",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Prim protegido 06 pto 5 a 155cm do topo ver",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "CAB",
+   "descricao": "ESTRUTURA SECUNDARIA ISOLADA FTS INTERLIGADO",
+   "tipo": "Secundária",
+   "classe": "Secundaria Isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000034",
+     "circular": 0.1,
+     "duploT": 0.1,
+     "madeira": 0.1
+    },
+    {
+     "codigo": "1000000095",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "100154",
+     "circular": 8.0,
+     "duploT": 8.0,
+     "madeira": 8.0
+    },
+    {
+     "codigo": "5970004148",
+     "circular": 0.1,
+     "duploT": 0.1,
+     "madeira": 0.1
+    }
+   ],
+   "fixacoes": []
+  },
+  {
+   "componente": "FLABIDT12",
+   "descricao": "ESTRUTURA SECUNDARIA ISOLADA ANGULO (30<a>60)",
+   "tipo": "Secundária",
+   "classe": "Secundaria Isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000095",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5755001486",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5780001916",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "58981",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "59753",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 2.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "SECISO1",
+     "tipo": "Cinta",
+     "espessura": "PROT001",
+     "descricao": "Secund Isolado pto 1 a 730cm do solo par",
+     "qtd": 1
+    },
+    {
+     "codigo": "SECISO2",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund isolado pto 2 a 710cm do solo ver",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "FLABIDT35",
+   "descricao": "ESTRUTURA SECUNDARIA ISOLADA ANGULO (30<a>60)",
+   "tipo": "Secundária",
+   "classe": "Secundaria Isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000095",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5755001486",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5780001916",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "58981",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "59751",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 2.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "SECISO1",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund Isolado pto 1 a 730cm do solo par",
+     "qtd": 1
+    },
+    {
+     "codigo": "SECISO2",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund isolado pto 2 a 710cm do solo ver",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "FLABIDT57",
+   "descricao": "ESTRUTURA SECUNDARIA ISOLADA ANGULO (30<a>60)",
+   "tipo": "Secundária",
+   "classe": "Secundaria Isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000095",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5755001486",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5780001916",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "58981",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "59752",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 2.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "SECISO1",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund Isolado pto 1 a 730cm do solo par",
+     "qtd": 1
+    },
+    {
+     "codigo": "SECISO2",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund isolado pto 2 a 710cm do solo ver",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "FLABIDT5712",
+   "descricao": "ESTRUTURA SECUNDARIA ISOLADA ANGULO (30<a>60)",
+   "tipo": "Secundária",
+   "classe": "Secundaria Isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000095",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5755001486",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5780001916",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "58981",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "59752",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "59753",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 2.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "SECISO1",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund Isolado pto 1 a 730cm do solo par",
+     "qtd": 1
+    },
+    {
+     "codigo": "SECISO2",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund isolado pto 2 a 710cm do solo ver",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "FLABIT12",
+   "descricao": "ESTRUTURA SECUNDARIA ISOLADA ANGULO (30<a>60)",
+   "tipo": "Secundária",
+   "classe": "Secundaria Isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000095",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "100154",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5755001486",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5780001916",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "59753",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 1.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "SECISO1",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund Isolado pto 1 a 730cm do solo par",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "FLABIT35",
+   "descricao": "ESTRUTURA SECUNDARIA ISOLADA ANGULO (30<a>60)",
+   "tipo": "Secundária",
+   "classe": "Secundaria Isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000095",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "100154",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5755001486",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5780001916",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "59751",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 1.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "SECISO1",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund Isolado pto 1 a 730cm do solo par",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "FLABIT57",
+   "descricao": "ESTRUTURA SECUNDARIA ISOLADA ANGULO (30<a>60)",
+   "tipo": "Secundária",
+   "classe": "Secundaria Isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000095",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "100154",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5755001486",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5780001916",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "59753",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 1.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "SECISO1",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund Isolado pto 1 a 730cm do solo par",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "FLABIT5712",
+   "descricao": "ESTRUTURA SECUNDARIA ISOLADA ANGULO (30<a>60)",
+   "tipo": "Secundária",
+   "classe": "Secundaria Isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000095",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "100154",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5755001486",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5780001916",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "59752",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "59753",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 1.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "SECISO1",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund Isolado pto 1 a 730cm do solo par",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "FLBIT12",
+   "descricao": "ESTRUTURA SECUNDARIA ISOLADA FIM DE LINHA",
+   "tipo": "Secundária",
+   "classe": "Secundaria Isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000095",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5755001486",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5780001916",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "59753",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 1.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "SECISO1",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund Isolado pto 1 a 730cm do solo par",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "FLBIT35",
+   "descricao": "ESTRUTURA SECUNDARIA ISOLADA FIM DE LINHA",
+   "tipo": "Secundária",
+   "classe": "Secundaria Isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000095",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5755001486",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5780001916",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "59751",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 1.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "SECISO1",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund Isolado pto 1 a 730cm do solo par",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "FLBIT57",
+   "descricao": "ESTRUTURA SECUNDARIA ISOLADA FIM DE LINHA",
+   "tipo": "Secundária",
+   "classe": "Secundaria Isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000095",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5755001486",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5780001916",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "59752",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 1.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "SECISO1",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund Isolado pto 1 a 730cm do solo par",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "ITAFLBI12",
+   "descricao": "ESTRUTURA SECUNDARIA TOPO ABERTO 120MM²",
+   "tipo": "Secundária",
+   "classe": "Secundaria Isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000095",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "52060",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "52061",
+     "circular": 8.0,
+     "duploT": 8.0,
+     "madeira": 8.0
+    },
+    {
+     "codigo": "52062",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "52063",
+     "circular": 8.0,
+     "duploT": 8.0,
+     "madeira": 8.0
+    },
+    {
+     "codigo": "52064",
+     "circular": 16.0,
+     "duploT": 16.0,
+     "madeira": 16.0
+    },
+    {
+     "codigo": "52065",
+     "circular": 8.0,
+     "duploT": 8.0,
+     "madeira": 8.0
+    },
+    {
+     "codigo": "5755001486",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5780001916",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "59753",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 1.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "SECISO1",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund Isolado pto 1 a 730cm do solo par",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "ITAFLBI35",
+   "descricao": "ESTRUTURA SECUNDARIA TOPO ABERTO 35MM²",
+   "tipo": "Secundária",
+   "classe": "Secundaria Isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000095",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "52058",
+     "circular": 8.0,
+     "duploT": 8.0,
+     "madeira": 8.0
+    },
+    {
+     "codigo": "52061",
+     "circular": 8.0,
+     "duploT": 8.0,
+     "madeira": 8.0
+    },
+    {
+     "codigo": "52063",
+     "circular": 8.0,
+     "duploT": 8.0,
+     "madeira": 8.0
+    },
+    {
+     "codigo": "52064",
+     "circular": 16.0,
+     "duploT": 16.0,
+     "madeira": 16.0
+    },
+    {
+     "codigo": "52065",
+     "circular": 8.0,
+     "duploT": 8.0,
+     "madeira": 8.0
+    },
+    {
+     "codigo": "5755001486",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5780001916",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "59751",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 1.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "SECISO1",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund Isolado pto 1 a 730cm do solo par",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "ITAFLBI50",
+   "descricao": "ESTRUTURA SECUNDARIA TOPO ABERTO 70MM²",
+   "tipo": "Secundária",
+   "classe": "Secundaria Isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000095",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "52059",
+     "circular": 8.0,
+     "duploT": 8.0,
+     "madeira": 8.0
+    },
+    {
+     "codigo": "52061",
+     "circular": 8.0,
+     "duploT": 8.0,
+     "madeira": 8.0
+    },
+    {
+     "codigo": "52063",
+     "circular": 8.0,
+     "duploT": 8.0,
+     "madeira": 8.0
+    },
+    {
+     "codigo": "52064",
+     "circular": 16.0,
+     "duploT": 16.0,
+     "madeira": 16.0
+    },
+    {
+     "codigo": "52065",
+     "circular": 8.0,
+     "duploT": 8.0,
+     "madeira": 8.0
+    },
+    {
+     "codigo": "5755001486",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5780001916",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "59752",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 1.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "SECISO1",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund Isolado pto 1 a 730cm do solo par",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "ITAFLBI70",
+   "descricao": "ESTRUTURA SECUNDARIA TOPO ABERTO 70MM²",
+   "tipo": "Secundária",
+   "classe": "Secundaria Isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000095",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "52059",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "52060",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "52061",
+     "circular": 8.0,
+     "duploT": 8.0,
+     "madeira": 8.0
+    },
+    {
+     "codigo": "52063",
+     "circular": 8.0,
+     "duploT": 8.0,
+     "madeira": 8.0
+    },
+    {
+     "codigo": "52064",
+     "circular": 16.0,
+     "duploT": 16.0,
+     "madeira": 16.0
+    },
+    {
+     "codigo": "52065",
+     "circular": 8.0,
+     "duploT": 8.0,
+     "madeira": 8.0
+    },
+    {
+     "codigo": "5755001486",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5780001916",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "59752",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 1.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "SECISO1",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund Isolado pto 1 a 730cm do solo par",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "LCM_1",
+   "descricao": "ESTRUTURA SECUNDARIA 06 RAMAIS",
+   "tipo": "Secundária",
+   "classe": "Secundaria isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "5755001486",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5780001916",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "58981",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 1.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "SEC011",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund 01 pto 1 a 730cm do solo ver",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "LCM_2",
+   "descricao": "ESTRUTURA SECUNDARIA 12 RAMAIS",
+   "tipo": "Secundária",
+   "classe": "Secundaria isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "5755001486",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5780001916",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "58981",
+     "circular": 8.0,
+     "duploT": 8.0,
+     "madeira": 8.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 1.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "SECISO1",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund Isolado pto 1 a 730cm do solo par",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "SAB12",
+   "descricao": "ESTRUTURA SECUNDARIA ISOLADA FTS SECCIONADO",
+   "tipo": "Secundária",
+   "classe": "Secundaria Isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000034",
+     "circular": 0.5,
+     "duploT": 0.5,
+     "madeira": 0.5
+    },
+    {
+     "codigo": "1000000095",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "100154",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "50465",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5970004148",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    }
+   ],
+   "fixacoes": []
+  },
+  {
+   "componente": "SAB35",
+   "descricao": "ESTRUTURA SECUNDARIA ISOLADA FTS SECCIONADO",
+   "tipo": "Secundária",
+   "classe": "Secundaria Isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000034",
+     "circular": 0.5,
+     "duploT": 0.5,
+     "madeira": 0.5
+    },
+    {
+     "codigo": "1000000095",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "100154",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "50463",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5970004148",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    }
+   ],
+   "fixacoes": []
+  },
+  {
+   "componente": "SAB50",
+   "descricao": "ESTRUTURA SECUNDARIA ISOLADA FTS SECCIONADO",
+   "tipo": "Secundária",
+   "classe": "Secundaria Isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000034",
+     "circular": 0.5,
+     "duploT": 0.5,
+     "madeira": 0.5
+    },
+    {
+     "codigo": "1000000095",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "100154",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "50462",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5970004148",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    }
+   ],
+   "fixacoes": []
+  },
+  {
+   "componente": "SAB70",
+   "descricao": "ESTRUTURA SECUNDARIA ISOLADA FTS SECCIONADO",
+   "tipo": "Secundária",
+   "classe": "Secundaria Isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000034",
+     "circular": 0.5,
+     "duploT": 0.5,
+     "madeira": 0.5
+    },
+    {
+     "codigo": "1000000095",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "100154",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "50464",
+     "circular": 6.0,
+     "duploT": 6.0,
+     "madeira": 6.0
+    },
+    {
+     "codigo": "5970004148",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    }
+   ],
+   "fixacoes": []
+  },
+  {
+   "componente": "SDANI12",
+   "descricao": "ESTRUTURA SECUNDARIA TOPO ABERTO 120MM²",
+   "tipo": "Secundária",
+   "classe": "Secundaria Isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000095",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "100154",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5755001486",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5780001916",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "59753",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 1.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "SECISO1",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund Isolado pto 1 a 730cm do solo par",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "SDANI35",
+   "descricao": "ESTRUTURA SECUNDARIA TOPO ABERTO 35-70MM²",
+   "tipo": "Secundária",
+   "classe": "Secundaria Isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000095",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "100154",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5755001486",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5780001916",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "59751",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 1.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "SECISO1",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund Isolado pto 1 a 730cm do solo par",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "SDANI57",
+   "descricao": "ESTRUTURA SECUNDARIA TOPO ABERTO 50-70MM²",
+   "tipo": "Secundária",
+   "classe": "Secundaria Isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000095",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "100154",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5755001486",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5780001916",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "59752",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 1.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "SECISO1",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund Isolado pto 1 a 730cm do solo par",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "SDANI5712",
+   "descricao": "ESTRUTURA SECUNDARIA TOPO ABERTO 50-70MM²",
+   "tipo": "Secundária",
+   "classe": "Secundaria Isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000095",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "100154",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5755001486",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5780001916",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "59752",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "59753",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 1.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "SECISO1",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund Isolado pto 1 a 730cm do solo par",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "SDBIT12",
+   "descricao": "ESTRUTURA SECUNDARIA ISOLADA ANGULO (30<a>60)",
+   "tipo": "Secundária",
+   "classe": "Secundaria Isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000034",
+     "circular": 0.1,
+     "duploT": 0.1,
+     "madeira": 0.1
+    },
+    {
+     "codigo": "1000000095",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "100154",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5755001486",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5780001916",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5970004148",
+     "circular": 0.1,
+     "duploT": 0.1,
+     "madeira": 0.1
+    },
+    {
+     "codigo": "59753",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 2.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    },
+    {
+     "codigo": "LACO70",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "SECISO1",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund Isolado pto 1 a 730cm do solo par",
+     "qtd": 1
+    },
+    {
+     "codigo": "SECISO2",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund isolado pto 2 a 710cm do solo ver",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "SDBIT35",
+   "descricao": "ESTRUTURA SECUNDARIA ISOLADA ANGULO (30<a>60)",
+   "tipo": "Secundária",
+   "classe": "Secundaria Isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000034",
+     "circular": 0.1,
+     "duploT": 0.1,
+     "madeira": 0.1
+    },
+    {
+     "codigo": "1000000095",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "100154",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5755001486",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5780001916",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5970004148",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "59751",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 2.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    },
+    {
+     "codigo": "LACO35",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "SECISO1",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund Isolado pto 1 a 730cm do solo par",
+     "qtd": 1
+    },
+    {
+     "codigo": "SECISO2",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund isolado pto 2 a 710cm do solo ver",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "SDBIT57",
+   "descricao": "ESTRUTURA SECUNDARIA ISOLADA ANGULO (30<a>60)",
+   "tipo": "Secundária",
+   "classe": "Secundaria Isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000034",
+     "circular": 0.1,
+     "duploT": 0.1,
+     "madeira": 0.1
+    },
+    {
+     "codigo": "1000000095",
+     "circular": 3.0,
+     "duploT": 3.0,
+     "madeira": 3.0
+    },
+    {
+     "codigo": "100154",
+     "circular": 4.0,
+     "duploT": 4.0,
+     "madeira": 4.0
+    },
+    {
+     "codigo": "5755001486",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5780001916",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5970004148",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "59752",
+     "circular": 0.1,
+     "duploT": 0.1,
+     "madeira": 0.1
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 2.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    },
+    {
+     "codigo": "LACO50",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "SECISO1",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund Isolado pto 1 a 730cm do solo par",
+     "qtd": 1
+    },
+    {
+     "codigo": "SECISO2",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund isolado pto 2 a 710cm do solo ver",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "STBI12",
+   "descricao": "ESTRUTURA SECUNDARIA TANGENTE STBI",
+   "tipo": "Secundária",
+   "classe": "Secundaria isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000095",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5755001486",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5780001916",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 1.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    },
+    {
+     "codigo": "LACO70",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "SECTAN001",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund tangente 00 pto 1 a 730cm do solo ver",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "STBIT35",
+   "descricao": "ESTRUTURA SECUNDARIA TANGENTE STBI",
+   "tipo": "Secundária",
+   "classe": "Secundaria isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000095",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5755001486",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5780001916",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 1.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    },
+    {
+     "codigo": "LACO35",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "LACOROLD1",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "SECTAN001",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund tangente 00 pto 1 a 730cm do solo ver",
+     "qtd": 1
+    }
+   ]
+  },
+  {
+   "componente": "STBIT57",
+   "descricao": "ESTRUTURA SECUNDARIA TANGENTE STBI",
+   "tipo": "Secundária",
+   "classe": "Secundaria isolada",
+   "observacao": "",
+   "materiais": [
+    {
+     "codigo": "1000000095",
+     "circular": 2.0,
+     "duploT": 2.0,
+     "madeira": 2.0
+    },
+    {
+     "codigo": "5755001486",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "5780001916",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "CINTA",
+     "circular": 1.0,
+     "duploT": 0.0,
+     "madeira": 0.0
+    },
+    {
+     "codigo": "LACO50",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    },
+    {
+     "codigo": "LACOROLD1",
+     "circular": 1.0,
+     "duploT": 1.0,
+     "madeira": 1.0
+    }
+   ],
+   "fixacoes": [
+    {
+     "codigo": "SECTAN001",
+     "tipo": "Cinta",
+     "espessura": "POSTE",
+     "descricao": "Secund tangente 00 pto 1 a 730cm do solo ver",
+     "qtd": 1
+    }
+   ]
+  }
+ ]
+}
