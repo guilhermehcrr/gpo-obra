@@ -1,114 +1,161 @@
 /**
  * Mudanças de dados pedidas pelo João (respostas às dúvidas das homologações
- * 01 e 02 e as listas da Elektro da parte 03). Cada migração recebe os
- * cadastros, muda só o que ainda está como no original e devolve quais
- * cadastros mudou. O registro de quais já rodaram
- * fica no cadastro "migracoes", então rodar de novo não refaz nada, nem volta
- * o que o João tiver alterado depois.
+ * 01 e 02 e as listas da Elektro da parte 03). Cada migração muda só o que
+ * ainda está como no original e devolve o que mudou. O registro de quais já
+ * rodaram fica no cadastro "migracoes", então rodar de novo não refaz nada,
+ * nem volta o que o João tiver alterado depois.
+ *
+ * Tabelas com vigência: nenhuma migração mexe na versão que já vale. Quando
+ * uma tabela muda, a migração publica uma versão nova (vigente a partir de
+ * hoje), feita sobre a mais recente. Obra concluída antes continua com a
+ * versão da época.
  */
 "use strict";
+const fs = require("fs");
+const path = require("path");
 
 const ESTRIBO = "Estribo para Jampe";
 const CONCRETAGEM = ["Areia grossa", "Cimento saco 50kg", "Pedra brita nº 1"];
 const igual = (a, b) => String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
-const itens = (cat, k) => (cat[k] && Array.isArray(cat[k].items) ? cat[k].items : null);
 // Cadastro como está em data/ (a carga desta versão).
-const dados = (k) => JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "..", "data", k + ".json"), "utf8"));
+const dados = (k) => JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", k + ".json"), "utf8"));
+
+/* ---------- versões (mesma regra do sistema: public/assets/app.js) ---------- */
+const META_CAT = ["revisao", "versoes", "origem", "aba", "nota", "referencia", "colunas", "regra", "atualizadoEm", "vigenteDesde", "publicadoEm"];
+function versaoMaisNova(c) {
+  if (!c || !c.versoes || !c.versoes.length) return c;
+  const v = c.versoes.reduce((a, x) => (!a || x.vigenteDesde > a.vigenteDesde || (x.vigenteDesde === a.vigenteDesde && (x.publicadoEm || "") > (a.publicadoEm || "")) ? x : a), null);
+  return Object.assign({}, c, v.corpo, { revisao: v.revisao || c.revisao, vigenteDesde: v.vigenteDesde });
+}
+function corpoDados(c) {
+  const o = {};
+  Object.keys(c || {}).forEach((f) => { if (META_CAT.indexOf(f) < 0) o[f] = c[f]; });
+  return JSON.parse(JSON.stringify(o));
+}
+
+/* ---------- as mudanças, sobre os dados de uma versão ---------- */
+function iaD1D1(t) {
+  if (!t || !Array.isArray(t.estruturas)) return [];
+  let n = 0;
+  t.estruturas.forEach((e) => {
+    if (!e.alteracao && e.t1 === "D1" && e.t2 === "D1" && !e.t3 && String(e.deflexao) === "90" && e.estrutura === "IF.IF.1") { e.estrutura = "IA"; n++; }
+  });
+  return n ? [["estruturas_sec", n + " linha(s) D1D1 até 90°: IF.IF.1 → IA"]] : [];
+}
+function estribo(mt, lm, cp) {
+  const mud = [];
+  if (mt && Array.isArray(mt.items) && !mt.items.some((m) => igual(m.descricao, ESTRIBO))) {
+    mt.items.push({ codigo: "", descricao: ESTRIBO, grupo: "DIVERSOS", unidade: "pç", fabricante: "", fornecedor: "", ged: "", precoUnitario: null });
+    mud.push(["materiais", "incluído " + ESTRIBO]);
+  }
+  if (lm && Array.isArray(lm.items) && !lm.items.some((x) => igual(x.material, ESTRIBO))) {
+    const ordem = lm.items.reduce((m, x) => Math.max(m, Number(x.ordem) || 0), 0) + 1;
+    lm.items.push({ ordem, material: ESTRIBO, secao: "Aterramento temporário", composicao: true, arred: true, extras: [] });
+    mud.push(["lista_modelo", ESTRIBO + " na seção Aterramento temporário"]);
+  }
+  if (cp && Array.isArray(cp.items)) {
+    let n = 0;
+    cp.items.forEach((c) => {
+      const ms = c.materiais || [];
+      // Um estribo por chave (3 numa chave trifásica, 6 em duas), em todos os modelos de chave.
+      const chaves = ms.filter((m) => /^Chave (fus[ií]vel|seccionadora)/i.test(m.material)).reduce((s, m) => s + (Number(m.qtd) || 0), 0);
+      if (!chaves || ms.some((m) => igual(m.material, ESTRIBO))) return;
+      ms.push({ material: ESTRIBO, qtd: chaves }); c.materiais = ms; n++;
+    });
+    if (n) mud.push(["composicao", ESTRIBO + " em " + n + " composições de chave"]);
+  }
+  return mud;
+}
+function concretagem(lm) {
+  if (!lm || !Array.isArray(lm.items)) return [];
+  let n = 0;
+  lm.items.forEach((x) => { if (CONCRETAGEM.some((m) => igual(m, x.material)) && x.secao === "Rede de distribuição") { x.secao = "Concretagem de postes"; n++; } });
+  return n ? [["lista_modelo", n + " materiais de concretagem na seção Concretagem de postes"]] : [];
+}
+function codigoElektro(mt) {
+  if (!mt || !Array.isArray(mt.items)) return [];
+  const cod = {};
+  dados("materiais").items.forEach((m) => { if (m.codigoElektro) cod[m.descricao] = m.codigoElektro; });
+  let n = 0;
+  mt.items.forEach((m) => { if (!m.codigoElektro && cod[m.descricao]) { m.codigoElektro = cod[m.descricao]; n++; } });
+  return n ? [["materiais", "código Elektro em " + n + " materiais"]] : [];
+}
 
 const MIGRACOES = [
   {
     id: "2026-11-estrutura-ia-90",
     titulo: "Estrutura secundária IA para D1D1 até 90° (regra de norma)",
-    aplicar(cat) {
-      const t = cat.estruturas_sec;
-      if (!t || !Array.isArray(t.estruturas)) return [];
-      let n = 0;
-      t.estruturas.forEach((e) => {
-        if (!e.alteracao && e.t1 === "D1" && e.t2 === "D1" && !e.t3 && String(e.deflexao) === "90" && e.estrutura === "IF.IF.1") {
-          e.estrutura = "IA"; n++;
-        }
-      });
-      return n ? [["estruturas_sec", n + " linha(s) D1D1 até 90°: IF.IF.1 → IA"]] : [];
-    },
+    aplicar: (tab) => iaD1D1(tab("estruturas_sec")),
   },
   {
     id: "2026-11-estribo-jampe",
     titulo: "Estribo para Jampe nas composições de chave e na lista (Aterramento temporário)",
-    aplicar(cat) {
-      const mud = [];
-      const mats = itens(cat, "materiais");
-      if (mats && !mats.some((m) => igual(m.descricao, ESTRIBO))) {
-        mats.push({ codigo: "", descricao: ESTRIBO, grupo: "DIVERSOS", unidade: "pç", fabricante: "", fornecedor: "", ged: "", precoUnitario: null });
-        mud.push(["materiais", "incluído " + ESTRIBO]);
-      }
-      const lm = itens(cat, "lista_modelo");
-      if (lm && !lm.some((x) => igual(x.material, ESTRIBO))) {
-        const ordem = lm.reduce((m, x) => Math.max(m, Number(x.ordem) || 0), 0) + 1;
-        lm.push({ ordem, material: ESTRIBO, secao: "Aterramento temporário", composicao: true, arred: true, extras: [] });
-        mud.push(["lista_modelo", ESTRIBO + " na seção Aterramento temporário"]);
-      }
-      const comp = itens(cat, "composicao");
-      if (comp) {
-        let n = 0;
-        comp.forEach((c) => {
-          const ms = c.materiais || [];
-          // Um estribo por chave (3 numa chave trifásica, 6 em duas), em todos os modelos de chave.
-          const chaves = ms.filter((m) => /^Chave (fus[ií]vel|seccionadora)/i.test(m.material)).reduce((s, m) => s + (Number(m.qtd) || 0), 0);
-          if (!chaves || ms.some((m) => igual(m.material, ESTRIBO))) return;
-          ms.push({ material: ESTRIBO, qtd: chaves }); c.materiais = ms; n++;
-        });
-        if (n) mud.push(["composicao", ESTRIBO + " em " + n + " composições de chave"]);
-      }
-      return mud;
-    },
+    aplicar: (tab) => estribo(tab("materiais"), tab("lista_modelo"), tab("composicao")),
   },
   {
     id: "2026-11-concretagem",
     titulo: "Areia, cimento e pedra na seção Concretagem de postes",
-    aplicar(cat) {
-      const lm = itens(cat, "lista_modelo");
-      if (!lm) return [];
-      let n = 0;
-      lm.forEach((x) => { if (CONCRETAGEM.some((m) => igual(m, x.material)) && x.secao === "Rede de distribuição") { x.secao = "Concretagem de postes"; n++; } });
-      return n ? [["lista_modelo", n + " materiais de concretagem na seção Concretagem de postes"]] : [];
-    },
+    aplicar: (tab) => concretagem(tab("lista_modelo")),
   },
   {
     id: "2026-12-elektro-listas",
     titulo: "Listas da Elektro: materiais, estruturas, equivalência e código Elektro nos materiais",
-    aplicar(cat) {
+    aplicar(tab, criar) {
       const mud = [];
       for (const k of ["elektro_materiais", "elektro_estruturas", "elektro_equivalencias"]) {
-        if (itens(cat, k)) continue;
-        cat[k] = dados(k);
-        mud.push([k, cat[k].items.length + " registros" + (k === "elektro_equivalencias" ? " (sugestão para o João conferir)" : " (listas do Proredis enviadas pelo João)")]);
+        const n = criar(k, () => dados(k));
+        if (n) mud.push([k, n + " registros" + (k === "elektro_equivalencias" ? " (sugestão para o João conferir)" : " (listas do Proredis enviadas pelo João)")]);
       }
-      const mats = itens(cat, "materiais");
-      if (mats) {
-        const cod = {};
-        dados("materiais").items.forEach((m) => { if (m.codigoElektro) cod[m.descricao] = m.codigoElektro; });
-        let n = 0;
-        mats.forEach((m) => { if (!m.codigoElektro && cod[m.descricao]) { m.codigoElektro = cod[m.descricao]; n++; } });
-        if (n) mud.push(["materiais", "código Elektro em " + n + " materiais"]);
-      }
-      return mud;
+      return mud.concat(codigoElektro(tab("materiais")));
     },
+  },
+  {
+    /* Base com tabelas já revisadas pelo João (versões com vigência): as
+       mudanças acima precisam estar também na versão mais recente. Nada a
+       fazer quando ela já as tem. */
+    id: "2026-12-revisoes-vigentes",
+    titulo: "Mudanças das homologações na revisão mais recente de cada tabela",
+    aplicar: (tab) => [].concat(iaD1D1(tab("estruturas_sec")), estribo(tab("materiais"), tab("lista_modelo"), tab("composicao")),
+      concretagem(tab("lista_modelo")), codigoElektro(tab("materiais"))),
   },
 ];
 
 /* Aplica as migrações que ainda não rodaram. Devolve {mudados: Set, feitas: [...]} */
 function aplicarMigracoes(cat, quando) {
+  const agora = quando || new Date().toISOString(), hoje = agora.slice(0, 10);
   const reg = cat.migracoes && Array.isArray(cat.migracoes.items) ? cat.migracoes : { items: [] };
   const feitas = [], mudados = new Set();
   MIGRACOES.forEach((m) => {
     if (reg.items.some((x) => x.id === m.id)) return;
-    const r = m.aplicar(cat);
-    r.forEach(([chave]) => mudados.add(chave));
-    reg.items.push({ id: m.id, titulo: m.titulo, quando: quando || new Date().toISOString(), detalhe: r.map((x) => x[0] + ": " + x[1]).join("; ") || "nada a mudar" });
+    // Cópia dos dados da versão mais recente de cada tabela que a migração abrir.
+    const copias = {};
+    const tab = (k) => {
+      if (!cat[k]) return null;
+      if (!copias[k]) copias[k] = { antes: JSON.stringify(corpoDados(versaoMaisNova(cat[k]))), dados: corpoDados(versaoMaisNova(cat[k])) };
+      return copias[k].dados;
+    };
+    const criar = (k, valor) => {
+      if (cat[k] && Array.isArray(cat[k].items)) return 0;
+      cat[k] = valor(); mudados.add(k);
+      return (cat[k].items || []).length;
+    };
+    const r = m.aplicar(tab, criar);
+    Object.keys(copias).forEach((k) => {
+      const c = copias[k];
+      if (JSON.stringify(c.dados) === c.antes) return;
+      /* Versão nova vigente a partir de hoje. Duas migrações na mesma rodada
+         mexendo na mesma tabela ficam na mesma versão. */
+      const t = cat[k], v = (t.versoes || []).find((x) => x.publicadoEm === agora && x.publicadoPor === "Migração de dados");
+      if (v) v.corpo = c.dados;
+      else t.versoes = (t.versoes || []).concat([{ vigenteDesde: hoje, publicadoEm: agora, corpo: c.dados, publicadoPor: "Migração de dados",
+        revisao: { versao: "Homologação " + hoje.split("-").reverse().join("/"), data: hoje, atualizadoEm: agora, atualizadoPor: "Migração de dados" } }]);
+      mudados.add(k);
+    });
+    reg.items.push({ id: m.id, titulo: m.titulo, quando: agora, detalhe: r.map((x) => x[0] + ": " + x[1]).join("; ") || "nada a mudar" });
     feitas.push({ id: m.id, titulo: m.titulo, detalhe: r });
   });
   if (feitas.length) { cat.migracoes = reg; mudados.add("migracoes"); }
   return { mudados, feitas };
 }
 
-module.exports = { MIGRACOES, aplicarMigracoes };
+module.exports = { MIGRACOES, aplicarMigracoes, versaoMaisNova, corpoDados };
