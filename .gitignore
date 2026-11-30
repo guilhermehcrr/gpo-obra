@@ -3,3 +3,4 @@ banco/
 .env
 *.log
 .DS_Store
+.gpo-segredo
