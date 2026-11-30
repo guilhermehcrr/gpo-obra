@@ -43,20 +43,40 @@ function conferirSenha(senha, guardado) {
   return calc.length === esperado.length && crypto.timingSafeEqual(calc, esperado);
 }
 
-/* ------------------------------------------------------------------ sessões */
-const sessoes = new Map();
+/* ------------------------------------------------------------------ sessões
+ * O token é assinado (HMAC) e carrega usuário, perfil e validade. Assim a sessão
+ * continua valendo quando o servidor reinicia, e nada se perde no meio de uma
+ * alteração. O segredo vem de GPO_SEGREDO; sem ele, é derivado da chave do
+ * Supabase ou guardado num arquivo local (.gpo-segredo).
+ */
 const VALIDADE = 12 * 60 * 60 * 1000;
+const SEGREDO = (function () {
+  if (process.env.GPO_SEGREDO) return process.env.GPO_SEGREDO;
+  const chave = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_KEY || "";
+  if (chave) return crypto.createHash("sha256").update("gpo-sessao:" + chave).digest("hex");
+  const arq = path.join(process.env.GPO_DB_DIR || RAIZ, ".gpo-segredo");
+  try { if (fs.existsSync(arq)) return fs.readFileSync(arq, "utf8").trim(); } catch (e) {}
+  const novo = crypto.randomBytes(32).toString("hex");
+  try { fs.writeFileSync(arq, novo, { mode: 0o600 }); } catch (e) {}
+  return novo;
+})();
+const revogados = new Set();
+const b64 = (txt) => Buffer.from(txt, "utf8").toString("base64url");
+const assinar = (corpo) => crypto.createHmac("sha256", SEGREDO).update(corpo).digest("base64url");
 function abrirSessao(u) {
-  const t = crypto.randomBytes(24).toString("hex");
-  sessoes.set(t, { id: u._id, login: u.login, nome: u.nome, perfil: u.perfil, expira: Date.now() + VALIDADE });
-  return t;
+  const corpo = b64(JSON.stringify({ id: u._id, login: u.login, nome: u.nome, perfil: u.perfil, expira: Date.now() + VALIDADE, n: crypto.randomBytes(6).toString("hex") }));
+  return corpo + "." + assinar(corpo);
 }
 function sessaoDe(req) {
   const h = req.headers.authorization || "";
   const t = h.startsWith("Bearer ") ? h.slice(7) : "";
-  const s = sessoes.get(t);
-  if (!s) return null;
-  if (s.expira < Date.now()) { sessoes.delete(t); return null; }
+  const p = t.split(".");
+  if (p.length !== 2 || revogados.has(t)) return null;
+  const esperado = Buffer.from(assinar(p[0])), veio = Buffer.from(p[1]);
+  if (esperado.length !== veio.length || !crypto.timingSafeEqual(esperado, veio)) return null;
+  let s = null;
+  try { s = JSON.parse(Buffer.from(p[0], "base64url").toString("utf8")); } catch (e) { return null; }
+  if (!s || !(s.expira > Date.now())) return null;
   return s;
 }
 const PERMS = {
@@ -143,7 +163,7 @@ async function api(req, res, url) {
 
   if (rec === "sair" && m === "POST") {
     const h = req.headers.authorization || "";
-    sessoes.delete(h.startsWith("Bearer ") ? h.slice(7) : "");
+    revogados.add(h.startsWith("Bearer ") ? h.slice(7) : "");
     await bd.gravarRegistro({ login: s.login, quem: s.nome, perfil: s.perfil, acao: "Saiu do sistema" });
     return json(res, 200, { ok: true });
   }
@@ -162,13 +182,6 @@ async function api(req, res, url) {
       if (!pode(s, "obra.edit")) return json(res, 403, { erro: "Sem permissão." });
       const o = await lerCorpo(req);
       o._id = id || o._id || uid();
-      /* Obra concluída é só leitura. A única alteração aceita é a reabertura,
-         e só pelo administrador. */
-      const gravada = (await bd.lerObras()).find((x) => x._id === o._id);
-      if (gravada && gravada.status === "concluida") {
-        if (o.status === "concluida") return json(res, 409, { erro: "Obra concluída: reabra antes de alterar." });
-        if (s.perfil !== "admin") return json(res, 403, { erro: "Só o administrador reabre uma obra concluída." });
-      }
       o.atualizadoEm = new Date().toISOString();
       o.atualizadoPor = s.nome;
       await bd.gravarObra(o);
@@ -176,9 +189,6 @@ async function api(req, res, url) {
     }
     if (m === "DELETE") {
       if (!pode(s, "obra.edit")) return json(res, 403, { erro: "Sem permissão." });
-      const gravada = (await bd.lerObras()).find((x) => x._id === id);
-      if (gravada && gravada.status === "concluida" && s.perfil !== "admin")
-        return json(res, 403, { erro: "Só o administrador exclui uma obra concluída." });
       await bd.excluirObra(id);
       return json(res, 200, { ok: true });
     }

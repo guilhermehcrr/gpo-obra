@@ -131,7 +131,7 @@
   {
    "ordem": 11,
    "material": "Areia grossa",
-   "secao": "Rede de distribuição",
+   "secao": "Concretagem de postes",
    "linha": 20,
    "composicao": true,
    "arred": true,
@@ -653,7 +653,7 @@
   {
    "ordem": 53,
    "material": "Cimento saco 50kg",
-   "secao": "Rede de distribuição",
+   "secao": "Concretagem de postes",
    "linha": 67,
    "composicao": true,
    "arred": true,
@@ -2090,7 +2090,7 @@
   {
    "ordem": 169,
    "material": "Pedra brita nº 1",
-   "secao": "Rede de distribuição",
+   "secao": "Concretagem de postes",
    "linha": 204,
    "composicao": true,
    "arred": true,
@@ -2571,7 +2571,7 @@
    "extras": [
     {
      "t": "trafo",
-     "potencia": 15.0
+     "potencia": 15
     }
    ]
   },
@@ -2585,7 +2585,7 @@
    "extras": [
     {
      "t": "trafo",
-     "potencia": 30.0
+     "potencia": 30
     }
    ]
   },
@@ -2599,7 +2599,7 @@
    "extras": [
     {
      "t": "trafo",
-     "potencia": 45.0
+     "potencia": 45
     }
    ]
   },
@@ -2613,7 +2613,7 @@
    "extras": [
     {
      "t": "trafo",
-     "potencia": 75.0
+     "potencia": 75
     }
    ]
   },
@@ -2641,7 +2641,7 @@
    "extras": [
     {
      "t": "trafo",
-     "potencia": 150.0
+     "potencia": 150
     }
    ]
   },
@@ -2655,7 +2655,7 @@
    "extras": [
     {
      "t": "trafo",
-     "potencia": 225.0
+     "potencia": 225
     }
    ]
   },
@@ -2669,7 +2669,7 @@
    "extras": [
     {
      "t": "trafo",
-     "potencia": 300.0
+     "potencia": 300
     }
    ]
   },
@@ -3149,6 +3149,14 @@
    "material": "Fecho de aço inox 304 p/ fita de 1/2\"",
    "secao": "Mergulho primário",
    "linha": 306,
+   "composicao": true,
+   "arred": true,
+   "extras": []
+  },
+  {
+   "ordem": 266,
+   "material": "Estribo para Jampe",
+   "secao": "Aterramento temporário",
    "composicao": true,
    "arred": true,
    "extras": []

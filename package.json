@@ -9,6 +9,7 @@
   "scripts": {
     "start": "node server/index.js",
     "seed": "node server/seed.js",
-    "importar": "node server/importar-obra.js"
+    "importar": "node server/importar-obra.js",
+    "migrar": "node server/migrar.js"
   }
 }

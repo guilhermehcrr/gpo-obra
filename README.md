@@ -113,6 +113,32 @@ server {
 certbot --nginx -d gpo.seudominio.com.br
 ```
 
+### Atualizar uma versão que já está no ar
+
+O `npm run seed` grava os cadastros de `data/` por cima do banco; numa
+instalação em uso ele apagaria o que o João ajustou nas telas. Para atualizar:
+
+1. Troque os arquivos do sistema (ou `git pull`) e reinicie o serviço.
+2. Rode uma vez, com o mesmo `.env` do servidor:
+
+```bash
+npm run migrar -- --ver   # só mostra o que vai mudar, sem gravar
+npm run migrar            # aplica
+```
+
+O `migrar` faz nos cadastros só as mudanças combinadas com o João
+(`server/migracoes.js`), cada uma uma vez. O que já foi aplicado fica no
+cadastro `migracoes` e no registro de operações, então rodar de novo não refaz
+nada e não desfaz o que tiver sido alterado depois. Mudanças desta versão:
+
+- estrutura secundária D1D1 até 90°: `IA` no lugar de `IF.IF.1` (regra de norma);
+- material **Estribo para Jampe**, na lista (seção Aterramento temporário) e
+  em todas as composições de chave, um por chave (editável na composição);
+- areia, cimento e pedra na seção **Concretagem de postes** da lista.
+
+Os modelos de documento (memorial e Anexo 1) são atualizados pelo próprio
+sistema ao abrir, sem precisar do `migrar`.
+
 ---
 
 ## Organização dos arquivos
@@ -123,6 +149,9 @@ gpo-obra/
     index.js      servidor HTTP, API e entrega da interface
     store.js      camada de dados (local ou Supabase)
     seed.js       carga inicial dos cadastros
+    migrar.js     aplica no banco as mudanças de cadastro de cada versão
+    migracoes.js  lista dessas mudanças
+    importar-obra.js  importa uma obra de um arquivo JSON
   public/
     index.html
     assets/app.css
@@ -153,6 +182,12 @@ enviar `Authorization: Bearer <token>`.
 | `DELETE` | `/api/usuarios/:id` | Exclui um usuário |
 | `GET` | `/api/registro` | Últimas 200 operações |
 | `POST` | `/api/registro` | Registra uma operação |
+
+O token da sessão é assinado pelo servidor e vale 12 horas, mesmo que o
+servidor reinicie. A chave de assinatura vem de `GPO_SEGREDO`; sem ela, é
+derivada da chave do Supabase e, no banco local, fica no arquivo
+`.gpo-segredo` da pasta do banco (fora do git). Trocar a chave encerra todas
+as sessões abertas.
 
 ---
 

@@ -58,7 +58,7 @@
      "t": "linhas",
      "x": [
       "1.1 - OBRA: {empreendimento}",
-      "1.2 - LOCAL: Bairro {bairroObra}, {municipio} - {uf}",
+      "1.2 - LOCAL: {ruaObra}{?complementoObra}, {complementoObra}{/?}, Bairro {bairroObra}, {municipio} - {uf}",
       "1.3 - CLIENTE: {cliente}",
       "1.4 - {rotDocCliente}: {docCliente}"
      ]
@@ -149,7 +149,7 @@
     },
     {
      "t": "tabela",
-     "fonte": "elos"
+     "fonte": "protecao"
     },
     {
      "t": "h2",
@@ -181,7 +181,7 @@
     },
     {
      "t": "p",
-     "x": "Conforme GED 3670 a iluminação pública será unilateral;  Vias urbanas, classe C2, tráfego de veículos e de pedestres leve; vão médio entre postes de {vaoBasico}m. A conexão das luminárias à rede secundária será feita através dos conectores indicados no item 3.6. {?ipPrefOficio}Informamos que a Prefeitura de {municipio} se comprometeu a assumir os custos de consumo e manutenção da iluminação pública, conforme ofício anexado nesta atividade.{/?}{?ipPrefSemOficio}Informamos que a Prefeitura se comprometeu a emitir o ofício assumindo os custos de consumo e manutenção das luminárias, após o término da construção da rede de iluminação, mediante inspeção da obra executada. Este documento será enviado à CPFL no momento da assinatura do contrato de incorporação .{/?}{?ipCondominio}Informamos que o Condomínio, após a sua constituição e registro na Prefeitura, assumirá os custos do consumo e manutenção das luminárias, mediante contrato com a concessionária local,  e termo de compromiso de pagamento de consumo e manutenção de iluminação pública anexado nesta atividade.{/?}"
+     "x": "Conforme GED 3670 a iluminação pública será unilateral;  Vias urbanas, classe C2, tráfego de veículos e de pedestres leve; vão médio entre postes de {vaoBasico}m. A conexão das luminárias à rede secundária será feita através dos conectores indicados no item 3.6. {?ipPrefOficio}Informamos que a Prefeitura de {municipio} se comprometeu a assumir os custos de consumo e manutenção da iluminação pública, conforme ofício anexado nesta atividade.{/?}{?ipPrefSemOficio}Segue em anexo o Termo de Compromisso de Pagamento de Manutenção e Consumo de Iluminação Pública, assinado pelo empreendedor.{/?}{?ipCondominio}Informamos que o Condomínio, após a sua constituição e registro na Prefeitura, assumirá os custos do consumo e manutenção das luminárias, mediante contrato com a concessionária local,  e termo de compromiso de pagamento de consumo e manutenção de iluminação pública anexado nesta atividade.{/?}"
     },
     {
      "t": "h",
@@ -193,7 +193,7 @@
       "Para o cálculo da demanda foram adotados os seguintes critérios:",
       "Demanda diversificada por lote: Conforme cálculos em dimensionamento do transformador.",
       "{?ehLoteamento}Carregamento máximo adotado para o(s) transformador(es): 125% do kVAT.{/?}{?ehNucleo}Carregamento máximo adotado para o(s) transformador(es): 100% do kVAT.{/?}",
-      "Demanda para luminária LED 80W = 0,080kVA, 100W = 0,100kVA, 150W = 0,150kVA",
+      "{?demandaLum}Demanda para luminária {demandaLum}{/?}",
       "Para o cálculo de demanda foi considerado fator de potência igual a 1, logo:",
       "Dem = (num.lotes X dem.diversif. + num.lum X pot.lum) / 1 = {demandaTotal}kVA."
      ]
@@ -242,54 +242,24 @@
      "fonte": "demandaTrafos"
     },
     {
-     "t": "assinatura",
-     "quem": [
-      "rt"
-     ]
+     "t": "vazio"
     },
     {
      "t": "h",
      "x": "6 - NORMAS APLICADAS:"
     },
     {
-     "t": "h2",
-     "x": "6.1 - NORMAS TÉCNICAS:"
+     "t": "p",
+     "x": "O projeto foi elaborado em conformidade com as normas vigentes para redes de distribuição aérea, disponíveis no site da {siteNormas}."
     },
     {
-     "t": "linhas",
-     "x": [
-      "GED 13: Fornecimento em Tensão Secundária de Distribuição",
-      "GED 3648: Projeto de Rede de Distribuição - Cálculo Mecânico",
-      "GED 3650: Projeto de Rede de Distribuição Condições Gerais",
-      "GED 3667: Projeto de Rede de Distribuição - Cálculo Elétrico",
-      "GED 3668: Projeto de Rede de Distribuição - Terminologia",
-      "GED 3735: Projeto - Loteamentos e Núcleos Habitacionais",
-      "GED 3738: Projeto - Ligação de Clientes",
-      "GED 3670: Projeto - Iluminação Pública",
-      "GED 11836: Afastamentos Mínimos para Redes de Distribuição",
-      "GED 12752: Engastamento de Postes",
-      "GED 185: Aterramentos na Distribuição"
-     ]
+     "t": "vazio"
     },
     {
-     "t": "h2",
-     "x": "6.2 - PADRÕES DE INSTALAÇÃO:"
+     "t": "vazio"
     },
     {
-     "t": "linhas",
-     "x": [
-      "GED 19287: Rede Primária Nua e Compacta 15kV e 25kV - Transform. c/ Suporte p/ Pára-raios - Montagem",
-      "GED 3446: Iluminacao Pública - Montagem",
-      "GED 3523: Iluminação Pública - Conexões",
-      "GED 11845: Rede Primária Compacta 15kV e 25kV - Entrada de Cliente - Montagem",
-      "GED 11847: Rede Primária Compacta 15kV e 25kV - Estruturas Básicas - Montagem",
-      "GED 11849: Rede Compacta 15kV e 25kV - Chave Fusível - Montagem",
-      "GED 14570: Rede Primária Compacta 15kV e 25kV - Conexões",
-      "GED 4268: Rede Primária Compacta 15kV e 25kV - Pára-raios - Montagem",
-      "GED 3589: Rede Secundária com Cabos Multiplexados - Conexões",
-      "GED 3596: Rede Secundária com Cabos Multiplexados - Construção",
-      "GED 3597: Rede Secundária com Cabos Multiplexados - Montagem"
-     ]
+     "t": "vazio"
     },
     {
      "t": "h",
@@ -299,8 +269,16 @@
      "t": "livre",
      "id": "obs",
      "rot": "Observações e revisões desta obra"
+    },
+    {
+     "t": "assinatura",
+     "quem": [
+      "rt",
+      "empreendedor"
+     ]
     }
-   ]
+   ],
+   "versaoGPO": 2
   },
   {
    "id": "termo_ip",
@@ -396,43 +374,44 @@
      "t": "timbre"
     },
     {
-     "t": "titulo",
-     "x": "ANEXO 1 - Solicitação de viabilidade{?tipoEmp} para ligação de {tipoEmp}{/?}"
+     "t": "data",
+     "x": "{cidadeCarta}, {hoje}."
     },
     {
      "t": "linhas",
      "x": [
-      "À",
-      "{concessionaria}"
+      "Anexo 1",
+      "Solicitação de viabilidade para ligação de {tipoEmp}"
      ]
-    },
-    {
-     "t": "p",
-     "x": "ASSUNTO: Viabilidade para Ligação do {tipoEmp} {empreendimento}",
-     "forte": true
-    },
-    {
-     "t": "p",
-     "x": "Venho através desta solicitar a V. Sª. a viabilização do fornecimento de energia elétrica do {tipoEmp} {empreendimento}, localizado no município de {municipio} - {uf},  bem como o ponto de interligação na rede primária (e/ou secundária)."
-    },
-    {
-     "t": "p",
-     "x": "Por oportuno, informamos as características do empreendimento:"
     },
     {
      "t": "linhas",
      "x": [
-      "{?tem2}a) Consumo estimado por consumidor tipo 1: {kwh1}kWh, consumo estimado por consumidor tipo 2: {kwh2}kWh, conforme GED-3738 - Ligação de Clientes{/?}{!tem2}a) Consumo estimado por consumidor: {kwh1}kWh conforme GED-3738 - Ligação de Clientes{/!}",
-      "{?lotesT1}b) Área média dos Lotes (m²): {lotesT1}{/?}",
-      "c) Característica das ligações no empreendimento: {atividadeT1}",
-      "{?tem2}d) Número de lotes tipo 1: {qtd1}, número de lotes tipo 2: {qtd2}{/?}{!tem2}d) Número de lotes: {qtd1}{/!}",
-      "{?ligacao1}e) Tipo(s) de ligação(ões): Consumidor Tipo 01: {ligacao1}{?tem2}; Consumidor Tipo 2: {ligacao2}{/?}{/?}",
-      "{?consEsp}f) Foram previstas as seguintes cargas especiais: {consEspeciais}. NAS DEMAIS ÁREAS DO EMPREENDIMENTO NÃO HÁ PREVISÃO DE CARGAS.{/?}{!consEsp}NÃO HÁ PREVISÃO DE CARGAS NO EMPREENDIMENTO ALÉM DOS LOTES.{/!}"
+      "À {concessionaria}"
+     ]
+    },
+    {
+     "t": "linhas",
+     "x": [
+      "Assunto:",
+      "Viabilidade para ligação do {tipoEmp}."
      ]
     },
     {
      "t": "p",
-     "x": "Segue em anexo uma planta do projeto do empreendimento a ser eletrificado, incluindo detalhe para localização elétrica (número de transformador, número operativo de chave primária, número de medidor, etc)."
+     "x": "Venho através desta solicitar a V. Sa. a viabilização do fornecimento de energia elétrica do “{empreendimento}”, localizado {localCarta}, bem como {?variosPontos}os pontos de interligação{/?}{!variosPontos}o ponto de interligação{/!} na rede primária."
+    },
+    {
+     "t": "p",
+     "x": "Por oportuno informamos as características do empreendimento{?caracteristicasEmp} {caracteristicasEmp}{/?}, com um total de {lotesCarta} lotes."
+    },
+    {
+     "t": "tabela",
+     "fonte": "pontosCarta"
+    },
+    {
+     "t": "p",
+     "x": "Segue em anexo uma planta do projeto do {tipoEmp} a ser eletrificado, incluindo um detalhe para localização elétrica{?cartaLocalizacoes}, com as localizações elétricas: {cartaLocalizacoes}{/?}."
     },
     {
      "t": "p",
@@ -441,11 +420,19 @@
     {
      "t": "assinatura",
      "quem": [
-      "cliente",
-      "rt"
+      "empreiteiraRt"
      ]
+    },
+    {
+     "t": "assinatura",
+     "quem": [
+      "deAcordo"
+     ],
+     "rot": "de acordo:"
     }
-   ]
+   ],
+   "versaoGPO": 2,
+   "chaveTextos": "anexo1v2"
   },
   {
    "id": "anexo3",
