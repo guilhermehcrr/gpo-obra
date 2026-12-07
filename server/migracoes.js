@@ -15,6 +15,9 @@ const fs = require("fs");
 const path = require("path");
 
 const ESTRIBO = "Estribo para Jampe";
+// Estrutura de transformador (CE1H.ETRMsp, CE.AF.CETRBsp...): a chave dela protege o trafo.
+// O aterramento temporário fica só nas bases fusíveis e chaves facas (homologação, 07/12/2026).
+const ESTR_TRAFO = /(^|\.)C?ETR[A-Z]*sp$/;
 const CONCRETAGEM = ["Areia grossa", "Cimento saco 50kg", "Pedra brita nº 1"];
 const igual = (a, b) => String(a || "").trim().toLowerCase() === String(b || "").trim().toLowerCase();
 // Cadastro como está em data/ (a carga desta versão).
@@ -59,12 +62,51 @@ function estribo(mt, lm, cp) {
       const ms = c.materiais || [];
       // Um estribo por chave (3 numa chave trifásica, 6 em duas), em todos os modelos de chave.
       const chaves = ms.filter((m) => /^Chave (fus[ií]vel|seccionadora)/i.test(m.material)).reduce((s, m) => s + (Number(m.qtd) || 0), 0);
-      if (!chaves || ms.some((m) => igual(m.material, ESTRIBO))) return;
+      if (!chaves || ESTR_TRAFO.test(String(c.estrutura || "")) || ms.some((m) => igual(m.material, ESTRIBO))) return;
       ms.push({ material: ESTRIBO, qtd: chaves }); c.materiais = ms; n++;
     });
     if (n) mud.push(["composicao", ESTRIBO + " em " + n + " composições de chave"]);
   }
   return mud;
+}
+function estriboSoBasesEChaves(cp) {
+  if (!cp || !Array.isArray(cp.items)) return [];
+  const tirou = [];
+  cp.items.forEach((c) => {
+    if (!ESTR_TRAFO.test(String(c.estrutura || "")) || !(c.materiais || []).some((m) => igual(m.material, ESTRIBO))) return;
+    c.materiais = c.materiais.filter((m) => !igual(m.material, ESTRIBO)); tirou.push(c.estrutura);
+  });
+  return tirou.length ? [["composicao", ESTRIBO + " tirado de " + tirou.length + " estruturas de transformador (fica nas bases fusíveis e chaves facas)"]] : [];
+}
+/* Composição e lista com o mesmo nome do cadastro de materiais (07/12/2026).
+   Nome que só difere em maiúscula ou espaço passa a ser o do cadastro; material
+   que não existe no cadastro entra com os dados da carga do sistema (data/). */
+function nomesMateriais(mt, cp, lm) {
+  if (!mt || !Array.isArray(mt.items)) return [];
+  const norm = (x) => String(x || "").trim().replace(/\s+/g, " ").toLowerCase();
+  const exato = new Set(mt.items.map((m) => m.descricao)), porNorm = {};
+  mt.items.forEach((m) => { if (!porNorm[norm(m.descricao)]) porNorm[norm(m.descricao)] = m.descricao; });
+  const seed = {}; dados("materiais").items.forEach((m) => { seed[m.descricao] = m; });
+  const trocas = {}, incluidos = [];
+  const acerta = (nome) => {
+    if (!nome || exato.has(nome)) return nome;
+    const n = porNorm[norm(nome)];
+    if (n) { trocas[nome] = n; return n; }
+    if (incluidos.indexOf(nome) < 0) {
+      mt.items.push(Object.assign({ codigo: "", descricao: nome, grupo: "DIVERSOS", unidade: "pç", fabricante: "", fornecedor: "", ged: "", precoUnitario: null }, seed[nome] || {}, { descricao: nome }));
+      incluidos.push(nome); exato.add(nome); porNorm[norm(nome)] = nome;
+    }
+    return nome;
+  };
+  let nc = 0, nl = 0;
+  if (cp && Array.isArray(cp.items)) cp.items.forEach((c) => (c.materiais || []).forEach((m) => { const x = acerta(m.material); if (x !== m.material) { m.material = x; nc++; } }));
+  if (lm && Array.isArray(lm.items)) lm.items.forEach((it) => { const x = acerta(it.material); if (x !== it.material) { it.material = x; nl++; } });
+  const r = [];
+  Object.keys(trocas).forEach((d) => r.push(["nomes", "\"" + d + "\" → \"" + trocas[d] + "\" (nome do cadastro)"]));
+  if (nc) r.push(["composicao", nc + " nome(s) de material iguais ao do cadastro"]);
+  if (nl) r.push(["lista_modelo", nl + " nome(s) de material iguais ao do cadastro"]);
+  if (incluidos.length) r.push(["materiais", "incluído(s) no cadastro: " + incluidos.join("; ")]);
+  return r;
 }
 function concretagem(lm) {
   if (!lm || !Array.isArray(lm.items)) return [];
@@ -117,6 +159,16 @@ const MIGRACOES = [
     titulo: "Mudanças das homologações na revisão mais recente de cada tabela",
     aplicar: (tab) => [].concat(iaD1D1(tab("estruturas_sec")), estribo(tab("materiais"), tab("lista_modelo"), tab("composicao")),
       concretagem(tab("lista_modelo")), codigoElektro(tab("materiais"))),
+  },
+  {
+    id: "2026-12-aterramento-bases-chaves",
+    titulo: "Aterramento temporário (Estribo para Jampe) só nas bases fusíveis e chaves facas",
+    aplicar: (tab) => estriboSoBasesEChaves(tab("composicao")),
+  },
+  {
+    id: "2026-12-nomes-materiais",
+    titulo: "Composição e lista com os nomes do cadastro de materiais",
+    aplicar: (tab) => nomesMateriais(tab("materiais"), tab("composicao"), tab("lista_modelo")),
   },
 ];
 

@@ -513,6 +513,14 @@ function empreendimentoInfo(tipo){
   return r;
 }
 function fatorPotencia(tipo){ var e=empreendimentoInfo(tipo); return e?e.fatorPotencia:1; }
+/* Fator de potência dos cabos (parâmetros de cálculo da obra): escolhe a coluna
+   fp 1 ou fp 0,92 da tabela Cabos, queda de tensão. Em branco, segue o fator do
+   tipo de empreendimento, como antes. */
+function fpCabosObra(o){
+  var v=String((o&&o.fpCabos)||"").trim().replace(",",".");
+  if(v==="1"||v==="0.92") return Number(v);
+  return fatorPotencia(o&&o.tipoEmpreendimento);
+}
 
 /* Consumo da luminária, em kVA. */
 function potenciaLuminaria(modelo){
@@ -533,6 +541,34 @@ function coefCabo(bitola,tensaoNominal,fp){
 function amperagemCabo(bitola){
   var r=null; items("cabos_qt").forEach(function(x){ if(x.bitola===String(bitola)) r=x.amperagem; });
   return r;
+}
+
+/* Vãos da rede secundária calculada: os que a queda de tensão percorre a partir
+   do ponto de cada transformador (mesmo caminho de calcularCircuito). Só eles
+   levam cabo secundário na lista, com a bitola do vão ou o cabo padrão da folha
+   (homologação, 07/12/2026). Devolve {índice do vão em obra.trechos: trafo}. */
+function vaosNaQueda(obra){
+  var dentro={}, ts=obra.trechos||[];
+  (obra.trafos||[]).forEach(function(tr){
+    var raiz=tr&&tr.ponto?String(tr.ponto):null; if(!raiz) return;
+    var viz={}, lst=[];
+    ts.forEach(function(t,idx){
+      if(String(t.trafo||"")!==String(tr.id)||!t.de||!t.para||t.classificacao==="PR"||t.classificacao==="M") return;
+      var i=lst.length; lst.push(idx);
+      var a=String(t.de), b=String(t.para);
+      (viz[a]=viz[a]||[]).push({i:i,outro:b}); (viz[b]=viz[b]||[]).push({i:i,outro:a});
+    });
+    var no={}, usado={}, fila=[raiz]; no[raiz]=1;
+    while(fila.length){
+      var atual=fila.shift();
+      (viz[atual]||[]).forEach(function(e){
+        if(usado[e.i]) return; usado[e.i]=1;
+        if(no[e.outro]) return;
+        no[e.outro]=1; fila.push(e.outro); dentro[lst[e.i]]=String(tr.id);
+      });
+    }
+  });
+  return dentro;
 }
 
 /* ==========================================================================
@@ -630,6 +666,7 @@ function contextoCalculo(obra){
     tensaoFN: mi?mi.tensaoSecFN:null,
     tensaoPrim: mi?mi.tensaoPrimNominal:null,
     fatorPotencia: fp,
+    fpCabos: fpCabosObra(obra),
     kwh1: consumoAnexo1(obra.atividadeT1,obra.ligacaoT1)||0,
     kwh2: consumoAnexo1(obra.atividadeT2,obra.ligacaoT2)||0,
     potLum1: potenciaLuminaria(obra.luminaria),
@@ -722,9 +759,10 @@ function calcularCircuito(obra,trafoId){
   var ctx=contextoCalculo(obra);
   var pontos={}, filhos={}, cargas={};
   (obra.pontos||[]).forEach(function(p){ pontos[String(p.id)]=p; });
-  // Vão só de primária não leva a rede secundária: fica fora da queda.
+  // Vão só de primária não leva a rede secundária: fica fora da queda. O mergulho
+  // também: é só o ramal subterrâneo primário (homologação, 07/12/2026).
   var trechos=(obra.trechos||[]).filter(function(t){
-    return String(t.trafo||"")===String(trafoId) && t.de && t.para && t.classificacao!=="PR"; });
+    return String(t.trafo||"")===String(trafoId) && t.de && t.para && t.classificacao!=="PR" && t.classificacao!=="M"; });
 
   var trafo=null; (obra.trafos||[]).forEach(function(x){ if(String(x.id)===String(trafoId)) trafo=x; });
   var raiz=trafo&&trafo.ponto?String(trafo.ponto):null;
@@ -846,7 +884,7 @@ function calcularCircuito(obra,trafoId){
         distrib=meio.reduce(function(s2,m){ return s2+(cargas[m]||0); },0);
         acumFim=motivo==="laço"?(cargas[k]||0):jusante(k,{});
         mom=trunc(((distrib/2+acumFim)*comp)/100,2);
-        coef=coefCabo(bitola,ctx.tensaoNominal,ctx.fatorPotencia);
+        coef=coefCabo(bitola,ctx.tensaoNominal,ctx.fpCabos);
         queda=(coef===null)?null:cortar(mom*coef,ctx.funcao,ctx.casas);
         acum=(queda===null)?quedaAcum:cortar(quedaAcum+queda,ctx.funcao,ctx.casas);
         tensao=ctx.tensaoNominal?ctx.tensaoNominal-(ctx.tensaoNominal*acum/100):null;
@@ -1122,25 +1160,33 @@ function contextoMecanico(obra){
    O trecho "Primária" da topologia carrega primário e secundário juntos, como o
    "Prim./Sec." da planilha; mergulho não puxa o poste. */
 function vaosDoPoste(obra,pontoId,ctx){
-  var id=String(pontoId), prim=[], sec=[];
-  (obra.trechos||[]).forEach(function(t,i){
-    if(!t.de||!t.para) return;
-    var lado=String(t.de)===id?"de":(String(t.para)===id?"para":null);
-    if(!lado) return;
-    if(t.classificacao==="M") return;
+  var id=String(pontoId), prim=[], sec=[], merg=[];
+  var montar=function(t,i,lado,cl){
     var outro=lado==="de"?String(t.para):String(t.de);
     // "P" é primária e secundária no mesmo vão (Prim./Sec. da planilha); "PR" é
     // só a primária, com o neutro (Prim./Neutro da planilha).
-    var temPrim=t.classificacao==="P"||t.classificacao==="PR";
-    var soNeutro=t.classificacao==="N"||t.classificacao==="PR";
-    var bitola=t.bitola||(obra.caboSecundario||null);
+    var temPrim=cl==="P"||cl==="PR";
+    var soNeutro=cl==="N"||cl==="PR";
+    var bitola=t.classificacao==="M"?(obra.caboSecundario||null):(t.bitola||(obra.caboSecundario||null));
     var tagSec=soNeutro?null:tagSecundario(bitola);
     // O neutro (A1/0, como se digita na coluna J da planilha) também puxa o poste.
     var v={indice:i, trecho:t, outro:outro, comprimento:Number(t.comprimento)||0, neutro:soNeutro, tagNeu:soNeutro?NEUTRO_TAG:null,
            prim:temPrim?ctx.caboPrim:null, temPrim:temPrim, bitola:bitola, sec:tagSec,
            semTagSec:(!tagSec&&!soNeutro&&!!bitola)};
+    if(cl==="M") v.mergulho=true;
     (temPrim?prim:sec).push(v);
+  };
+  (obra.trechos||[]).forEach(function(t,i){
+    if(!t.de||!t.para) return;
+    var lado=String(t.de)===id?"de":(String(t.para)===id?"para":null);
+    if(!lado) return;
+    if(t.classificacao==="M"){ merg.push({t:t,i:i,lado:lado}); return; }
+    montar(t,i,lado,t.classificacao);
   });
+  /* Poste de mergulho (homologação, 07/12/2026): é fim de linha com primário e
+     secundário. Com vão aéreo, o mergulho (enterrado) não puxa o poste; sem
+     nenhum vão aéreo, o vão do mergulho conta como primário e secundário. */
+  if(!prim.length&&!sec.length&&merg.length) montar(merg[0].t,merg[0].i,merg[0].lado,"P");
   return prim.concat(sec);
 }
 
@@ -1634,7 +1680,7 @@ function postePlanilha(obra,r,ctx,par,ligacao){
     if(soIP) ramal="IP";
     else if(lig<=par.lig1) ramal=1;
     else if(lig<=par.lig2) ramal=2;
-    else av.push("Mais de "+par.lig2+" ligações no poste: a planilha não define o número de conjuntos de ramal (fica 0).");
+    else av.push("Mais de "+par.lig2+" ligações no poste: fora de norma. O ramal fica sem conjunto (0), como na planilha.");
   }
   var lum=luminariaDoPoste(obra,p);
   // Engastamento (coluna Z): pelo tipo de poste; com chave sem elo a planilha não põe.
@@ -1764,25 +1810,25 @@ function calcularListaPlanilha(obra){
   // 2. Contas próprias.
   var X={}, add=function(k,v,origem){ var e=X[k]=X[k]||{v:0,de:[]}; e.v+=v; if(origem) e.de.push(origem); };
   // Cabos da rede aérea, pelos vãos.
-  var porBitola={}, neutro=0, prim=0, semCabo={}, foraQueda=[], trIds={};
-  (obra.trafos||[]).forEach(function(tr){ trIds[String(tr.id)]=1; });
-  (obra.trechos||[]).forEach(function(t){
+  var porBitola={}, neutro=0, prim=0, semCabo={}, foraQueda=[], naQueda=vaosNaQueda(obra);
+  (obra.trechos||[]).forEach(function(t,idx){
     var L=Number(t.comprimento)||0, cl=t.classificacao, rot=t.de+"–"+t.para;
     if(cl==="M"||!L) return;
     if(cl==="P"||cl==="PR"){ prim+=L; add("vaosPrim",L,rot+" "+L+" m"); }
     if(cl==="N"||cl==="PR"){ neutro+=L; add("vaosNeutro",L,rot+" "+L+" m"); }
     if(cl==="P"||cl==="S"||cl==="IP"){
-      // Como a planilha (coluna H dos vãos, que vem da queda do trafo): o cabo secundário só
-      // conta no vão de algum transformador; sem trafo, só se a bitola foi escolhida no vão.
-      if(!trIds[String(t.trafo||"")]&&!t.bitola){ foraQueda.push(rot+" ("+L+" m)"); return; }
+      // Cabo secundário só na rede secundária calculada: o vão tem de estar na queda de
+      // tensão de um transformador (homologação, 07/12/2026). Vão da rede primária lançado
+      // como secundária, ou solto do circuito, não gera cabo, mesmo com bitola.
+      if(naQueda[idx]===undefined){ foraQueda.push(rot+" ("+L+" m)"); return; }
       var b=String(t.bitola||obra.caboSecundario||"");
       if(["120","70","50","35"].indexOf(b)<0){ if(b) semCabo[b]=1; return; }
       porBitola[b]=(porBitola[b]||0)+L; add("vaos"+b,L,rot+" "+L+" m");
     }
   });
   Object.keys(semCabo).forEach(function(b){ avisos.push("Bitola "+b+" mm² nos vãos não tem cabo multiplexado na lista da planilha (120, 70, 50 e 35)."); });
-  if(foraQueda.length) avisos.push(foraQueda.length+" vão"+(foraQueda.length>1?"s":"")+" com secundário sem transformador e sem bitola fic"+(foraQueda.length>1?"am":"a")+" fora do cabo secundário, como na planilha: "+
-    foraQueda.slice(0,8).join(", ")+(foraQueda.length>8?"…":"")+". Se o vão tem secundário, escolha o trafo; se é só primária, use a classificação Primária.");
+  if(foraQueda.length) avisos.push(foraQueda.length+" vão"+(foraQueda.length>1?"s":"")+" com secundário fora da queda de tensão fic"+(foraQueda.length>1?"am":"a")+" fora do cabo secundário: "+
+    foraQueda.slice(0,8).join(", ")+(foraQueda.length>8?"…":"")+". Se o vão tem rede secundária, ligue-o ao circuito de um transformador; se é só primária, use a classificação Primária.");
   var nRab={70:0,50:0};
   postes.forEach(function(L){ L.rabichos.forEach(function(b){ nRab[b]++; add("rabicho"+b,1,"poste "+L.id); }); });
   ["120","70","50","35"].forEach(function(b){
@@ -1854,6 +1900,16 @@ function calcularListaPlanilha(obra){
     if(c.neutro){ var tn=terminalSubDe(c.neutro); if(tn) add("termSub_"+tn,q,{circuito:nome,qtd:q,cabo:"neutro "+c.neutro}); }
   });
 
+  // Mergulho primário (homologação, 07/12/2026): cada vão "Mergulho" é um ramal
+  // subterrâneo, no lugar do RAMAL SUBTERRÂNEO 01 a 04 da folha da planilha.
+  // Comprimento do vão + 3%, para cima em 2 casas (ESFORÇO MECÂNICO, AZ3:BC3).
+  var merg=[];
+  (obra.trechos||[]).forEach(function(t){ var Lm=Number(t.comprimento)||0;
+    if(t.classificacao==="M"&&Lm>0) merg.push({vao:t.de+"–"+t.para, comp:Lm, L:Math.ceil(Number((Lm*1.03*100).toPrecision(12)))/100, cabo:caboMergulho(t.bitola)}); });
+  var semCaboM=merg.slice(0,4).filter(function(m){ return !m.cabo; }).map(function(m){ return m.vao; });
+  if(semCaboM.length) avisos.push("Mergulho sem o cabo escolhido ("+semCaboM.join(", ")+"): escolha o cabo na coluna Bitola do vão. Sem ele, a linha sai como Cabo isolado para o mergulho.");
+  if(merg.length>4) avisos.push(merg.length+" vãos de mergulho: a lista, como a planilha, tem linhas para 4 mergulhos. Do 5º em diante não entram.");
+
   // 3. Linhas da lista.
   var comp={}; items("composicao").forEach(function(e){ comp[e.estrutura]=e; });
   var porMat={};
@@ -1877,7 +1933,7 @@ function calcularListaPlanilha(obra){
       if(cs.length) partes.push({tipo:"composicao",v:sc,itens:cs});
       soma+=sc;
     }
-    var zera=false;
+    var zera=false, ehMerg=false, rm=null;
     (it.extras||[]).forEach(function(e){
       var v=0, rot="", de=[];
       switch(e.t){
@@ -1909,18 +1965,26 @@ function calcularListaPlanilha(obra){
           var mm=mat.match(/flexível (\d+)mm² .* (AZCL|PT|VD)$/);
           if(mm){ v=xv("cobre_"+mm[1])*((mm[2]==="AZCL"||mm[2]==="VD")?1:3); }
           rot="Circuitos subterrâneos"; break;
-        case "mergulho": zera=true; rot="Mergulho"; break;
+        case "mergulho": ehMerg=true; break;
         case "tora": rot="Tora (a planilha multiplica por zero)"; break;
       }
       if(v) partes.push({tipo:e.t,v:v,rot:rot,extra:e,de:de});
       soma+=v;
     });
-    if(zera){ soma=0; partes=[{tipo:"mergulho",v:0,rot:"Depende dos dados do ramal subterrâneo (mergulho), que a folha ainda não tem"}]; }
+    if(ehMerg){
+      rm=regraMergulho(mat,soma,merg,info.classe);
+      if(!rm){ zera=true; soma=0; partes=[{tipo:"mergulho",v:0,rot:merg.length?"Sem este mergulho nos vãos: a linha fica zero":"Sem vão com a classificação Mergulho: as linhas do mergulho ficam zero"}]; }
+      else {
+        var compV=rm.usaComp?soma:0; partes=rm.usaComp?partes.filter(function(p){ return p.tipo==="composicao"; }):[];
+        if(rm.total-compV) partes.push({tipo:"mergulhoVao",v:rm.total-compV,rot:rm.rot,de:rm.de});
+        soma=rm.total;
+      }
+    }
     var projeto=it.arred?arredCima(soma):Number(Number(soma).toPrecision(15));
     var aj=ajustes[mat], temAj=aj!==undefined&&aj!==null&&aj!=="";
     var final=temAj?Number(aj):projeto;
     var grupo=cm?cm.grupo:"", mg=Number(margens[grupo]||0);
-    return {material:mat, descricao:descricaoNaObra(mat,info), cad:cm, secao:it.secao, grupo:grupo, unidade:cm?cm.unidade:"",
+    return {material:mat, descricao:(rm&&rm.desc)||descricaoNaObra(mat,info), cad:cm, secao:it.secao, grupo:grupo, unidade:cm?cm.unidade:"",
             projeto:projeto, soma:soma, ajuste:temAj?Number(aj):null, final:final, margem:mg,
             cotacao:final?arredCima(final+final*mg):0, partes:partes, regra:it, mergulho:zera, auto:it.auto||null};
   });
@@ -2116,7 +2180,43 @@ function converterListaElektro(obra,L){
 }
 function calcularLista(obra){
   var L=calcularListaPlanilha(obra);
-  return usaListaElektro(obra)?converterListaElektro(obra,L):L;
+  if(usaListaElektro(obra)) L=converterListaElektro(obra,L);
+  return escopoProjeto(obra).ip?L:listaSemIluminacao(L);
+}
+/* Cabos do mergulho, digitados no vão (coluna Bitola do vão "Mergulho"), como a
+   tabela da planilha (TABELAS, BR3:BT8): código, cabo e terminal. */
+var CABOS_MERGULHO=[["UA35","Cabo de alumínio isolado 35mm² EPR"],["UC35","Cabo de cobre isolado 35mm² EPR"],
+  ["UA70","Cabo de alumínio isolado 70mm² EPR"],["UC70","Cabo de cobre isolado 70mm² EPR"],
+  ["UA50","Cabo de alumínio isolado 50mm² EPR"],["UC50","Cabo de cobre isolado 50mm² EPR"]];
+function caboMergulho(cod){ var r=null; CABOS_MERGULHO.forEach(function(x){ if(x[0]===String(cod||"")) r=x; }); return r; }
+/* Linhas do mergulho primário, pelas fórmulas da planilha (LISTA DE MATERIAIS,
+   linhas 288 a 304), com o comprimento de cada vão "Mergulho" + 3% no lugar do
+   RAMAL SUBTERRÂNEO da folha. sc = soma das estruturas da obra nesta linha.
+   Devolve null quando a linha fica zero. */
+function regraMergulho(mat,sc,merg,classe){
+  var M=merg.slice(0,4), n=M.length, sL=M.reduce(function(s,m){ return s+m.L; },0);
+  var de=function(ms){ return ms.map(function(m){ return "Mergulho "+(merg.indexOf(m)+1)+": vão "+m.vao+", "+num(m.comp,2)+" m + 3% = "+num(m.L,2)+" m"; }); };
+  var mk=String(mat).match(/mergulho 0?(\d)$/i), mm=mk?M[Number(mk[1])-1]:null;
+  var tens={15:" 8,7/15kV",25:" 15/25kV",35:" 20/35kV"}[classe]||"";
+  if(/^Cabo isolado para o mergulho/i.test(mat)){ if(!mm) return null;
+    return {total:arredCima((sc+mm.L)*3), usaComp:true, de:de([mm]), desc:mm.cabo?mm.cabo[1]+tens:null,
+      rot:"Mergulho "+mk[1]+" (vão "+mm.vao+"): (estruturas "+fmtQtd(sc)+" + "+num(mm.L,2)+" m) × 3 fases, para cima"}; }
+  if(/^Terminal para o mergulho/i.test(mat)){ if(!mm) return null;
+    return {total:arredCima(sc), usaComp:true, de:de([mm]), desc:mm.cabo?"Terminal dupla compr. cobre estanh. s/ janela "+mm.cabo[0].slice(-2)+"mm²":null,
+      rot:"Mergulho "+mk[1]+" (vão "+mm.vao+"): terminais das estruturas"}; }
+  if(!n) return null;
+  if(/^Cabo de cobre flexível PVC 35mm²/i.test(mat))
+    return {total:arredCima(sc+sL), usaComp:true, de:de(M), rot:"Estruturas "+fmtQtd(sc)+" + soma dos mergulhos "+num(sL,2)+" m, para cima"};
+  if(/^Duto PEAD/i.test(mat)) return {total:arredCima(sL*3), usaComp:false, de:de(M), rot:"Soma dos mergulhos "+num(sL,2)+" m × 3, para cima"};
+  if(/^Terminação contrátil/i.test(mat)) return {total:n*6, usaComp:false, de:de(M), rot:n+" mergulho"+(n>1?"s":"")+" × 6"};
+  if(/^Terminal dupla compr/i.test(mat)) return {total:n*2, usaComp:false, de:de(M), rot:n+" mergulho"+(n>1?"s":"")+" × 2"};
+  return null;
+}
+/* Projeto sem iluminação pública: a seção Iluminação pública sai da lista. */
+function listaSemIluminacao(L){
+  var n=L.linhas.filter(function(l){ return l.secao==="Iluminação pública"&&(l.final||l.projeto); }).length;
+  return Object.assign({},L,{semIP:true,linhas:L.linhas.filter(function(l){ return l.secao!=="Iluminação pública"; }),
+    avisos:(L.avisos||[]).concat(n?["Projeto sem iluminação pública: a seção Iluminação pública não entra na lista ("+n+" materia"+(n===1?"l":"is")+" com quantidade)."]:[])});
 }
 
 /* ==========================================================================
@@ -2370,9 +2470,9 @@ var FD=[
   {k:"complementoObra",l:"Complemento",w:2},
   {k:"bairroObra",fmt:"titulo",l:"Bairro",req:1,w:2},
   {k:"cepObra",fmt:"cep",l:"CEP",req:1,w:2,val:okCEP,msg:"CEP deve ter 8 dígitos"},
-  {k:"tipoEmpreendimento",l:"Tipo de empreendimento",req:1,w:2,tipo:"select",ops:["Loteamento","Núcleo habitacional"]},
-  {k:"respIP",l:"Responsável pelo consumo da iluminação pública",req:1,w:2,tipo:"select",ops:["Prefeitura","Condomínio","Cliente"]},
-  {k:"oficioPrefeitura",l:"Já existe ofício da prefeitura?",w:2,tipo:"select",ops:["Sim","Não"],
+  {k:"tipoEmpreendimento",escopo:"queda",l:"Tipo de empreendimento",req:1,w:2,tipo:"select",ops:["Loteamento","Núcleo habitacional"]},
+  {k:"respIP",escopo:"ip",l:"Responsável pelo consumo da iluminação pública",req:1,w:2,tipo:"select",ops:["Prefeitura","Condomínio","Cliente"]},
+  {k:"oficioPrefeitura",escopo:"ip",l:"Já existe ofício da prefeitura?",w:2,tipo:"select",ops:["Sim","Não"],
    reqSe:function(o){return o.respIP==="Prefeitura";},nota:"Obrigatório quando a iluminação pública é da prefeitura."}
  ]},
  {id:"projeto",titulo:"Dados do projeto",campos:[
@@ -2385,31 +2485,31 @@ var FD=[
     "Rede de distribuição subterrânea",
     "Somente cálculo de esforço mecânico",
     "Cálculo de esforço mecânico + lista de materiais"]},
-  {k:"gedKvas",l:"Tabela para cálculo do kVA",req:1,w:3,tipo:"select",
+  {k:"gedKvas",escopo:"queda",l:"Tabela para cálculo do kVA",req:1,w:3,tipo:"select",
    ops:["Anexo 1 — Previsão de consumo (kWh) por tipo de empreendimento"],verSe:function(o){ return !ehElektro(o); }},
-  {k:"tipoConsumidorElk",l:"Tipo de consumidor (DIS-NOR-012, Tabela 17)",w:3,tipo:"select",ops:["A","B","C","D"],verSe:ehElektro,reqSe:ehElektro,
+  {k:"tipoConsumidorElk",escopo:"queda",l:"Tipo de consumidor (DIS-NOR-012, Tabela 17)",w:3,tipo:"select",ops:["A","B","C","D"],verSe:ehElektro,reqSe:ehElektro,
    nota:"Escolhe a coluna da demanda diversificada por unidade residencial da Elektro."},
-  {k:"fatorProjecao",l:"Fator de projeção para o horizonte de crescimento",w:2,tipo:"number",step:"0.01",min:0,verSe:ehElektro,reqSe:ehElektro,
+  {k:"fatorProjecao",escopo:"queda",l:"Fator de projeção para o horizonte de crescimento",w:2,tipo:"number",step:"0.01",min:0,verSe:ehElektro,reqSe:ehElektro,
    val:function(v){ return v>0&&v<=5; },msg:"Maior que zero",nota:"Multiplica a demanda da Tabela 17 em cada trecho e no transformador."},
   {k:"caboPrimario",l:"Cabo principal da rede primária",req:1,w:2,tipo:"select",ops:["E70","E50","E35","CA 1/0","CA 4/0"]},
   {k:"caboSecundario",l:"Cabo padrão da rede secundária",req:1,w:2,tipo:"cabo",
    nota:"Usado no cálculo de queda de tensão quando o trecho não indicar outra bitola."},
   {k:"vaoBasico",l:"Vão básico entre postes (m)",req:1,w:1,tipo:"number",min:20,max:60,
    val:function(v){return v>=20&&v<=60;},msg:"Entre 20 e 60 m"},
-  {k:"lotesT1",l:"Tamanho médio dos lotes tipo 1 (m²)",req:1,w:2,tipo:"number",min:1},
-  {k:"atividadeT1",l:"Tipo de empreendimento do consumidor tipo 1",req:1,w:2,tipo:"atividade",verSe:function(o){ return !ehElektro(o); }},
-  {k:"ligacaoT1",l:"Ligação do consumidor tipo 1",req:1,w:1,tipo:"ligacao",verSe:function(o){ return !ehElektro(o); }},
-  {k:"qtdT1",l:"Quantidade de consumidores tipo 1",req:1,w:1,tipo:"number",min:1},
-  {k:"lotesT2",l:"Tamanho médio dos lotes tipo 2 (m²)",w:2,tipo:"number",reqSe:function(o){return Number(o.qtdT2)>0;}},
-  {k:"atividadeT2",l:"Tipo de empreendimento do consumidor tipo 2",w:2,tipo:"atividade",reqSe:function(o){return Number(o.qtdT2)>0;},verSe:function(o){ return !ehElektro(o); }},
-  {k:"ligacaoT2",l:"Ligação do consumidor tipo 2",w:1,tipo:"ligacao",reqSe:function(o){return Number(o.qtdT2)>0;},verSe:function(o){ return !ehElektro(o); }},
+  {k:"lotesT1",escopo:"queda",l:"Tamanho médio dos lotes tipo 1 (m²)",req:1,w:2,tipo:"number",min:1},
+  {k:"atividadeT1",escopo:"queda",l:"Tipo de empreendimento do consumidor tipo 1",req:1,w:2,tipo:"atividade",verSe:function(o){ return !ehElektro(o); }},
+  {k:"ligacaoT1",escopo:"consumo",l:"Ligação do consumidor tipo 1",req:1,w:1,tipo:"ligacao",verSe:function(o){ return !ehElektro(o); }},
+  {k:"qtdT1",escopo:"queda",l:"Quantidade de consumidores tipo 1",req:1,w:1,tipo:"number",min:1},
+  {k:"lotesT2",escopo:"queda",l:"Tamanho médio dos lotes tipo 2 (m²)",w:2,tipo:"number",reqSe:function(o){return Number(o.qtdT2)>0;}},
+  {k:"atividadeT2",escopo:"queda",l:"Tipo de empreendimento do consumidor tipo 2",w:2,tipo:"atividade",reqSe:function(o){return Number(o.qtdT2)>0;},verSe:function(o){ return !ehElektro(o); }},
+  {k:"ligacaoT2",escopo:"consumo",l:"Ligação do consumidor tipo 2",w:1,tipo:"ligacao",reqSe:function(o){return Number(o.qtdT2)>0;},verSe:function(o){ return !ehElektro(o); }},
   {k:"qtdT2",l:"Quantidade de consumidores tipo 2",w:1,tipo:"number",min:0,
    nota:"Deixe zero quando não houver segundo tipo de consumidor."},
   {k:"lotesTotais",l:"Quantidade total de lotes do empreendimento",w:2,tipo:"number",min:0,
    nota:"Todos os lotes do loteamento, inclusive os que não entram nesta obra."},
   {k:"consumidoresEspeciais",l:"Consumidores especiais (portaria, clube, administração, salão de festas)",w:6,tipo:"textarea",
    nota:"Quantificar e descrever cada tipo. Deixar em branco se não houver."},
-  {k:"luminaria",l:"Luminária tipo 1",req:1,w:3,tipo:"luminaria",
+  {k:"luminaria",escopo:"consumo",l:"Luminária tipo 1",req:1,w:3,tipo:"luminaria",
    nota:"Modelo e consumo conforme a tabela da concessionária."},
   {k:"luminaria2",l:"Luminária tipo 2",w:3,tipo:"luminaria",
    nota:"Preencher apenas quando o projeto usar um segundo modelo."},
@@ -2423,7 +2523,9 @@ var FD=[
   {k:"atividadeCancelar",l:"Atividade a ser cancelada",w:2},
   {k:"ramal1",l:"Ramal subterrâneo 01",w:3},{k:"ramal2",l:"Ramal subterrâneo 02",w:3},
   {k:"ramal3",l:"Ramal subterrâneo 03",w:3},{k:"ramal4",l:"Ramal subterrâneo 04",w:3},
-  {k:"impressao",l:"Impressão",w:2,tipo:"select",ops:["Folha timbrada","Folha sem timbre"]}
+  {k:"impressao",l:"Impressão",w:2,tipo:"select",ops:["Folha timbrada","Folha sem timbre"]},
+  {k:"logoEmp",l:"Logo da empresa (folha timbrada)",w:4,tipo:"imagem",verSe:function(o){ return o.impressao==="Folha timbrada"; },
+   nota:"Sai no cabeçalho da folha timbrada, ao lado do nome e do endereço da empreiteira. PNG ou JPG. Vai junto quando a empreiteira é repetida em outra obra."}
  ]},
  /* Carta de viabilidade no modelo do João (respostas das partes 01 e 02): lotes por ponto
     de interligação, lotes da rede existente e localizações elétricas. Só entra na carta. */
@@ -2470,19 +2572,21 @@ var FD=[
   {k:"registroRT",fmt:"maiuscula",l:"Registro no conselho",req:1,w:2}
  ]},
  {id:"parametros",titulo:"Parâmetros de cálculo",campos:[
-  {k:"qtMaxSec",l:"Queda de tensão máxima na rede secundária (%)",req:1,w:2,tipo:"number",step:"0.1",
+  {k:"qtMaxSec",escopo:"queda",l:"Queda de tensão máxima na rede secundária (%)",req:1,w:2,tipo:"number",step:"0.1",
    val:function(v){return v>0&&v<=10;},msg:"Entre 0 e 10 %",nota:"Limite usado na conferência de queda de tensão."},
-  {k:"qtMaxIP",l:"Queda de tensão máxima na rede de iluminação pública (%)",req:1,w:2,tipo:"number",step:"0.1",
+  {k:"qtMaxIP",escopo:"queda",l:"Queda de tensão máxima na rede de iluminação pública (%)",req:1,w:2,tipo:"number",step:"0.1",
    val:function(v){return v>0&&v<=10;},msg:"Entre 0 e 10 %"},
-  {k:"funcaoArred",l:"Função para corte de casas decimais",req:1,w:2,tipo:"select",
+  {k:"funcaoArred",escopo:"queda",l:"Função para corte de casas decimais",req:1,w:2,tipo:"select",
    ops:["ARRED","ARREDONDAR.PARA.CIMA","ARREDONDAR.PARA.BAIXO","TRUNCAR"],verSe:function(o){ return !ehElektro(o); }},
-  {k:"casasDecimais",l:"Nº de casas decimais para a queda de tensão",req:1,w:2,tipo:"number",min:0,max:6,
+  {k:"casasDecimais",escopo:"queda",l:"Nº de casas decimais para a queda de tensão",req:1,w:2,tipo:"number",min:0,max:6,
    val:function(v){return v>=0&&v<=6;},msg:"Entre 0 e 6",verSe:function(o){ return !ehElektro(o); }},
   {k:"fatorCarreg",l:"Fator de carregamento do transformador (KVAT = fator × KVAN)",w:2,tipo:"number",step:"0.001",verSe:function(o){ return !ehElektro(o); },
    val:function(v){return v>0&&v<=3;},msg:"Entre 0 e 3",
    nota:"Em branco usa o fator do tipo de empreendimento. Núcleo habitacional 1,5 e loteamento 1,875 na planilha de origem."},
-  {k:"demandaExistente",l:"Demanda existente (kVA)",w:2,tipo:"number",step:"0.01",min:0,
-   nota:"Carga já atendida pela rede da concessionária. Sai no rodapé do relatório de queda."}
+  {k:"fpCabos",l:"Fator de potência dos cabos",w:2,tipo:"select",ops:["1","0,92"],verSe:function(o){ return !ehElektro(o); },
+   nota:"Escolhe a coluna (fp 1 ou fp 0,92) da tabela Cabos, queda de tensão, nas Tabelas normativas.",
+   drv:function(o){ var fp=fatorPotencia(o.tipoEmpreendimento);
+     return o.fpCabos?"Queda unitária na coluna fp "+o.fpCabos+".":"Em branco, segue o fator de potência do tipo de empreendimento ("+num(fp,2)+"): coluna fp "+(Number(fp)===1?"1":"0,92")+"."; }}
  ]}
 ];
 var PADROES={qtMaxSec:3.5,qtMaxIP:6,funcaoArred:"ARRED",casasDecimais:2,vaoBasico:35,qtdT2:0,
@@ -2490,7 +2594,31 @@ var PADROES={qtMaxSec:3.5,qtMaxIP:6,funcaoArred:"ARRED",casasDecimais:2,vaoBasic
   gedKvas:"Anexo 1 — Previsão de consumo (kWh) por tipo de empreendimento",
   impressao:"Folha timbrada"};
 
-function obrigatorio(c,o){ if(!visivel(c,o)) return false; if(c.req) return true; if(c.reqSe) return !!c.reqSe(o); return false; }
+/* O que cada tipo de projeto calcula (homologação, 07/12/2026). Os outros tipos,
+   e a obra sem tipo, calculam tudo; a subterrânea fica para a extensão do contrato.
+   queda: aba Queda de tensão; lista: Lista de materiais e Custos; ip: iluminação
+   pública na lista e nos campos dela; consumo: consumidores e luminárias. */
+var ESCOPO_PROJETO={
+  "Rede de distribuição aérea primária e secundária sem iluminação pública":{queda:true,lista:true,ip:false},
+  "Somente cálculo de esforço mecânico":{queda:false,lista:false,ip:false},
+  "Cálculo de esforço mecânico + lista de materiais":{queda:false,lista:true,ip:true}
+};
+function escopoProjeto(o){
+  var e=ESCOPO_PROJETO[o&&o.tipoProjeto]||{queda:true,lista:true,ip:true};
+  return {queda:e.queda,lista:e.lista,ip:e.ip,consumo:e.queda||e.lista};
+}
+function abaNoEscopo(o,aba){
+  var e=escopoProjeto(o);
+  if(aba==="queda") return e.queda;
+  if(aba==="lista"||aba==="custos") return e.lista;
+  return true;
+}
+function avisoForaEscopo(o,aba){
+  if(abaNoEscopo(o,aba)) return "";
+  return '<div class="panel"><div class="empty"><h4>'+esc(NOME_ABA[aba]||aba)+" não faz parte deste tipo de projeto</h4>"+
+    "<p>A obra está como "+esc(o.tipoProjeto)+". Para usar esta aba, troque o tipo de projeto em Dados do projeto, na folha de dados.</p></div></div>";
+}
+function obrigatorio(c,o){ if(!visivel(c,o)) return false; if(c.escopo&&o&&!escopoProjeto(o)[c.escopo]) return false; if(c.req) return true; if(c.reqSe) return !!c.reqSe(o); return false; }
 /* Campo que só aparece em certas condições. "pj" marca os campos que só fazem
    sentido para pessoa jurídica, como os representantes legais. */
 function visivel(c,o){
@@ -3055,6 +3183,12 @@ function campoHTML(c,o,errs){
         return '<option value="'+esc(par[0])+'"'+(String(v)===String(par[0])?" selected":"")+">"+esc(par[1])+"</option>"; }).join("")+"</select>";
   } else if(c.tipo==="textarea"){
     inner='<textarea data-k="'+c.k+'" rows="2"'+dis+">"+esc(v)+"</textarea>";
+  } else if(c.tipo==="imagem"){
+    var img=/^data:image\//.test(v)?v:"";
+    inner='<div class="img-campo">'+(img?'<img src="'+esc(img)+'" alt="'+esc(c.l)+'">':'<span class="img-vazio">Nenhuma imagem</span>')+
+      (dis?"":'<label class="btn ghost sm">'+(img?"Trocar imagem":"Escolher imagem")+
+        '<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-img="'+c.k+'" style="display:none"></label>'+
+        (img?'<button type="button" class="btn ghost sm" data-img-tirar="'+c.k+'">Tirar</button>':""))+"</div>";
   } else {
     var t=c.tipo==="number"?"number":(c.tipo==="date"?"date":"text");
     /* A data vai como texto com máscara, para poder ser digitada direto.
@@ -3094,7 +3228,7 @@ function cabecalhoObra(o,desc){
           :(o.baseReaberta?'<span class="chip warn">Reaberta</span><span class="note">Calcula com as tabelas de '+esc(dataBR(o.baseReaberta.data))+" até ser concluída de novo.</span>"
            :'<span class="chip">Em andamento</span><span class="note">Calcula com as tabelas vigentes hoje.</span>'))+
     "</div>";
-  h+='<div class="tabs">'+ABAS_OBRA.map(function(a){
+  h+='<div class="tabs">'+ABAS_OBRA.filter(function(a){ return abaNoEscopo(o,a.r); }).map(function(a){
     return '<button data-aba="'+a.r+'" class="'+(S.route===a.r?"on":"")+'">'+esc(a.l)+"</button>"; }).join("")+"</div>";
   var sujo=folhaAlterada();
   h+='<div class="salvabar'+(sujo?" sujo":"")+'"><div class="estado">'+
@@ -3471,7 +3605,8 @@ function viewTopologia(){
     {k:"comprimento",l:"Comprimento (m)",tipo:"number",step:"0.1",min:0,num:1,w:130},
     {k:"classificacao",l:"Classificação",w:130,ops:function(){
       return [["S","Secundária"],["P","Primária e Secundária"],["PR","Primária"],["IP","Iluminação pública"],["M","Mergulho"],["N","Neutro"]]; }},
-    {k:"bitola",l:"Bitola",w:110,ops:opsCabo}
+    {k:"bitola",l:"Bitola",w:110,ops:function(r){ return r&&r.classificacao==="M"?CABOS_MERGULHO.map(function(x){ return [x[0],x[0]+" · "+x[1].replace(/^Cabo de /,"").replace(/ isolado| EPR/g,"")]; }):opsCabo(r); },
+     vazio:function(r){ return r&&r.classificacao==="M"?"cabo do mergulho":"—"; }}
   ],o.trechos,"trecho",acoesSeq);
   h+=quadroCabosVaos(o);
 
@@ -3482,27 +3617,27 @@ function viewTopologia(){
 function quadroCabosVaos(o){
   if(!(o.trechos||[]).length||!items("lista_modelo").length) return "";
   var L; try{ L=calcularLista(o); }catch(e){ return ""; }
-  var X=L.extras||{}, par=parLista(), trIds={}; (o.trafos||[]).forEach(function(tr){ trIds[String(tr.id)]=1; });
+  var X=L.extras||{}, par=parLista(), naQueda=vaosNaQueda(o);
   var bit=["35","50","70","120"], m={};
   bit.forEach(function(b){ m[b]={S:0,P:0,IP:0}; });
-  (o.trechos||[]).forEach(function(t){
+  (o.trechos||[]).forEach(function(t,idx){
     var cl=t.classificacao, L0=Number(t.comprimento)||0;
     if(!L0||(cl!=="P"&&cl!=="S"&&cl!=="IP")) return;
-    if(!trIds[String(t.trafo||"")]&&!t.bitola) return;
+    if(naQueda[idx]===undefined) return;
     var b=String(t.bitola||o.caboSecundario||""); if(m[b]) m[b][cl]+=L0; });
   var linhas=bit.filter(function(b){ return (X["cabo"+b]&&X["cabo"+b].v)||m[b].S+m[b].P+m[b].IP; });
   if(!linhas.length&&!L.foraQueda.length) return "";
   var h='<div class="panel" style="margin-top:14px"><div class="panel-h"><div><h3>Metros de cabo secundário por bitola</h3>'+
     '<p class="sub">Soma dos vãos de cada bitola até a quantidade da lista de materiais: vãos × (1 + '+num(par.folgaSec*100,0)+'% de folga) + rabichos de '+num(par.rabicho,1)+
-    ' m, para cima. Vão sem bitola usa o cabo secundário da folha. "Primária e Secundária" leva cabo secundário; vão só de primária é "Primária".</p></div></div>'+
+    ' m, para cima. Só entram os vãos da rede secundária calculada, os mesmos da queda de tensão. Vão sem bitola usa o cabo secundário da folha. "Primária e Secundária" leva cabo secundário; vão só de primária é "Primária".</p></div></div>'+
     '<div class="tbl-wrap"><table><thead><tr><th>Cabo</th><th class="num">Vãos secundária</th><th class="num">Vãos primária e secundária</th><th class="num">Vãos IP</th><th class="num">Soma dos vãos</th>'+
     '<th class="num">Rabichos</th><th class="num">Na lista (m)</th></tr></thead><tbody>'+
     linhas.map(function(b){ var x=m[b], s=x.S+x.P+x.IP, c=X["cabo"+b]||{};
       return "<tr><td><strong>"+esc(formacaoCabo(b,{}))+'</strong></td><td class="num">'+num(x.S,1)+'</td><td class="num">'+num(x.P,1)+'</td><td class="num">'+num(x.IP,1)+
         '</td><td class="num"><strong>'+num(s,1)+'</strong></td><td class="num">'+(c.rab?c.rab+" × "+num(par.rabicho,1)+" m":"—")+'</td><td class="num"><strong>'+num(c.v||0,0)+"</strong></td></tr>"; }).join("")+
     "</tbody></table></div>";
-  if(L.foraQueda.length) h+='<div class="panel-b"><p class="note" style="margin:0;color:var(--alert)">Fora do cabo secundário (com secundário, mas sem transformador e sem bitola): '+
-    esc(L.foraQueda.join(", "))+". Se o vão tem secundário, escolha o trafo; se é só primária, use Primária.</p></div>";
+  if(L.foraQueda.length) h+='<div class="panel-b"><p class="note" style="margin:0;color:var(--alert)">Fora do cabo secundário (com secundário, mas fora da queda de tensão): '+
+    esc(L.foraQueda.join(", "))+". Se o vão tem rede secundária, ligue-o ao circuito de um transformador; se é só primária, use Primária.</p></div>";
   return h+"</div>";
 }
 
@@ -3513,6 +3648,7 @@ function viewQueda(){
   var o=S.rascunho;
   if(!o) return '<div class="empty"><h4>Obra não encontrada</h4></div>';
   var h=cabecalhoObra(o,"Queda de tensão por transformador, comparada aos limites da folha de dados.");
+  if(!abaNoEscopo(o,"queda")) return h+avisoForaEscopo(o,"queda");
   var trafos=o.trafos||[];
   if(!trafos.length) return h+'<div class="panel"><div class="empty"><h4>Nenhum transformador lançado</h4>'+
     "<p>O cálculo percorre a topologia a partir de cada transformador. Cadastre ao menos um na aba de vãos entre pontos.</p></div></div>";
@@ -3521,10 +3657,17 @@ function viewQueda(){
   if(ctx.perfil==="Elektro") return h+viewQuedaElk(o,ctx);
   h+='<div class="panel" style="margin-bottom:14px"><div class="panel-b grid g4" style="gap:10px">'+
     [["Tensão secundária",ctx.tensaoNominal?num(ctx.tensaoNominal,0)+" / "+num(ctx.tensaoFN,0)+" V":"—"],
-     ["Fator de potência",num(ctx.fatorPotencia,2)],
+     ["Fator de potência dos cabos",null],
      ["Limite rede secundária",ctx.limiteSec?num(ctx.limiteSec,1)+" %":"—"],
      ["Limite iluminação pública",ctx.limiteIP?num(ctx.limiteIP,1)+" %":"—"]]
-    .map(function(r){ return '<div><div style="font-size:11.5px;color:var(--muted)">'+esc(r[0])+
+    .map(function(r){
+      /* O fator dos cabos se escolhe aqui também (o mesmo campo dos parâmetros da folha). */
+      if(r[1]===null){ var fe=fatorPotencia(o.tipoEmpreendimento), v=String(o.fpCabos||"");
+        return '<div><div style="font-size:11.5px;color:var(--muted)">'+esc(r[0])+"</div>"+
+          '<select data-fpq style="margin-top:2px;max-width:230px"'+(podeEditarObra()?"":" disabled")+">"+
+          '<option value=""'+(v?"":" selected")+">"+esc(num(fe,2)+" (do tipo de empreendimento)")+"</option>"+
+          ["1","0,92"].map(function(x){ return '<option value="'+x+'"'+(v===x?" selected":"")+">"+(x==="1"?"1,00":x)+"</option>"; }).join("")+"</select></div>"; }
+      return '<div><div style="font-size:11.5px;color:var(--muted)">'+esc(r[0])+
       '</div><div class="mono" style="font-size:15px;margin-top:2px">'+esc(r[1])+"</div></div>"; }).join("")+"</div>"+
     '<div class="panel-b qt-opcoes"><label class="qt-chk"><input type="checkbox" id="chkQuedaTC"'+(quedaVerTC()?" checked":"")+"> Mostrar tensão e corrente</label>"+
     '<span class="note">Opcional, vale para a tela e para a impressão. A impressão sai uma folha por transformador, no modelo do formulário, com o croqui do circuito e o cabeçalho da obra.</span></div></div>';
@@ -3601,9 +3744,8 @@ function viewQueda(){
       "</tbody></table></div>";
 
     /* Rodapé do formulário. */
-    h+='<div class="panel-b grid g4" style="gap:10px;border-top:1px solid var(--line-2)">'+
-      [["Demanda existente",num(Number(o.demandaExistente)||0,2)+" kVA"],
-       ["Demanda projetada",num(d.noturna,2)+" kVA"],
+    h+='<div class="panel-b grid g3" style="gap:10px;border-top:1px solid var(--line-2)">'+
+      [["Demanda projetada",num(d.noturna,2)+" kVA"],
        ["Demanda diurna",num(d.diurna,2)+" kVA"],
        ["Demanda noturna",num(d.noturna,2)+" kVA"+
          (carr?" ("+num(carr.percentual,2)+" %)":"")+(corrente?" · "+num(corrente,4)+" A":"")]]
@@ -3931,7 +4073,7 @@ function viewCintasObra(){
 var SECOES_LISTA=["Rede de distribuição","Iluminação pública","Mergulho primário","Concretagem de postes","Aterramento temporário"];
 /* As três primeiras são as da planilha e aparecem sempre; as outras (homologação parte 02)
    só aparecem quando alguma linha da lista usa a seção. */
-function secoesVisiveis(linhas){ return SECOES_LISTA.filter(function(s,i){ return i<3||(linhas||[]).some(function(l){ var x=l.l||l; return x.secao===s; }); }); }
+function secoesVisiveis(linhas,semIP){ return SECOES_LISTA.filter(function(s,i){ if(semIP&&s==="Iluminação pública") return false; return i<3||(linhas||[]).some(function(l){ var x=l.l||l; return x.secao===s; }); }); }
 var BITOLAS_SUB=["50","70","95","120","150","185","240","300","400"];
 function fmtQtd(v){ if(v===null||v===undefined||v==="") return "—"; var n=Number(v); return Number.isInteger(n)?num(n,0):num(n,2); }
 function viewLista(){
@@ -3939,6 +4081,7 @@ function viewLista(){
   if(!o) return '<div class="empty"><h4>Obra não encontrada</h4></div>';
   o.trafos=o.trafos||[]; o.pontos=o.pontos||[]; o.trechos=o.trechos||[];
   var h=cabecalhoObra(o,"Quantidades de material da obra: as estruturas de cada poste vezes a composição de cada uma, mais cabos, ferragens e equipamentos, como a aba LISTA DE MATERIAIS da planilha.");
+  if(!abaNoEscopo(o,"lista")) return h+avisoForaEscopo(o,"lista");
   if(!items("lista_modelo").length||!items("composicao").length)
     return h+'<div class="panel"><div class="empty"><h4>Tabelas da lista não carregadas</h4>'+
       "<p>Faltam a composição das estruturas e as linhas da lista no banco. A carga é feita pelo seed do sistema.</p></div></div>";
@@ -3977,7 +4120,7 @@ function viewLista(){
   var porSec={}; SECOES_LISTA.forEach(function(s){ porSec[s]={itens:0,ajustes:0}; });
   L.linhas.forEach(function(l){ var s=porSec[l.secao]; if(!s) return; if(l.final) s.itens++; if(l.ajuste!==null) s.ajustes++; });
   var cls=["line-70","line-35","line-10","line-70","line-35"];
-  h+='<div class="grid g3" style="margin-bottom:14px">'+secoesVisiveis(L.linhas).map(function(s,i){
+  h+='<div class="grid g3" style="margin-bottom:14px">'+secoesVisiveis(L.linhas,L.semIP).map(function(s,i){
     return '<div class="stat '+cls[i%cls.length]+'"><div class="k">'+esc(s)+'</div><div class="v">'+porSec[s].itens+'</div><div class="f">'+
       (porSec[s].itens===1?"material":"materiais")+" com quantidade"+(porSec[s].ajustes?" · "+porSec[s].ajustes+" com ajuste manual":"")+"</div></div>"; }).join("")+"</div>";
 
@@ -3987,7 +4130,7 @@ function viewLista(){
     '<div class="tbl-wrap"><table class="lista-mat"><thead><tr><th class="num">Qtd. p/ cotação</th><th>Grupo</th><th class="num">Qtd. de projeto</th>'+
     '<th class="num" style="min-width:110px">Ajuste</th><th class="num">Qtd. final</th><th>Un.</th><th>Descrição</th><th>Fabricante</th><th>Fornecedor</th><th>'+(L.padrao?"Código Elektro":"GED")+"</th>"+
     '<th class="num">Valor unit.</th><th class="num">Valor total</th><th></th></tr></thead><tbody>';
-  secoesVisiveis(L.linhas).forEach(function(sec){
+  secoesVisiveis(L.linhas,L.semIP).forEach(function(sec){
     var ls=L.linhas.map(function(l,i){ return {l:l,i:i}; }).filter(function(x){ return x.l.secao===sec&&(ver==="todos"||x.l.final||x.l.ajuste!==null||x.l.projeto); });
     var n=L.linhas.filter(function(l){ return l.secao===sec&&l.final; }).length;
     h+='<tr class="secao-lista"><td colspan="13"><strong>'+esc(sec)+"</strong></td></tr>";
@@ -4089,6 +4232,7 @@ function viewCustos(){
   var o=S.rascunho;
   if(!o) return '<div class="empty"><h4>Obra não encontrada</h4></div>';
   var h=cabecalhoObra(o,"Preço de cada material, assessoria na compra, curva ABC, custo por estrutura e por metro de circuito, total de serviços, impostos de cada nota, custos operacionais e resultado líquido.");
+  if(!abaNoEscopo(o,"custos")) return h+avisoForaEscopo(o,"custos");
   if(!items("lista_modelo").length)
     return h+'<div class="panel"><div class="empty"><h4>Tabelas da lista não carregadas</h4><p>A carga é feita pelo seed do sistema.</p></div></div>';
   if(!(o.trechos||[]).length)
@@ -4124,7 +4268,7 @@ function viewCustos(){
     "</div></div>"+
     '<div class="tbl-wrap" style="max-height:620px"><table class="cotacao"><thead><tr><th>Descrição</th><th>Un.</th><th class="num">Qtd.</th><th class="num">Referência</th>'+
     '<th class="num">Preço unitário (R$)</th><th class="num">Valor total</th><th>Grupo de pagamento</th></tr></thead><tbody>';
-  secoesVisiveis(C.linhas).forEach(function(sec){
+  secoesVisiveis(C.linhas,C.L&&C.L.semIP).forEach(function(sec){
     var ls=C.linhas.filter(function(x){ return x.l.secao===sec&&(ver==="todos"||x.qtd); });
     h+='<tr class="secao-lista"><td colspan="7"><strong>'+esc(sec)+"</strong></td></tr>";
     var rotOrig={obra:"desta obra",antigo:"antigo",cadastro:"cadastro",ref:"ref."};
@@ -4760,19 +4904,22 @@ function tabelaDocumento(fonte,D,faltas){
   }
   if(fonte==="pontosCarta") return tabelaPontosCarta(D);
   if(fonte==="protecao"){
-    // Só os transformadores projetados (potência e poste da queda de tensão), com o elo da tabela,
-    // e as bases fusíveis do esforço mecânico, com poste e elo.
-    var tp=D.mi?Number(D.mi.tensaoPrimNominal):null, hp="";
-    var trs=(o.trafos||[]).map(function(tr,i){ return {n:numeroTrafo(tr,i), pot:Number(tr.potencia)||0, ponto:tr.ponto, elo:tr.potencia?eloDoTrafo(tr.potencia,tp):null}; });
-    hp+=trs.length?'<table class="doc-tab doc-curta"><tbody>'+trs.map(function(t){
-        return "<tr><td><strong>"+(t.elo?esc(t.elo):'<span class="doc-falta">elo</span>')+"</strong></td><td>para o transformador TR-"+esc(t.n)+" de "+(t.pot?esc(numTag(t.pot))+" kVA":'<span class="doc-falta">potência</span>')+
-          "</td><td>poste "+(t.ponto?esc(t.ponto):'<span class="doc-falta">ponto</span>')+"</td></tr>"; }).join("")+"</tbody></table>"
-      :'<p class="doc-nota">Nenhum transformador na obra.</p>';
-    var bf=(L.postes||[]).filter(function(P){ return ehChaveFusivel(P.equipamento); });
-    if(bf.length) hp+='<p class="doc-p">Bases fusíveis da rede, conforme o cálculo de esforço mecânico:</p><table class="doc-tab doc-curta"><tbody>'+bf.map(function(P){
-        var ds=descricaoEquipamento(P.equipamento).split(" - ")[0].toLowerCase();
-        return "<tr><td>poste <strong>"+esc(P.id)+"</strong></td><td>"+esc(ds?ds.charAt(0).toUpperCase()+ds.slice(1):P.equipamento)+"</td><td>elo "+(P.elo?"<strong>"+esc(P.elo)+"</strong>":'<span class="doc-falta">sem elo</span>')+"</td></tr>"; }).join("")+"</tbody></table>";
-    return hp;
+    // Uma tabela só, na ordem dos postes (homologação, 07/12/2026): os transformadores
+    // projetados, com o elo da tabela, e as bases fusíveis do esforço mecânico, com o elo.
+    var tp=D.mi?Number(D.mi.tensaoPrimNominal):null, lin=[];
+    var falta=function(t){ return '<span class="doc-falta">'+esc(t)+"</span>"; };
+    (o.trafos||[]).forEach(function(tr,i){
+      var n=numeroTrafo(tr,i), e=tr.potencia?eloDoTrafo(tr.potencia,tp):null;
+      lin.push({poste:tr.ponto, eq:"Transformador "+(/^\d+$/.test(n)?pad2(n):n), elo:e?esc(e):falta(tr.potencia?"elo":"potência")}); });
+    (L.postes||[]).filter(function(P){ return ehChaveFusivel(P.equipamento); }).forEach(function(P){
+      var g=String(P.elo||"").trim();
+      lin.push({poste:P.id, eq:"Base Fusível", elo:g?esc(eloNumerico(g)?g.replace(".",",")+"K":g):falta("sem elo")}); });
+    if(!lin.length) return '<p class="doc-nota">Nenhum transformador nem base fusível na obra.</p>';
+    var chave=function(x){ var v=String(x.poste===undefined||x.poste===null?"":x.poste); return /^\d+$/.test(v)?[0,Number(v),""]:[1,0,v]; };
+    lin.sort(function(a,b){ var ka=chave(a), kb=chave(b); return ka[0]-kb[0]||ka[1]-kb[1]||(ka[2]<kb[2]?-1:ka[2]>kb[2]?1:0); });
+    return '<table class="doc-tab"><thead><tr><th>Postes</th><th>Equipamentos</th><th>Elos</th></tr></thead><tbody>'+lin.map(function(x){
+      var v=String(x.poste===undefined||x.poste===null?"":x.poste);
+      return "<tr><td>"+(v?esc(/^\d+$/.test(v)?pad2(v):v):falta("ponto"))+"</td><td>"+esc(x.eq)+"</td><td>"+x.elo+"</td></tr>"; }).join("")+"</tbody></table>";
   }
   if(fonte==="luminarias"){
     var ls=L.linhas.filter(function(l){ return /^Lumin/i.test(l.material)&&Number(l.final); });
@@ -4909,6 +5056,7 @@ function montarDocumento(id,D,edit){
 var CSS_DOC="body{font-family:Arial,Helvetica,sans-serif;color:#111;margin:0}"+
   ".doc-pagina{max-width:180mm;margin:0 auto;padding:12mm 0;font-size:11pt;line-height:1.45}"+
   ".doc-timbre{text-align:center;border-bottom:1px solid #444;padding-bottom:6px;margin-bottom:14px;font-size:9.5pt}.doc-timbre strong{font-size:12pt;display:block}"+
+  ".doc-timbre.com-logo{display:flex;align-items:center;gap:12px}.doc-timbre-logo{max-height:16mm;max-width:45mm;object-fit:contain;flex:none}.doc-timbre.com-logo .doc-timbre-txt{flex:1}"+
   ".doc-titulo{text-align:center;font-size:13pt;letter-spacing:.06em;margin:6px 0 18px;text-transform:none}"+
   ".doc-h{font-size:11.5pt;margin:16px 0 6px}.doc-h2{font-size:11pt;margin:12px 0 4px 18px}"+
   ".doc-p{text-align:justify;margin:6px 0}.doc-recuo{text-indent:2.5em}.doc-forte{font-weight:700}.doc-direita{text-align:right}"+
@@ -5265,9 +5413,13 @@ function baixarArquivo(blob,nome){
 function nomeArquivoObra(o,sufixo){ return (String(o.empreendimento||"obra").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^A-Za-z0-9]+/g,"-").replace(/^-|-$/g,"")||"obra")+"-"+sufixo; }
 /* As abas da obra em tabelas, para o Excel e para o PDF. rota diz de qual aba do sistema cada uma sai. */
 function relatoriosObra(o){
+  return relatoriosTodos(o).filter(function(r){ return abaNoEscopo(o,r.rota); });
+}
+function relatoriosTodos(o){
   var R=[], vazio=!(o.trechos||[]).length;
   var fd=[]; FD.forEach(function(sec){ fd.push({secao:sec.titulo}); sec.campos.forEach(function(c){
     if(c.verSe&&!c.verSe(o)) return; var v=o[c.k];
+    if(c.tipo==="imagem") v=v?"imagem anexada":"";
     if(c.tipo==="ligacao"&&v) v=nomeLigacao(v); if(c.tipo==="date"&&v) v=dataBR(v);
     fd.push([c.l,v===undefined||v===null?"":(typeof v==="number"?v:String(v))]); }); });
   R.push({rota:"folha",nome:"Folha de dados",colunas:[{t:"Campo",w:58},{t:"Valor",w:60}],linhas:fd});
@@ -5298,7 +5450,7 @@ function relatoriosObra(o){
   // Lista no padrão Elektro: o código da Elektro na primeira coluna.
   var pre=L.padrao?[{t:"Código Elektro",w:14}]:[], vz=L.padrao?[""]:[];
   R.push({rota:"lista",nome:"Lista de materiais",colunas:pre.concat([{t:"Descrição",w:60},{t:"Un.",w:6},{t:"Qtd. de projeto",w:14,f:"q"},{t:"Ajuste",w:9,f:"q"},{t:"Qtd. p/ cotação",w:14,f:"q"},{t:"Valor unit. (R$)",w:14,f:"2"},{t:"Grupo de pagamento",w:18},{t:"Valor total (R$)",w:16,f:"2"}]),
-    linhas:ll,totais:secoesVisiveis(C.linhas).map(function(s){ return vz.concat(["Subtotal "+s.toLowerCase(),"","","","","","",C.subtotais[s]||0]); }).concat([vz.concat(["Total de materiais","","","","","","",C.materiais])])});
+    linhas:ll,totais:secoesVisiveis(C.linhas,C.L&&C.L.semIP).map(function(s){ return vz.concat(["Subtotal "+s.toLowerCase(),"","","","","","",C.subtotais[s]||0]); }).concat([vz.concat(["Total de materiais","","","","","","",C.materiais])])});
   var sv=C.servicos, op=C.operacionais;
   R.push({rota:"custos",nome:"Custos e resultado",colunas:[{t:"Item",w:48},{t:"Valor (R$)",w:18,f:"2"},{t:"% do total de serviços",w:22}],
     linhas:[["Total de materiais",C.materiais,""]].concat(C.assessoriaMateriais.valor?[["Assessoria na compra de materiais",C.assessoriaMateriais.valor,num(C.assessoriaMateriais.pct*100,2)+"% dos materiais"]]:[]).concat([["Total de serviços",sv.total||0,""],["Valor do contrato",C.contrato,""],
@@ -5366,8 +5518,35 @@ function imprimirAbaObra(){
    ========================================================================== */
 function timbreEmpreiteira(o){
   if(!o||o.impressao!=="Folha timbrada") return "";
-  return '<div class="doc-timbre"><strong>'+esc(o.empreiteira||"")+"</strong><div>"+esc([("Rua "+(o.ruaEmp||"")+" "+(o.numEmp||"")).trim(),o.bairroEmp?"Bairro "+o.bairroEmp:"",
-    [nomeMunicipio(o.munEmp),o.ufEmp].filter(Boolean).join("-"),o.cepEmp?"CEP "+o.cepEmp:"",o.emailEmp?"E-mail "+o.emailEmp:"",o.telEmp?"Telefone(s) "+o.telEmp:""].filter(function(x){ return x&&x!=="Rua"; }).join(", "))+"</div></div>";
+  var logo=/^data:image\//.test(o.logoEmp||"")?'<img class="doc-timbre-logo" src="'+esc(o.logoEmp)+'" alt="">':"";
+  return '<div class="doc-timbre'+(logo?" com-logo":"")+'">'+logo+'<div class="doc-timbre-txt"><strong>'+esc(o.empreiteira||"")+"</strong><div>"+esc([("Rua "+(o.ruaEmp||"")+" "+(o.numEmp||"")).trim(),o.bairroEmp?"Bairro "+o.bairroEmp:"",
+    [nomeMunicipio(o.munEmp),o.ufEmp].filter(Boolean).join("-"),o.cepEmp?"CEP "+o.cepEmp:"",o.emailEmp?"E-mail "+o.emailEmp:"",o.telEmp?"Telefone(s) "+o.telEmp:""].filter(function(x){ return x&&x!=="Rua"; }).join(", "))+"</div></div></div>";
+}
+/* Reduz a imagem escolhida para caber em larg x alt (sem aumentar) e devolve
+   em data URL: PNG, que guarda o fundo transparente; JPG se o PNG ficar grande. */
+function reduzirImagem(arquivo,larg,alt,pronto){
+  var leitor=new FileReader();
+  leitor.onerror=function(){ pronto(null); };
+  leitor.onload=function(){
+    var im=new Image();
+    im.onerror=function(){ pronto(null); };
+    im.onload=function(){
+      var w=im.naturalWidth||im.width, h=im.naturalHeight||im.height;
+      if(!w||!h) return pronto(null);
+      var f=Math.min(1,larg/w,alt/h), cv=document.createElement("canvas");
+      cv.width=Math.max(1,Math.round(w*f)); cv.height=Math.max(1,Math.round(h*f));
+      var cx=cv.getContext("2d"); cx.drawImage(im,0,0,cv.width,cv.height);
+      var url=cv.toDataURL("image/png");
+      if(url.length>250000){
+        var cv2=document.createElement("canvas"); cv2.width=cv.width; cv2.height=cv.height;
+        var c2=cv2.getContext("2d"); c2.fillStyle="#fff"; c2.fillRect(0,0,cv2.width,cv2.height); c2.drawImage(cv,0,0);
+        url=cv2.toDataURL("image/jpeg",0.88);
+      }
+      pronto(url);
+    };
+    im.src=leitor.result;
+  };
+  leitor.readAsDataURL(arquivo);
 }
 /* Cabeçalho com os dados da obra, comum à queda e ao esforço. */
 function dadosObraImpressao(o){
@@ -5499,7 +5678,7 @@ function cabecalhoQueda(o,x,d,ctx,carr){
     "<tr>"+cel("Primária",ctx.tensaoPrim?num(ctx.tensaoPrim,1)+"kV":"")+cel("Potência definida",tr.potencia?num(tr.potencia,1)+"kVA":"")+
       cel("Tipo de consumidor",tipoCons)+cel("Potência",lums.join(" / "))+cel("Total carga especial",tot.cargaEspecial?num(tot.cargaEspecial,2)+"kVA":"0")+"</tr>"+
     "<tr>"+cel("Secundário",ctx.tensaoNominal?num(ctx.tensaoNominal,0)+"/"+num(ctx.tensaoFN,0)+"V":"")+cel("Carregamento",carregamento)+
-      cel("Quantidade",num(nCons,0))+cel("Quantidade",num((tot.lumT1||0)+(tot.lumT2||0),0))+cel("Fator de potência",num(ctx.fatorPotencia||1,2))+
+      cel("Qtde",num(nCons,0))+cel("Qtde",num((tot.lumT1||0)+(tot.lumT2||0),0))+cel("Fator de potência",num(elk?(ctx.fatorPotencia||1):(ctx.fpCabos||1),2))+
       cel(elk?"Q.T. máx. horiz. cresc.":"Q.T. máxima",num(pior,cas)+"%")+"</tr>"+
     "</tbody></table>";
   return h;
@@ -5532,12 +5711,12 @@ function folhaQueda(o,x,n,total,ctx,tc,data){
 
   var fora=r.trechos.some(function(t){ return t.excedeQueda||(tc&&t.excedeCorrente); });
   var dem=elk?
-    [["Demanda existente",num(Number(o.demandaExistente)||0,2)+" kVA"],["Carregamento",num(d.carregamento||0,2)+" kVA"],
+    [["Carregamento",num(d.carregamento||0,2)+" kVA"],
      ["Potência pela Tab. 19",d.sugerido?num(d.sugerido.potencia,1)+" kVA":"—"],["Limite de queda",ctx.limiteSec?num(ctx.limiteSec,1)+" %":"—"]]:
-    [["Demanda existente",num(Number(o.demandaExistente)||0,2)+" kVA"],["Demanda projetada",num(d.noturna,2)+" kVA"],
+    [["Demanda projetada",num(d.noturna,2)+" kVA"],
      ["Demanda noturna",num(d.noturna,2)+" kVA"+(carr?" ("+num(carr.percentual,2)+" %)":"")],["Demanda diurna",num(d.diurna,2)+" kVA"]];
-  h+='<table class="qt-dem"><tbody><tr><td><b>'+esc(dem[0][0])+"</b>"+esc(dem[0][1])+"</td><td><b>"+esc(dem[1][0])+"</b>"+esc(dem[1][1])+"</td></tr>"+
-    "<tr><td><b>"+esc(dem[2][0])+"</b>"+esc(dem[2][1])+"</td><td><b>"+esc(dem[3][0])+"</b>"+esc(dem[3][1])+"</td></tr></tbody></table>";
+  var celDem=function(x){ return x?"<td><b>"+esc(x[0])+"</b>"+esc(x[1])+"</td>":"<td></td>"; };
+  h+='<table class="qt-dem"><tbody><tr>'+celDem(dem[0])+celDem(dem[1])+"</tr><tr>"+celDem(dem[2])+celDem(dem[3])+"</tr></tbody></table>";
   if(fora) h+='<div class="qt-obs">* Acima do limite da folha de dados'+(ctx.limiteSec?" (rede secundária "+num(ctx.limiteSec,1)+" %"+(ctx.limiteIP?", iluminação pública "+num(ctx.limiteIP,1)+" %":"")+")":"")+(tc?" ou da corrente do cabo":"")+".</div>";
   h+='<div class="qt-ass"><span>Preparado por<i></i></span><span>Visto<i></i></span><span>Em<i class="qt-curto"></i></span></div>';
   return h+"</div></section>";
@@ -5717,7 +5896,7 @@ function validarObraCompleta(o){
       }
     }
   }
-  return r;
+  return r.filter(function(x){ return abaNoEscopo(o,x.aba); });
 }
 function viewValidacao(){
   var o=S.rascunho;
@@ -6077,8 +6256,8 @@ function audLista(a,o,aud){
     var e=p.extra||{}, v=null, f="", txt="";
     var vaos=function(fn){ var s=0, ls=[]; (o.trechos||[]).forEach(function(t){ var c=Number(t.comprimento)||0; if(c&&fn(t)){ s+=c; ls.push(t.de+"–"+t.para+" "+num(c)+" m"); } }); return {s:s,ls:ls}; };
     if(e.t==="cabo"){
-      var trA={}; (o.trafos||[]).forEach(function(tr){ trA[String(tr.id)]=1; });
-      var vb=vaos(function(t){ return (t.classificacao==="P"||t.classificacao==="S"||t.classificacao==="IP")&&(trA[String(t.trafo||"")]||t.bitola)&&String(t.bitola||o.caboSecundario||"")===e.bitola; });
+      var nq=vaosNaQueda(o), ts=o.trechos||[];
+      var vb=vaos(function(t){ return (t.classificacao==="P"||t.classificacao==="S"||t.classificacao==="IP")&&nq[ts.indexOf(t)]!==undefined&&String(t.bitola||o.caboSecundario||"")===e.bitola; });
       var nr=0; L.postes.forEach(function(P){ P.rabichos.forEach(function(b){ if(String(b)===e.bitola) nr++; }); });
       v=arredCima(vb.s*(1+par.folgaSec)+nr*par.rabicho*(1+par.folgaSec));
       f="Cabo = (Σ vãos de "+e.bitola+" mm² + rabichos × "+num(par.rabicho,1)+" m) × (1 + "+num(par.folgaSec*100,0)+"%), para cima";
@@ -6136,7 +6315,7 @@ function audLista(a,o,aud){
   var proj=l.regra.arred?arredCima(total):Number(Number(total).toPrecision(15));
   if(l.mergulho) proj=0;
   var pt2=a.passo({t:"Quantidade de projeto",f:"Projeto = soma das parcelas"+(l.regra.arred?", arredondada para cima":""),
-    v:l.mergulho?"Linha do mergulho → 0 sem os dados do ramal subterrâneo":"Soma = "+fmtQtd(total)+(l.regra.arred?" → "+fmtQtd(proj):""),r:fmtQtd(proj)});
+    v:l.mergulho?"Linha do mergulho → 0 sem o vão de mergulho correspondente":"Soma = "+fmtQtd(total)+(l.regra.arred?" → "+fmtQtd(proj):""),r:fmtQtd(proj)});
   a.confere(pt2,"Quantidade de projeto",proj,l.projeto);
   var fin=l.ajuste!==null?l.ajuste:proj, cot=fin?arredCima(fin+fin*l.margem):0;
   var pf=a.passo({t:"Quantidade final e para cotação",f:"Final = ajuste digitado, se houver; senão projeto\nCotação = final + final × margem do grupo, para cima",
@@ -6327,7 +6506,7 @@ function audFolha(a,o){
   a.sec("Fatores do tipo de empreendimento");
   var e=empreendimentoInfo(o.tipoEmpreendimento), fp=e?e.fatorPotencia:1;
   a.passo({t:"Fator de potência",
-    txt:"Corrige a parcela dos consumidores na demanda e escolhe a coluna da queda unitária do cabo.",
+    txt:"Corrige a parcela dos consumidores na demanda. Também escolhe a coluna da queda unitária do cabo quando o fator de potência dos cabos está em branco nos parâmetros de cálculo.",
     f:"FP = fator de potência do tipo de empreendimento (1 quando o tipo não está cadastrado)",
     v:"Tipo "+(o.tipoEmpreendimento||"(em branco)")+" → FP = "+num(fp,2),r:num(fp,2),
     fonte:"Tabelas normativas, Tipos de empreendimento"});
@@ -6373,7 +6552,7 @@ function audCircuito(o,trafoId){
   var raiz=tr&&tr.ponto?String(tr.ponto):null;
   var pts={}; (o.pontos||[]).forEach(function(p){ pts[String(p.id)]=p; });
   // Vãos do transformador, sem os só de primária; o sentido digitado não importa.
-  var lig=(o.trechos||[]).filter(function(t){ return String(t.trafo||"")===String(trafoId)&&t.de&&t.para&&t.classificacao!=="PR"; });
+  var lig=(o.trechos||[]).filter(function(t){ return String(t.trafo||"")===String(trafoId)&&t.de&&t.para&&t.classificacao!=="PR"&&t.classificacao!=="M"; });
   var filhos={}, ordem=[], visto={}, gasto=lig.map(function(){ return false; });
   if(raiz){
     var fila=[raiz]; visto[raiz]=1; ordem.push(raiz);
@@ -6618,7 +6797,7 @@ function audRefazQueda(o,D){
       var jus=motivo==="laço na rede"?(carga[fim]||0):abaixo(fim,{},lista);
       var comp=vaos.reduce(function(s,v){ return s+(Number(v.comprimento)||0); },0);
       var bruto=(local/2+jus)*comp/100, mom=Math.trunc(bruto*100)/100;
-      var bitola=bit(vaos[0]), coef=coefCabo(bitola,ctx.tensaoNominal,ctx.fatorPotencia);
+      var bitola=bit(vaos[0]), coef=coefCabo(bitola,ctx.tensaoNominal,ctx.fpCabos);
       var queda=coef===null?null:cortar(mom*coef,ctx.funcao,ctx.casas);
       var ac=queda===null?acum:cortar(acum+queda,ctx.funcao,ctx.casas);
       var V=ctx.tensaoNominal, tensao=V?V-V*ac/100:null;
@@ -6711,11 +6890,11 @@ function audQueda(a,o,aud){
       "= "+num(x.bruto,4)+" → "+num(x.momento,2)+" (truncado)"]),
     r:num(x.momento,2),txt:"Como na planilha, o total é truncado em duas casas, sem arredondar."});
   a.confere(pm,chave+"total do trecho",x.momento,t.momento);
-  var fpV=Number(ctx.fatorPotencia);
+  var fpV=Number(ctx.fpCabos), fpEsc=!!String(o.fpCabos||"").trim();
   var pq=a.passo({t:"Queda unitária do cabo",
-    f:"Queda unitária = GED 3667 Tab. 4.1, na linha do cabo\nColuna 380 V se a tensão passa de 275 V, senão 220 V · coluna fp 1 se FP = 1, senão fp 0,92",
+    f:"Queda unitária = GED 3667 Tab. 4.1, na linha do cabo\nColuna 380 V se a tensão passa de 275 V, senão 220 V · coluna fp 1 se o fator de potência dos cabos é 1, senão fp 0,92",
     v:"Tensão "+(V?num(V,0)+" V":"—")+(Number(V)>275?" > 275 → coluna 380 V":" ≤ 275 → coluna 220 V")+"\n"+
-      "FP "+num(fpV,2)+(fpV===1?" = 1 → coluna fp 1":" ≠ 1 → coluna fp 0,92")+"\n"+
+      "Fator de potência dos cabos "+num(fpV,2)+(fpEsc?" (parâmetros de cálculo)":" (do tipo de empreendimento)")+(fpV===1?" → coluna fp 1":" → coluna fp 0,92")+"\n"+
       "Cabo "+(x.bitola||"sem bitola")+(x.semBitola?" (padrão da folha, o vão está sem bitola)":"")+" → "+(x.coef===null?"sem valor":num(x.coef,4)),
     r:x.coef===null?"sem coeficiente":num(x.coef,4),fonte:"Tabelas normativas, Cabos — queda de tensão",
     alerta:x.coef===null?"O cabo não tem coeficiente nessa coluna: a queda do trecho fica em branco.":null});
@@ -7067,15 +7246,18 @@ function audEsforco(a,o,aud){
     if(t.classificacao==="M"){ merg.push(i); return; }
     (t.classificacao==="P"||t.classificacao==="PR"?prim:sec).push(i);
   });
+  // Poste de mergulho sem vão aéreo: o mergulho conta como primário e secundário (fim de linha).
+  var mergComoP=!prim.length&&!sec.length&&merg.length?merg[0]:null;
+  if(mergComoP!==null){ prim.push(mergComoP); merg=merg.slice(1); }
   var ordem=prim.concat(sec).slice(0,4);
-  var mkV=function(i){ var t=o.trechos[i], bit=t.bitola||(o.caboSecundario||null);
-    var pr=t.classificacao==="P"||t.classificacao==="PR", neu=t.classificacao==="N"||t.classificacao==="PR";
-    return {t:t,i:i,outro:String(t.de)===id?String(t.para):String(t.de),neutro:neu,
+  var mkV=function(i){ var t=o.trechos[i], cl=i===mergComoP?"P":t.classificacao, bit=t.classificacao==="M"?(o.caboSecundario||null):(t.bitola||(o.caboSecundario||null));
+    var pr=cl==="P"||cl==="PR", neu=cl==="N"||cl==="PR";
+    return {t:t,i:i,cl:cl,outro:String(t.de)===id?String(t.para):String(t.de),neutro:neu,
       tagP:pr?(ctx.caboPrim||null):null,bitola:bit,tagS:neu?null:tagSecundario(bit),tagN:neu?"A1/0":null}; };
   var vaos=ordem.map(mkV);
   var rot=function(i){ return rotuloVao(o,id,mkV(i)); };
   var pv=a.passo({t:"Vãos que chegam ao poste",
-    f:"Ordem = trechos primários do poste, depois os só secundários, na ordem da grade de trechos; mergulho fica fora; no máximo 4\nTag do secundário = cabo multiplexado da GED 3648 com a bitola do trecho",
+    f:"Ordem = trechos primários do poste, depois os só secundários, na ordem da grade de trechos; mergulho fica fora, a não ser que seja o único vão do poste (aí conta como primário e secundário, fim de linha); no máximo 4\nTag do secundário = cabo multiplexado da GED 3648 com a bitola do trecho",
     v:"Primários: "+(prim.map(rot).join(", ")||"nenhum")+"\nSó secundários: "+(sec.map(rot).join(", ")||"nenhum")+
       (merg.length?"\nMergulho (fora da conta): "+merg.map(rot).join(", "):"")+"\n"+
       vaos.map(function(v,i){ return "Vão "+(i+1)+" = "+rotuloVao(o,id,v)+" · primário "+(v.tagP||"—")+" · secundário "+
@@ -7084,7 +7266,7 @@ function audEsforco(a,o,aud){
     alerta:prim.length+sec.length>4?"Mais de quatro vãos: a conta considera só os quatro primeiros.":null});
   a.confere(pv,"Ordem dos vãos",ordem.join(","),r.vaos.map(function(v){ return v.indice; }).join(","));
 
-  var nPrim=vaos.filter(function(v){ return !!v.tagP||v.t.classificacao==="P"||v.t.classificacao==="PR"; }).length;
+  var nPrim=vaos.filter(function(v){ return !!v.tagP||v.cl==="P"||v.cl==="PR"; }).length;
   var crus=[p.ang12,p.ang23,p.ang34];
   var angs=crus.map(function(x){ return audVazio(x)?null:Number(x); });
   if(vaos.length===2&&angs[0]===null) angs[0]=180;
@@ -7329,7 +7511,7 @@ function audEsforco(a,o,aud){
   var cel=vaos.map(function(v){ return v.neutro?"N":(v.tagS?String(v.tagS).slice(0,-1)+suf:""); });
   var nSec=cel.filter(Boolean).length, regra=null, motivo="";
   if(!vaos.some(function(v){ return !!v.tagS||v.neutro; })) motivo="Nenhum vão com secundário → sem estrutura secundária";
-  else if(vaos[0]&&(vaos[0].t.classificacao==="P"||vaos[0].t.classificacao==="PR")&&!cel[0]) motivo="Vão 1 com primário e sem secundário → a planilha pede o cabo secundário desse vão";
+  else if(vaos[0]&&(vaos[0].cl==="P"||vaos[0].cl==="PR")&&!cel[0]) motivo="Vão 1 com primário e sem secundário → a planilha pede o cabo secundário desse vão";
   else if(nSec>=4){ motivo="Quatro vãos secundários → a planilha pede a estrutura digitada"; }
   else if(trafo){ regra=nomeEstrutura("ITA.ITA"); motivo="Poste do transformador "+trafo.id+" → os circuitos começam aqui para os dois lados: ITA.ITA, como na planilha"; }
   var chave=(cel[0]||"")+(cel[1]||"")+(cel[2]||""), codigo=null, faixaS=null, linhaCod=null, linhaEst=null, ds=null;
@@ -8087,8 +8269,14 @@ var TAB={
        if(m&&q>0) l.push({material:m,qtd:q}); });
      rec.materiais=l; },
    validar:function(rec,idx,lista){
-     var cad={}; items("materiais").forEach(function(m){ cad[m.descricao]=1; });
-     var fora=(rec.materiais||[]).filter(function(m){ return !cad[m.material]; }).map(function(m){ return m.material; });
+     /* Só trava material novo (incluído ou com o nome trocado agora) que não existe no
+        cadastro. O que a estrutura já tinha não impede salvar outra mudança, como a
+        quantidade. Nome igual ao do cadastro a menos de maiúscula ou espaço é corrigido. */
+     var norm=function(x){ return String(x||"").trim().replace(/\s+/g," ").toLowerCase(); };
+     var cad={}, cadN={}; items("materiais").forEach(function(m){ cad[m.descricao]=1; cadN[norm(m.descricao)]=m.descricao; });
+     var antes={}; ((idx>=0&&lista[idx]&&lista[idx].materiais)||[]).forEach(function(m){ antes[m.material]=1; });
+     (rec.materiais||[]).forEach(function(m){ if(!cad[m.material]&&cadN[norm(m.material)]) m.material=cadN[norm(m.material)]; });
+     var fora=(rec.materiais||[]).filter(function(m){ return !cad[m.material]&&!antes[m.material]; }).map(function(m){ return m.material; });
      if(fora.length) return "Fora do cadastro de materiais: "+fora.slice(0,3).join("; ")+(fora.length>3?"…":"")+". Use Cadastrar material novo, abaixo da lista.";
      var vis={}, rep=(rec.materiais||[]).filter(function(m){ if(vis[m.material]) return true; vis[m.material]=1; return false; }).map(function(m){ return m.material; });
      if(rep.length) return "Material repetido na composição: "+rep[0]+". Deixe uma linha só, com a quantidade total.";
@@ -8202,7 +8390,7 @@ function textoRegra(it){
       trafos:"transformadores "+(e.ate?"até "+e.ate:"acima de "+e.acima)+" kVA × "+e.fator,cinta:"cintas de Ø"+e.diametro+" mm",
       suporte:"suporte de transformador Ø"+e.diametro+" mm",poste:"postes "+e.poste,trafo:"transformadores de "+num(e.potencia)+" kVA",
       elo:"elo "+e.numero+" na coluna Elos e alterações × 3",eloTrafo:"elo dos transformadores × 3",lamina:"LD na coluna Elos e alterações × 3",
-      cobreSub:"circuitos subterrâneos",mergulho:"mergulho: zero sem os dados do ramal subterrâneo",tora:"tora: zero, como na planilha"}[e.t];
+      cobreSub:"circuitos subterrâneos",mergulho:"mergulho: pelos vãos com a classificação Mergulho (comprimento + 3%)",tora:"tora: zero, como na planilha"}[e.t];
     if(t) p.push(t);
   });
   return (p.join(" + ")||"—")+(it.arred?", arredondado para cima":"");
@@ -8560,18 +8748,25 @@ function editarRegistro(rota,idx,clonar){
 async function renomearMaterial(velho,novo){
   var de=String(velho&&velho.descricao||""), para=String(novo&&novo.descricao||"");
   if(!de||!para||de===para) return;
-  // Composição e lista são normativas: a troca vai para o rascunho delas. Preço de referência é cadastro comum.
-  var rasc=[], gravou=[];
-  var trocaRasc=function(k,fn){ var c=catTela(k), l=(c&&c.items)||[], a=JSON.stringify(l);
+  /* Composição e lista são normativas. Para não ficarem com o nome antigo (o que
+     trava o Salvar delas e tira o preço da lista), a troca é publicada na hora como
+     revisão vigente hoje, quando a tabela não tem outra alteração pendente. Se tem,
+     a troca vai para o rascunho e o sistema avisa que falta publicar (07/12/2026). */
+  var rasc=[], gravou=[], publicou=[];
+  var trocaRasc=function(k,fn){ var c=catTela(k), l=(c&&c.items)||[], a=JSON.stringify(l), tinha=!!rascunhoDe(k);
     var n=l.map(function(x){ x=JSON.parse(JSON.stringify(x)); fn(x); return x; });
-    if(JSON.stringify(n)!==a){ abrirRascunho(k).items=n; rasc.push(k); } };
-  trocaRasc("composicao",function(x){ (x.materiais||[]).forEach(function(m){ if(m.material===de) m.material=para; }); });
-  trocaRasc("lista_modelo",function(x){ if(x.material===de) x.material=para; });
+    if(JSON.stringify(n)===a) return;
+    abrirRascunho(k).items=n;
+    if(tinha){ rasc.push(k); return; }
+    return publicarRascunho(k,{versao:"Troca de nome: "+de+" → "+para,data:hojeISO(),atualizadoEm:new Date().toISOString(),atualizadoPor:S.sess.nome},hojeISO())
+      .then(function(){ publicou.push(k); }).catch(function(e){ rasc.push(k); toast(falhaGravacao(e)); }); };
+  await trocaRasc("composicao",function(x){ (x.materiais||[]).forEach(function(m){ if(m.material===de) m.material=para; }); });
+  await trocaRasc("lista_modelo",function(x){ if(x.material===de) x.material=para; });
   if(items("precos_referencia").some(function(x){ return x.material===de; })){
     try{ await gravarCadastro("precos_referencia",function(d){ (d.items||[]).forEach(function(x){ if(x.material===de) x.material=para; }); }); gravou.push("precos_referencia"); }
     catch(e){ toast(falhaGravacao(e)); }
   }
-  var todas=gravou.concat(rasc);
+  var todas=gravou.concat(publicou).concat(rasc);
   if(todas.length){ await Store.registrar("Renomeou material","materiais",de+" → "+para+" (também em "+todas.map(function(k){ return NOME_TABELA[k]||k; }).join(", ")+")");
     toast("Descrição trocada também em "+todas.map(function(k){ return NOME_TABELA[k]||k; }).join(", ")+(rasc.length?". Publique a revisão de "+rasc.map(function(k){ return NOME_TABELA[k]||k; }).join(" e ")+" para valer.":"")); render(); }
 }
@@ -8798,6 +8993,7 @@ function ligarEventos(){
       if(s.id!=="empreiteira") return;
       s.campos.forEach(function(c){ if(fonte[c.k]!==undefined&&fonte[c.k]!=="") o[c.k]=fonte[c.k]; });
     });
+    if(fonte&&fonte.logoEmp) o.logoEmp=fonte.logoEmp;
     try{ await Store.salvarObra(o); }catch(e){ return toast(e.message); }
     S.obras.push(o);
     await Store.registrar("Criou obra",o._id,"Nova obra");
@@ -8961,6 +9157,8 @@ function ligarEventos(){
   var ctc=document.getElementById("chkQuedaTC");
   if(ctc) ctc.addEventListener("change",function(){ S.quedaTC=ctc.checked; try{ localStorage.setItem("gpo.quedaTC",S.quedaTC?"1":"0"); }catch(e){} render(); });
   document.querySelectorAll("[data-imp-trafo]").forEach(function(b){ b.addEventListener("click",function(){ if(S.rascunho) imprimirQuedaObra(S.rascunho,b.getAttribute("data-imp-trafo")); }); });
+  var fpq=document.querySelector("[data-fpq]");
+  if(fpq) fpq.addEventListener("change",function(){ if(!S.rascunho) return; S.rascunho.fpCabos=fpq.value; render(); });
   var bie=document.getElementById("btnImpEsforco"); if(bie) bie.addEventListener("click",function(){ if(S.rascunho) imprimirEsforcoObra(S.rascunho); });
   document.querySelectorAll("[data-ir-aba]").forEach(function(b){ b.addEventListener("click",function(){ S.route=b.getAttribute("data-ir-aba"); render(); }); });
   var bcp=document.getElementById("btnCustosPadrao"); if(bcp) bcp.addEventListener("click",salvarCustosPadrao);
@@ -9083,11 +9281,28 @@ function ligarEventos(){
   });
   focarGuardado();
 
+  /* Logo da folha timbrada: a imagem é reduzida e guardada na própria obra. */
+  document.querySelectorAll("[data-img]").forEach(function(inp){
+    inp.addEventListener("change",function(){
+      var f=inp.files&&inp.files[0], k=inp.getAttribute("data-img");
+      if(!f) return;
+      if(!/^image\//.test(f.type||"")) return toast("Escolha uma imagem PNG ou JPG.");
+      reduzirImagem(f,900,300,function(url){
+        if(!url) return toast("Não foi possível ler essa imagem.");
+        var o=S.rascunho; if(!o) return;
+        o[k]=url; render();
+      });
+    });
+  });
+  document.querySelectorAll("[data-img-tirar]").forEach(function(b){
+    b.addEventListener("click",function(){ var o=S.rascunho; if(!o) return; o[b.getAttribute("data-img-tirar")]=""; render(); });
+  });
+
   /* Repete os dados da empreiteira da obra gravada mais recentemente. */
   var bre=document.getElementById("btnRepetirEmp");
   if(bre) bre.addEventListener("click",function(){
     var o=S.rascunho; if(!o) return;
-    var campos=[]; FD.forEach(function(s){ if(s.id==="empreiteira") campos=s.campos.map(function(c){ return c.k; }); });
+    var campos=["logoEmp"]; FD.forEach(function(s){ if(s.id==="empreiteira") campos=campos.concat(s.campos.map(function(c){ return c.k; })); });
     var fonte=null, melhor="";
     S.obras.forEach(function(x){
       if(x._id===o._id||!x.empreiteira) return;

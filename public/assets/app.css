@@ -357,6 +357,9 @@ table.crono select{padding:3px 4px}
 .doc-folha .doc-pagina{background:#fff;color:#111;max-width:210mm;margin:0 auto;padding:16mm 15mm;box-shadow:0 2px 10px rgba(0,0,0,.12);font-family:Arial,Helvetica,sans-serif;font-size:10.5pt;line-height:1.45}
 .doc-folha .doc-timbre{text-align:center;border-bottom:1px solid #444;padding-bottom:6px;margin-bottom:14px;font-size:9pt}
 .doc-folha .doc-timbre strong{font-size:11.5pt;display:block}
+.doc-folha .doc-timbre.com-logo{display:flex;align-items:center;gap:12px}
+.doc-folha .doc-timbre-logo{max-height:16mm;max-width:45mm;object-fit:contain;flex:none}
+.doc-folha .doc-timbre.com-logo .doc-timbre-txt{flex:1}
 .doc-folha .doc-titulo{text-align:center;font-size:13pt;letter-spacing:.06em;margin:6px 0 18px;color:#111}
 .doc-folha .doc-h{font-size:11pt;margin:16px 0 6px;color:#111}
 .doc-folha .doc-h2{font-size:10.5pt;margin:12px 0 4px 18px;color:#111}
@@ -435,3 +438,8 @@ details.analise[open]>summary h3::before{transform:rotate(90deg)}
 /* Preço automático aparece como sugestão (placeholder), mais claro que o preço digitado na obra. */
 input[data-preco]::placeholder{color:var(--muted);opacity:.75}
 .pill.orig{display:inline-block;min-width:78px;text-align:center}
+
+/* Campo de imagem da folha de dados (logo da folha timbrada) */
+.img-campo{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:40px}
+.img-campo img{max-height:56px;max-width:220px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:6px;padding:4px}
+.img-campo .img-vazio{font-size:12.5px;color:var(--muted)}

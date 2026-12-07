@@ -133,8 +133,13 @@ nada e não desfaz o que tiver sido alterado depois. Mudanças até esta versão
 
 - estrutura secundária D1D1 até 90°: `IA` no lugar de `IF.IF.1` (regra de norma);
 - material **Estribo para Jampe**, na lista (seção Aterramento temporário) e
-  em todas as composições de chave, um por chave (editável na composição);
+  nas composições de chave, um por chave (editável na composição). Desde
+  07/12/2026 só nas bases fusíveis e chaves facas: sai das estruturas de
+  transformador;
 - areia, cimento e pedra na seção **Concretagem de postes** da lista;
+- composição e lista com os mesmos nomes do cadastro de materiais (o que só
+  difere em maiúscula ou espaço passa a usar o nome do cadastro; material que
+  falta no cadastro é incluído com os dados da carga);
 - listas da Elektro (homologação parte 03): materiais e fichas das estruturas
   do Proredis, a equivalência de estruturas planilha → Elektro e o código
   Elektro em cada material do cadastro. Cadastro que já existir no banco fica
