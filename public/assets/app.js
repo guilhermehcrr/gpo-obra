@@ -1701,7 +1701,10 @@ function postePlanilha(obra,r,ctx,par,ligacao){
   else { at=""; porque="nenhuma condição"; }
   // Chave das ferragens do secundário (alças, laços, conectores): estrutura + cabos dos vãos 1 a 3.
   var c3=function(c){ return !c?"":(/^\d+$/.test(c)?c:"N"); };
-  var chaveSec=r.estruturaSec?String(r.estruturaSec)+c3(cel[0])+c3(cel[1])+c3(cel[2]):"";
+  // No poste do transformador a ITA.ITA procura a tabela como ITA (resposta do João, 07/12).
+  var estSec=r.estruturaSec?String(r.estruturaSec):"", itaTrafo=!!(r.trafo&&estSec&&estSec===nomeEstrutura("ITA.ITA"));
+  if(itaTrafo) estSec=nomeEstrutura("ITA");
+  var chaveSec=estSec?estSec+c3(cel[0])+c3(cel[1])+c3(cel[2]):"";
   // Chave dos terminais do transformador.
   var conta=function(v){ return cel.filter(function(c){ return c===v; }).length; };
   var chaveTerm=ehTr?conta(NEUTRO_TAG)+NEUTRO_TAG+conta("30")+"30"+conta("50")+"50"+conta("70")+"70"+conta("120")+"120":"";
@@ -1721,7 +1724,7 @@ function postePlanilha(obra,r,ctx,par,ligacao){
     if(ramal!==1&&norm.length>1&&rb(norm[1])) rabichos.push(rb(norm[1]));
   }
   return {id:r.id, r:r, cel:cel, ramal:ramal, ligacoes:lig, lum:lum, eng:eng, at:at, atPorque:porque,
-          chaveSec:chaveSec, chaveTerm:chaveTerm, cunhas:cunhas, rabichos:rabichos, equipamento:eq, elo:G, avisos:av};
+          chaveSec:chaveSec, itaTrafo:itaTrafo, chaveTerm:chaveTerm, cunhas:cunhas, rabichos:rabichos, equipamento:eq, elo:G, avisos:av};
 }
 
 /* Fly-tap: no ponto de conexão (FT) vale o escolhido na grade; sem escolha,
@@ -6220,7 +6223,7 @@ function audLista(a,o,aud){
           "\nPrimária = "+(r.estruturaPrim||"—")+" · secundária = "+(r.estruturaSec||"—")+" · engastamento = "+(P.eng||"—")+
           "\nLigações no ponto = "+P.ligacoes+" → ramal = "+(P.ramal===0?"nenhum":P.ramal)+(P.cunhas.length?" · cunha "+P.cunhas.join(", "):"")+
           "\nLuminária = "+(P.lum||"nenhuma")+" · aterramento = "+(P.at||"nenhum")+" ("+P.atPorque+")"+
-          (P.chaveSec?"\nChave das ferragens do secundário = "+P.chaveSec+(linhaTabela(tabLista().secundario,P.chaveSec)?"":" (não está na tabela: sem alças nem laços)"):"")+
+          (P.chaveSec?"\nChave das ferragens do secundário = "+P.chaveSec+(P.itaTrafo?" (ITA.ITA no poste do transformador: procura como ITA)":"")+(linhaTabela(tabLista().secundario,P.chaveSec)?"":" (não está na tabela: sem alças nem laços)"):"")+
           (P.chaveTerm?"\nChave dos terminais do trafo = "+P.chaveTerm:"")+
           (P.rabichos.length?"\nRabichos = "+P.rabichos.map(function(b){ return b+" mm²"; }).join(", "):""),
         r:[r.nome,r.estruturaPrim,r.estruturaSec,P.eng,P.ramal==="IP"?"IP":null,P.lum,P.at,r.estai].filter(Boolean).join(" · ")||"—",
