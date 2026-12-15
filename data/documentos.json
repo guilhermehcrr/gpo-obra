@@ -193,9 +193,7 @@
       "Para o cálculo da demanda foram adotados os seguintes critérios:",
       "Demanda diversificada por lote: Conforme cálculos em dimensionamento do transformador.",
       "{?ehLoteamento}Carregamento máximo adotado para o(s) transformador(es): 125% do kVAT.{/?}{?ehNucleo}Carregamento máximo adotado para o(s) transformador(es): 100% do kVAT.{/?}",
-      "{?demandaLum}Demanda para luminária {demandaLum}{/?}",
-      "Para o cálculo de demanda foi considerado fator de potência igual a 1, logo:",
-      "Dem = (num.lotes X dem.diversif. + num.lum X pot.lum) / 1 = {demandaTotal}kVA."
+      "{?demandaLum}Demanda para luminária {demandaLum}{/?}"
      ]
     },
     {
@@ -498,6 +496,160 @@
       "instaladora",
       "rtEmpreiteira",
       "clienteResp"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anexo3_ip",
+   "titulo": "Anexo 3 (GED 15132) - Memorial descritivo de iluminação pública",
+   "grupo": "Cartas",
+   "aba": "ANEXO 3 DA GED 15132",
+   "blocos": [
+    {
+     "t": "logoTitulo",
+     "x": "PREFEITURA MUNICIPAL DE {municipioMaiusc}"
+    },
+    {
+     "t": "titulo",
+     "x": "ANEXO 3: Memorial Descritivo"
+    },
+    {
+     "t": "data",
+     "x": "{cidadeEmp}, {hoje}."
+    },
+    {
+     "t": "linhas",
+     "x": [
+      "SOLICITAÇÃO: ILUMINAÇÃO INTERNA {tipoEmpMaiusc}",
+      "Local: {enderecoObra}.",
+      "{empreendimento}"
+     ]
+    },
+    {
+     "t": "h2",
+     "x": "Empresa responsável pelo projeto e pela execução"
+    },
+    {
+     "t": "linhas",
+     "x": [
+      "Nome: {empreiteira}",
+      "CNPJ: {cnpjEmp}",
+      "Registro {rotConselhoEmp}: {registroEmp}",
+      "Telefone: {telEmp}",
+      "E-mail: {emailEmp}"
+     ]
+    },
+    {
+     "t": "h2",
+     "x": "Responsável Técnico Projeto e Execução:"
+    },
+    {
+     "t": "linhas",
+     "x": [
+      "{respTecnico}",
+      "{rotArt}: {art}",
+      "{rotConselhoRT}: {registroRT}",
+      "Telefone: {telEmp}",
+      "E-mail: {emailEmp}"
+     ]
+    },
+    {
+     "t": "h2",
+     "x": "Anexos que acompanham esse memorial"
+    },
+    {
+     "t": "linhas",
+     "x": [
+      "1) Documento de responsabilidade técnica do projeto",
+      "2) Documento de responsabilidade técnica da execução"
+     ]
+    },
+    {
+     "t": "p",
+     "x": "Em cumprimento à Resolução 1000 da ANEEL, de 07/12/2021, segue o Memorial Descritivo, para a solicitação informada acima, referente as instalações dos pontos de iluminação pública."
+    },
+    {
+     "t": "h",
+     "x": "1. Objetivo"
+    },
+    {
+     "t": "p",
+     "x": "Requer a atualização do cadastro de iluminação pública, na base georreferenciada da distribuidora, conforme Tabela 1, que não incidiu em obra na rede secundaria da distribuidora, sem medição da distribuidora, conforme item 6.4 da Norma Tecnica 15132, decorrente de aumento de carga proveniente de mudança de tecnologia de luz."
+    },
+    {
+     "t": "h2",
+     "x": "Tabela 1 (***) – Detalhe do Projeto a Ser Realizado"
+    },
+    {
+     "t": "tabela",
+     "fonte": "lumIP"
+    },
+    {
+     "t": "linhas",
+     "x": [
+      "LED = Light Emitting Diode (diodo emissor de luz)",
+      "*** Esta Tabela 1 tem caráter demonstrativo, para um projeto de instalação."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "2. Disposições Gerais"
+    },
+    {
+     "t": "h2",
+     "x": "2.1. Fornecimento de Energia Elétrica"
+    },
+    {
+     "t": "p",
+     "x": "O ponto de IP deverá ser alimentado pela rede elétrica de distribuição da distribuidora local {concessionariaMaiusc}, na tensão secundária de {tensaoSec} V.",
+     "recuo": true
+    },
+    {
+     "t": "h2",
+     "x": "2.2. Ponto de Entrega"
+    },
+    {
+     "t": "p",
+     "x": "O ponto de entrega é nas conexões da rede elétrica da distribuidora com as instalações elétricas de iluminação pública.",
+     "recuo": true
+    },
+    {
+     "t": "h",
+     "x": "3. Procedimentos Técnicos"
+    },
+    {
+     "t": "p",
+     "x": "O projeto /execução dos serviços a serem realizados na rede elétrica de distribuição, bem como todo material a ser utilizado, atendem a Norma Técnica (NT) 15132 - Fornecimento de Energia Elétrica para a Instalação de Conjuntos de Iluminação Pública e a Orientação Técnica (OT) 15384 - Diretrizes de segurança e saúde do trabalho para aproximação ou intervenção nas redes das distribuidoras e as leis vigentes."
+    },
+    {
+     "t": "h2",
+     "x": "Notas:"
+    },
+    {
+     "t": "linhas",
+     "x": [
+      "1) No caso de instalação/substituição com luminárias LED, se o poder público municipal ou distrital, por questão de exigência contratual de garantia de determinados fabricantes de tecnologia de luz, decidir em realizar aterramento das tecnologias, fica ciente de que o aterramento tem que ser independente, ou seja, não pode ser conectado no neutro da distribuidora eis que este é um condutor da rede de distribuição secundária e por ele passa corrente de carga.",
+      "2) No caso de circuito exclusivo, indicar onde será a conexão com a rede secundária da distribuidora."
+     ]
+    },
+    {
+     "t": "h",
+     "x": "4. Documentos Complementares"
+    },
+    {
+     "t": "p",
+     "x": "No caso de tecnologia de luz LED, deve ser apresentado, juntamente com este memorial descritivo das intervenções realizadas, relatório realizado em laboratório acreditado pelo INMETRO com os ensaios e informações a seguir listados, com os valores dos resultados medidos."
+    },
+    {
+     "t": "tabela",
+     "fonte": "docsIP"
+    },
+    {
+     "t": "assinatura",
+     "quem": [
+      "prefeitura",
+      "projetista"
      ]
     }
    ]

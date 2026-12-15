@@ -123,6 +123,33 @@ function codigoElektro(mt) {
   return n ? [["materiais", "código Elektro em " + n + " materiais"]] : [];
 }
 
+/* Homologação 11/12: o memorial sai sem o total da demanda (item 4) e entra o modelo
+   do Anexo 3 da GED 15132 (memorial descritivo de iluminação pública). */
+const LINHAS_DEMANDA = ["Para o cálculo de demanda foi considerado fator de potência igual a 1, logo:",
+  "Dem = (num.lotes X dem.diversif. + num.lum X pot.lum) / 1 = {demandaTotal}kVA."];
+function memorialSemDemanda(doc) {
+  if (!doc || !Array.isArray(doc.items)) return [];
+  const m = doc.items.find((x) => x.id === "memorial");
+  if (!m || !Array.isArray(m.blocos)) return [];
+  let n = 0;
+  m.blocos.forEach((b) => {
+    if (b.t !== "linhas" || !Array.isArray(b.x)) return;
+    const antes = b.x.length;
+    b.x = b.x.filter((l) => !LINHAS_DEMANDA.some((d) => String(l).trim() === d));
+    n += antes - b.x.length;
+  });
+  return n ? [["documentos", "memorial, item 4: " + n + " linha(s) do total da demanda retirada(s)"]] : [];
+}
+function anexo3IP(doc) {
+  if (!doc || !Array.isArray(doc.items)) return [];
+  if (doc.items.some((x) => x.id === "anexo3_ip")) return [];
+  const novo = dados("documentos").items.find((x) => x.id === "anexo3_ip");
+  if (!novo) return [];
+  const i = doc.items.findIndex((x) => x.id === "anexo3");
+  doc.items.splice(i >= 0 ? i + 1 : doc.items.length, 0, JSON.parse(JSON.stringify(novo)));
+  return [["documentos", "modelo novo: " + novo.titulo]];
+}
+
 const MIGRACOES = [
   {
     id: "2026-11-estrutura-ia-90",
@@ -169,6 +196,16 @@ const MIGRACOES = [
     id: "2026-12-nomes-materiais",
     titulo: "Composição e lista com os nomes do cadastro de materiais",
     aplicar: (tab) => nomesMateriais(tab("materiais"), tab("composicao"), tab("lista_modelo")),
+  },
+  {
+    id: "2026-12-memorial-sem-total-demanda",
+    titulo: "Memorial, item 4: sem o total da demanda instalada",
+    aplicar: (tab) => memorialSemDemanda(tab("documentos")),
+  },
+  {
+    id: "2026-12-anexo3-ged15132",
+    titulo: "Anexo 3 da GED 15132 (memorial de iluminação pública) nos modelos de documentos",
+    aplicar: (tab) => anexo3IP(tab("documentos")),
   },
 ];
 

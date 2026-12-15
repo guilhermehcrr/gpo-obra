@@ -143,10 +143,13 @@ nada e não desfaz o que tiver sido alterado depois. Mudanças até esta versão
 - listas da Elektro (homologação parte 03): materiais e fichas das estruturas
   do Proredis, a equivalência de estruturas planilha → Elektro e o código
   Elektro em cada material do cadastro. Cadastro que já existir no banco fica
-  como está.
+  como está;
+- modelos de documento (homologação final, 11/12/2026): o memorial sai sem o
+  total da demanda no item 4 e entra o modelo do **Anexo 3 da GED 15132**
+  (memorial descritivo de iluminação pública), logo depois do Anexo 3 das cartas.
 
-Os modelos de documento (memorial e Anexo 1) são atualizados pelo próprio
-sistema ao abrir, sem precisar do `migrar`.
+Os ajustes antigos do memorial e do Anexo 1 o próprio sistema faz ao abrir; o
+total da demanda e o Anexo 3 da GED 15132 precisam do `migrar`.
 
 ---
 

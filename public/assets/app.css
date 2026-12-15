@@ -140,6 +140,10 @@ th{text-align:left;font-weight:500;color:var(--text-2);background:var(--surface-
 td{padding:8px 12px;border-bottom:1px solid var(--line-2);vertical-align:top}
 tbody tr:hover{background:var(--surface-2)}
 .tbl-wrap{max-height:62vh;overflow:auto;border-top:1px solid var(--line-2)}
+/* Faixa de grupo nas grades (vãos separados por transformador, homologação 11/12). */
+.grade-grupo td{background:var(--accent-soft);color:var(--accent-2);font-weight:600;font-size:12px;padding:5px 12px;letter-spacing:.02em}
+tbody tr.grade-grupo:hover{background:none}
+.grade-ro{font-family:"IBM Plex Mono",monospace;color:var(--text-2);font-size:12.5px}
 .num{text-align:right;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
 .tbl-foot{padding:9px 16px;border-top:1px solid var(--line-2);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
