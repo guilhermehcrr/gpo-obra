@@ -390,6 +390,21 @@ table.crono select{padding:3px 4px}
 .doc-folha .doc-quebra{border-top:1px dashed #bbb;margin:22px -15mm;position:relative}
 .doc-folha .doc-quebra:after{content:"quebra de página";position:absolute;right:15mm;top:-9px;background:#fff;color:#999;font-size:9px;padding:0 4px}
 .doc-falta{background:#FCE7C3;color:#7A4A00;border-radius:3px;padding:0 3px;font-size:.92em}
+/* Blocos novos dos documentos (homologação de 11/12 e 16/12) também na prévia da tela.
+   A impressão usa o CSS_DOC do app.js; aqui ficam as mesmas medidas. */
+.doc-folha .doc-logo-tit{width:100%;border-collapse:collapse;margin:0 0 4mm}
+.doc-folha .doc-logo-tit td{border:1px solid #000;padding:3mm;vertical-align:middle;background:#fff;color:#111}
+.doc-folha .doc-lt-logo{width:30%;text-align:center}
+.doc-folha .doc-lt-logo img{max-width:100%;max-height:22mm;object-fit:contain}
+.doc-folha .doc-lt-txt{text-align:center;font-weight:700;font-size:13pt}
+.doc-folha .doc-lum-ip th{text-align:center}
+.doc-folha .doc-docs-ip{margin-bottom:3mm}
+.doc-folha .doc-fig{text-align:center;margin:2mm 0 4mm}
+.doc-folha .doc-fig img{max-width:100%;max-height:120mm;height:auto;object-fit:contain;border:1px solid #ccc}
+.doc-folha .doc-fig-pdf{margin:0 0 3mm}
+.doc-folha .doc-fig-pdf img{max-height:250mm}
+.doc-folha .doc-a2-totais{margin-top:-1px}
+.doc-folha .doc-a2-totais td{font-weight:600;background:#f6f6f6}
 .doc-ed{position:relative;border:1px dashed transparent;border-radius:3px;margin:0 -6px;padding:0 6px}
 .doc-ed:hover{border-color:#9FC9BC}
 .doc-ed.doc-ajustado{border-color:#0E7C66;background:#F1F8F5}
