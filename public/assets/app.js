@@ -867,6 +867,15 @@ function bitolaVao(obra,t,i){
   var m=bitolasAutomaticas(obra), k=i!==undefined&&i!==null?i:(obra.trechos||[]).indexOf(t);
   return m[k]||obra.caboSecundario||"";
 }
+/* kWh por lote do transformador: o do tipo 2 quando ele só tem consumidor tipo 2, os dois
+   quando tem os dois tipos (homologação 11/12; na Queda de tensão, 16/12). html: com etiqueta. */
+function kwhDoTrafo(ctx,n1,n2,html){
+  n1=Number(n1)||0; n2=Number(n2)||0;
+  var et=function(t){ return html?' <span class="pill">tipo '+t+"</span>":" (tipo "+t+")"; };
+  if(n1&&n2) return num(ctx.kwh1,0)+et(1)+(html?" · ":" · ")+num(ctx.kwh2,0)+et(2);
+  if(n2) return ctx.kwh2?num(ctx.kwh2,0)+et(2):"—";
+  return ctx.kwh1?num(ctx.kwh1,0)+(n1?et(1):""):"—";
+}
 /* Poste em mais de um transformador (homologação 11/12): o poste no limite de dois
    circuitos, como o 74 com 4 consumidores no T5 e 3 no T7. Antes ele entrava inteiro
    nos dois e contava em dobro. Pela norma divide pela metade; a unidade que sobra vai
@@ -2750,14 +2759,15 @@ var FD=[
    nota:"Como está no relatório de ensaio. Ex.: BR LUMENS – MODELO BALI-P01 LPLI / 100W 5K. A potência declarada vem do cadastro de luminárias."},
   {k:"lumPotMed1",escopo:"ip",l:"Potência total medida (W)",w:2,tipo:"number",min:0,verSe:function(o){ return escopoProjeto(o).ip; }},
   {k:"lumTensaoMed1",escopo:"ip",l:"Tensão de alimentação medida (V)",w:2,tipo:"number",min:0,verSe:function(o){ return escopoProjeto(o).ip; }},
-  {k:"lumFigEnsaio1",escopo:"ip",l:"Figura do relatório de ensaio (luminária tipo 1)",w:4,tipo:"imagem",verSe:function(o){ return escopoProjeto(o).ip; },
-   nota:"Recorte do relatório do laboratório acreditado pelo INMETRO, com os resultados medidos. Troque quando mudar a luminária."},
-  {k:"lumFigCert1",escopo:"ip",l:"Foto da luminária com a certificação INMETRO e a etiqueta ENCE (tipo 1)",w:4,tipo:"imagem",verSe:function(o){ return escopoProjeto(o).ip; }},
+  {k:"lumFigEnsaio1",escopo:"ip",l:"Figura do relatório de ensaio (luminária tipo 1)",w:4,tipo:"imagem",pdf:true,verSe:function(o){ return escopoProjeto(o).ip; },
+   nota:"PNG, JPG ou PDF do relatório do laboratório acreditado pelo INMETRO, com os resultados medidos. No PDF, você escolhe as páginas. Troque quando mudar a luminária."},
+  {k:"lumFigCert1",escopo:"ip",l:"Foto da luminária com a certificação INMETRO e a etiqueta ENCE (tipo 1)",w:4,tipo:"imagem",pdf:true,verSe:function(o){ return escopoProjeto(o).ip; },
+   nota:"PNG, JPG ou PDF."},
   {k:"lumFab2",escopo:"ip",l:"Fabricante e modelo da luminária tipo 2",w:4,verSe:function(o){ return escopoProjeto(o).ip&&!!o.luminaria2; }},
   {k:"lumPotMed2",escopo:"ip",l:"Potência total medida (W), tipo 2",w:2,tipo:"number",min:0,verSe:function(o){ return escopoProjeto(o).ip&&!!o.luminaria2; }},
   {k:"lumTensaoMed2",escopo:"ip",l:"Tensão de alimentação medida (V), tipo 2",w:2,tipo:"number",min:0,verSe:function(o){ return escopoProjeto(o).ip&&!!o.luminaria2; }},
-  {k:"lumFigEnsaio2",escopo:"ip",l:"Figura do relatório de ensaio (luminária tipo 2)",w:4,tipo:"imagem",verSe:function(o){ return escopoProjeto(o).ip&&!!o.luminaria2; }},
-  {k:"lumFigCert2",escopo:"ip",l:"Foto da luminária com a certificação INMETRO e a etiqueta ENCE (tipo 2)",w:4,tipo:"imagem",verSe:function(o){ return escopoProjeto(o).ip&&!!o.luminaria2; }}
+  {k:"lumFigEnsaio2",escopo:"ip",l:"Figura do relatório de ensaio (luminária tipo 2)",w:4,tipo:"imagem",pdf:true,verSe:function(o){ return escopoProjeto(o).ip&&!!o.luminaria2; }},
+  {k:"lumFigCert2",escopo:"ip",l:"Foto da luminária com a certificação INMETRO e a etiqueta ENCE (tipo 2)",w:4,tipo:"imagem",pdf:true,verSe:function(o){ return escopoProjeto(o).ip&&!!o.luminaria2; }}
  ]}
 ];
 var PADROES={qtMaxSec:3.5,qtMaxIP:6,funcaoArred:"ARRED",casasDecimais:2,vaoBasico:35,qtdT2:0,
@@ -3355,10 +3365,11 @@ function campoHTML(c,o,errs){
   } else if(c.tipo==="textarea"){
     inner='<textarea data-k="'+c.k+'" rows="2"'+dis+">"+esc(v)+"</textarea>";
   } else if(c.tipo==="imagem"){
-    var img=/^data:image\//.test(v)?v:"";
-    inner='<div class="img-campo">'+(img?'<img src="'+esc(img)+'" alt="'+esc(c.l)+'">':'<span class="img-vazio">Nenhuma imagem</span>')+
-      (dis?"":'<label class="btn ghost sm">'+(img?"Trocar imagem":"Escolher imagem")+
-        '<input type="file" accept="image/png,image/jpeg,image/webp,image/gif" data-img="'+c.k+'" style="display:none"></label>'+
+    var figs=figurasDe(v), img=figs[0]||"", dePdf=img&&o&&o[c.k+"Pdf"];
+    inner='<div class="img-campo">'+(img?figs.map(function(u,i){ return '<img src="'+esc(u)+'" alt="'+esc(c.l+(figs.length>1?" "+(i+1):""))+'">'; }).join(""):'<span class="img-vazio">Nenhuma imagem</span>')+
+      (dePdf?'<span class="img-vazio">'+esc(dePdf)+"</span>":"")+
+      (dis?"":'<label class="btn ghost sm">'+(img?(c.pdf?"Trocar":"Trocar imagem"):(c.pdf?"Escolher imagem ou PDF":"Escolher imagem"))+
+        '<input type="file" accept="image/png,image/jpeg,image/webp,image/gif'+(c.pdf?',application/pdf,.pdf':'')+'" data-img="'+c.k+'"'+(c.pdf?' data-img-pdf="1"':"")+' style="display:none"></label>'+
         (img?'<button type="button" class="btn ghost sm" data-img-tirar="'+c.k+'">Tirar</button>':""))+"</div>";
   } else {
     var t=c.tipo==="number"?"number":(c.tipo==="date"?"date":"text");
@@ -3747,8 +3758,7 @@ function viewTopologia(){
     // kWh do tipo de consumidor de cada transformador: tipo 2 só, ou os dois quando há mistura
     // (a conta já usava os dois; a tabela mostrava o do tipo 1 em todos, homologação 11/12).
     var n1=Number(d.totais.consT1)||0, n2=Number(d.totais.consT2)||0;
-    var kwh=n1&&n2?num(ctx.kwh1,0)+' <span class="pill">tipo 1</span> · '+num(ctx.kwh2,0)+' <span class="pill">tipo 2</span>'
-      :(n2?num(ctx.kwh2,0)+' <span class="pill">tipo 2</span>':num(ctx.kwh1,0)+(n1?' <span class="pill">tipo 1</span>':""));
+    var kwh=kwhDoTrafo(ctx,n1,n2,true);
     h+="<tr><td><strong>"+esc(tr.id||"—")+'</strong></td><td class="num">'+num(ctx.constA,4)+
       '</td><td class="num">'+num(ctx.constB,4)+'</td><td class="num" title="'+esc(n1+" consumidor(es) tipo 1 e "+n2+" tipo 2: "+num(g.kwhTotal||0,0)+" kWh no grupo")+'">'+kwh+
       '</td><td class="num">'+num(g.nx)+'</td><td class="num">'+num(g.total,2)+
@@ -4019,7 +4029,7 @@ function viewQueda(){
     h+='<div class="panel-b grid g4" style="gap:10px;border-bottom:1px solid var(--line-2)">'+
       [["Consumidores",num(d.totais.consT1+d.totais.consT2)],
        ["Luminárias",num(d.totais.lumT1+d.totais.lumT2)],
-       ["kWh por lote",ctx.kwh1?num(ctx.kwh1,0):"—"],
+       ["kWh por lote",kwhDoTrafo(ctx,d.totais.consT1,d.totais.consT2,false)],
        ["Demanda por lote",num(d.kvas,4)+" kVA"],
        ["Primária",ctx.tensaoPrim?num(ctx.tensaoPrim,1)+" kV":"—"],
        ["Secundária",ctx.tensaoNominal?num(ctx.tensaoNominal,0)+" / "+num(ctx.tensaoFN,0)+" V":"—"],
@@ -5042,6 +5052,7 @@ var MODELO_ANEXO1_V2=[
   {t:"assinatura",quem:["deAcordo"],rot:"de acordo:"}];
 var LINHAS_TOTAL_DEMANDA=["Para o cálculo de demanda foi considerado fator de potência igual a 1, logo:",
   "Dem = (num.lotes X dem.diversif. + num.lum X pot.lum) / 1 = {demandaTotal}kVA."];
+var LINHA_TOTAL_DEMANDA_RE=/^\s*(Dem\s*=\s*\(\s*num\.\s*lotes|Para o cálculo de demanda foi considerado fator de potência igual a 1, logo:\s*$)/i;
 function migrarModeloDoc(m){
   // Memorial sem o total da demanda (homologação 11/12), também na versão de obra reaberta ou concluída.
   if(m&&m.id==="memorial"&&Array.isArray(m.blocos)&&m.blocos.some(function(b){ return b.t==="linhas"&&Array.isArray(b.x)&&b.x.some(function(l){ return LINHAS_TOTAL_DEMANDA.indexOf(String(l).trim())>=0; }); }))
@@ -5279,14 +5290,16 @@ function tabelaDocumento(fonte,D,faltas){
     return tipos.map(function(x){
       var n=x[0], l=catL[x[1]]||{}, w=Number(l.consumo)>0?Math.round(Number(l.consumo)*1000):null, sfx=tipos.length>1||n>1?" (tipo "+n+")":"";
       var fab=o["lumFab"+n], pm=o["lumPotMed"+n], tm=o["lumTensaoMed"+n], fe=o["lumFigEnsaio"+n], fc=o["lumFigCert"+n];
-      var img=function(u,rot){ return /^data:image\//.test(u||"")?'<div class="doc-fig"><img src="'+esc(u)+'" alt="'+esc(rot)+'"></div>':'<p class="doc-nota">'+ft(rot+sfx)+"</p>"; };
+      var img=function(u,rot,k){ var figs=figurasDe(u), pdf=!!o[k+"Pdf"];
+        if(!figs.length) return '<p class="doc-nota">'+ft(rot+sfx)+"</p>";
+        return figs.map(function(f,i){ return '<div class="doc-fig'+(pdf?" doc-fig-pdf":"")+'"><img src="'+esc(f)+'" alt="'+esc(rot+(figs.length>1?" "+(i+1):""))+'"></div>'; }).join(""); };
       return '<table class="doc-tab doc-docs-ip"><tbody>'+
         "<tr><td>Nome do Fabricante/ Modelo da Luminária: <strong>"+(fab?esc(fab):ft("Fabricante e modelo da luminária"+sfx))+"</strong></td></tr>"+
         "<tr><td>Potência declarada pelo fabricante (W): <strong>"+(w?w+" W":ft("Potência da luminária no cadastro"+sfx))+"</strong></td></tr>"+
         "<tr><td>Potência total medida (W): <strong>"+(temValor(pm)?esc(num(Number(pm),2).replace(/,00$/,""))+" W":ft("Potência total medida"+sfx))+"</strong></td></tr>"+
         "<tr><td>Tensão de alimentação medida (V): <strong>"+(temValor(tm)?esc(num(Number(tm),1).replace(/,0$/,""))+" V":ft("Tensão de alimentação medida"+sfx))+"</strong></td></tr>"+
         "<tr><td>Foto da luminária com: Certificação de Conformidade INMETRO, em cumprimento a Portaria 20 e Etiqueta ENCE.</td></tr></tbody></table>"+
-        img(fe,"Figura do relatório de ensaio")+img(fc,"Foto da certificação INMETRO e etiqueta ENCE"); }).join("");
+        img(fe,"Figura do relatório de ensaio","lumFigEnsaio"+n)+img(fc,"Foto da certificação INMETRO e etiqueta ENCE","lumFigCert"+n); }).join("");
   }
   if(fonte==="luminarias"){
     var ls=L.linhas.filter(function(l){ return /^Lumin/i.test(l.material)&&Number(l.final); });
@@ -5418,6 +5431,8 @@ function montarDocumento(id,D,edit){
       case "p": h+=editar(k,'<p class="doc-p'+(b.recuo?" doc-recuo":"")+(b.forte?" doc-forte":"")+'">'+htmlTextoDoc(txt(b.x))+"</p>"); break;
       case "linhas":
         var ls=ajustes[k]!==undefined?String(ajustes[k]).split("\n"):(b.x||[]).map(function(x){ return aplicarModelo(x,D,faltas); });
+        // O total da demanda saiu do memorial (homologação 11/12): também do texto ajustado na obra, que guardou a linha já com o número.
+        if(id==="memorial") ls=ls.filter(function(x){ return !LINHA_TOTAL_DEMANDA_RE.test(String(x)); });
         h+=editar(k,'<div class="doc-linhas">'+ls.filter(function(x){ return String(x).trim(); }).map(function(x){ return '<div class="doc-linha">'+htmlTextoDoc(x)+"</div>"; }).join("")+"</div>"); break;
       case "dados":
         h+='<table class="doc-dados"><tbody>'+(b.x||[]).map(function(p){ return "<tr><td>"+esc(p[0])+"</td><td><strong>"+htmlTextoDoc(aplicarModelo(p[1],D,faltas))+"</strong></td></tr>"; }).join("")+"</tbody></table>"; break;
@@ -5457,7 +5472,7 @@ var CSS_DOC="body{font-family:Arial,Helvetica,sans-serif;color:#111;margin:0}"+
   ".doc-assinaturas{display:flex;flex-wrap:wrap;gap:30px 40px;margin:46px 0 18px;page-break-inside:avoid}.doc-assin-rot{flex-basis:100%;margin-bottom:16px}"+
   ".doc-ass{min-width:240px;flex:1;font-size:10pt}.doc-ass-linha{border-top:1px solid #111;margin-bottom:4px}.doc-ass-nome{font-weight:700}"+
   ".doc-nota{color:#555;font-size:9.5pt}.doc-falta{background:#fde8c8;color:#7a4a00;border-radius:3px;padding:0 3px;font-size:.92em}"+
-  ".doc-quebra{page-break-after:always;height:0}.doc-anexo2 tfoot td,.doc-a2-totais td{font-weight:600;background:#f6f6f6}.doc-a2-totais{margin-top:-1px}.doc-a2-fim{break-inside:avoid;page-break-inside:avoid}.doc-logo-tit{width:100%;border-collapse:collapse;margin:0 0 4mm}.doc-logo-tit td{border:1px solid #000;padding:3mm;vertical-align:middle}.doc-lt-logo{width:30%;text-align:center}.doc-lt-logo img{max-width:100%;max-height:22mm;object-fit:contain}.doc-lt-txt{text-align:center;font-weight:700;font-size:13pt}.doc-lum-ip th{text-align:center}.doc-docs-ip{margin-bottom:3mm}.doc-fig{text-align:center;margin:2mm 0 4mm;break-inside:avoid;page-break-inside:avoid}.doc-fig img{max-width:100%;max-height:120mm;object-fit:contain;border:1px solid #ccc}.doc-tab th{white-space:normal}.doc-peq{font-size:8.5pt}.doc-peq td,.doc-peq th{padding:2px 4px}"+
+  ".doc-quebra{page-break-after:always;height:0}.doc-anexo2 tfoot td,.doc-a2-totais td{font-weight:600;background:#f6f6f6}.doc-a2-totais{margin-top:-1px}.doc-a2-fim{break-inside:avoid;page-break-inside:avoid}.doc-logo-tit{width:100%;border-collapse:collapse;margin:0 0 4mm}.doc-logo-tit td{border:1px solid #000;padding:3mm;vertical-align:middle}.doc-lt-logo{width:30%;text-align:center}.doc-lt-logo img{max-width:100%;max-height:22mm;object-fit:contain}.doc-lt-txt{text-align:center;font-weight:700;font-size:13pt}.doc-lum-ip th{text-align:center}.doc-docs-ip{margin-bottom:3mm}.doc-fig{text-align:center;margin:2mm 0 4mm;break-inside:avoid;page-break-inside:avoid}.doc-fig img{max-width:100%;max-height:120mm;object-fit:contain;border:1px solid #ccc}.doc-fig-pdf{margin:0 0 3mm}.doc-fig-pdf img{max-height:250mm}.doc-tab th{white-space:normal}.doc-peq{font-size:8.5pt}.doc-peq td,.doc-peq th{padding:2px 4px}"+
   ".doc-tab tr{page-break-inside:avoid}.doc-tab thead{display:table-header-group}"+
   "@media print{.doc-pagina{padding:0}.doc-falta{background:none;color:transparent;border-bottom:1px solid #111;font-size:0;padding:0 0 0 30mm}@page{size:A4;margin:16mm 14mm}}";
 /* Abre o HTML numa janela própria e chama a impressão (Salvar como PDF no navegador). */
@@ -5808,7 +5823,7 @@ function relatoriosTodos(o){
   var R=[], vazio=!(o.trechos||[]).length;
   var fd=[]; FD.forEach(function(sec){ fd.push({secao:sec.titulo}); sec.campos.forEach(function(c){
     if(c.verSe&&!c.verSe(o)) return; var v=o[c.k];
-    if(c.tipo==="imagem") v=v?"imagem anexada":"";
+    if(c.tipo==="imagem") v=!figurasDe(v).length?"":(o[c.k+"Pdf"]?"PDF anexado ("+o[c.k+"Pdf"]+")":"imagem anexada");
     if(c.tipo==="ligacao"&&v) v=nomeLigacao(v); if(c.tipo==="date"&&v) v=dataBR(v);
     fd.push([c.l,v===undefined||v===null?"":(typeof v==="number"?v:String(v))]); }); });
   R.push({rota:"folha",nome:"Folha de dados",colunas:[{t:"Campo",w:58},{t:"Valor",w:60}],linhas:fd});
@@ -5910,6 +5925,86 @@ function timbreEmpreiteira(o){
   var logo=/^data:image\//.test(o.logoEmp||"")?'<img class="doc-timbre-logo" src="'+esc(o.logoEmp)+'" alt="">':"";
   return '<div class="doc-timbre'+(logo?" com-logo":"")+'">'+logo+'<div class="doc-timbre-txt"><strong>'+esc(o.empreiteira||"")+"</strong><div>"+esc([("Rua "+(o.ruaEmp||"")+" "+(o.numEmp||"")).trim(),o.bairroEmp?"Bairro "+o.bairroEmp:"",
     [nomeMunicipio(o.munEmp),o.ufEmp].filter(Boolean).join("-"),o.cepEmp?"CEP "+o.cepEmp:"",o.emailEmp?"E-mail "+o.emailEmp:"",o.telEmp?"Telefone(s) "+o.telEmp:""].filter(function(x){ return x&&x!=="Rua"; }).join(", "))+"</div></div></div>";
+}
+/* Figuras do Anexo 3 em PDF (16/12): cada página escolhida vira uma imagem JPEG guardada
+   na obra, separadas por quebra de linha no mesmo campo, e o nome do arquivo e as páginas
+   ficam em <campo>Pdf. O resto do sistema continua trabalhando com imagem. O PDF.js
+   (Mozilla, Apache 2.0) fica em assets/vendor/pdfjs e só carrega quando alguém escolhe um PDF. */
+var PDFJS_DIR="/assets/vendor/pdfjs/", PDF_MAX_PAG=4, PDF_LIMITE=2600000;
+function figurasDe(v){ return String(v||"").split("\n").filter(function(u){ return /^data:image\//.test(u); }); }
+function ehPdf(f){ return /pdf$/i.test(f.type||"")||/\.pdf$/i.test(f.name||""); }
+function carregarPdfJs(pronto){
+  if(window.pdfjsLib&&window.pdfjsLib.getDocument) return pronto(window.pdfjsLib);
+  var s=document.createElement("script"); s.src=PDFJS_DIR+"pdf.min.js";
+  s.onload=function(){ var L=window.pdfjsLib; if(!L||!L.getDocument) return pronto(null);
+    L.GlobalWorkerOptions.workerSrc=PDFJS_DIR+"pdf.worker.min.js"; pronto(L); };
+  s.onerror=function(){ pronto(null); };
+  document.head.appendChild(s);
+}
+function abrirPdf(arquivo,pronto){
+  carregarPdfJs(function(L){
+    if(!L) return pronto(null,"Não foi possível carregar o leitor de PDF. Atualize a página e tente de novo.");
+    var leitor=new FileReader();
+    leitor.onerror=function(){ pronto(null,"Não foi possível ler esse PDF."); };
+    leitor.onload=function(){
+      // isEvalSupported:false: o PDF não executa código ao desenhar as fontes.
+      L.getDocument({data:new Uint8Array(leitor.result),isEvalSupported:false}).promise.then(function(doc){ pronto(doc); },
+        function(e){ pronto(null,/Password/i.test(e&&e.name||"")?"Esse PDF tem senha. Tire a senha e escolha de novo.":"Não foi possível ler esse PDF."); });
+    };
+    leitor.readAsArrayBuffer(arquivo);
+  });
+}
+function paginaPdfEmCanvas(doc,n,larg,pronto){
+  doc.getPage(n).then(function(pg){
+    var v1=pg.getViewport({scale:1}), vp=pg.getViewport({scale:Math.min(4,larg/v1.width)});
+    var cv=document.createElement("canvas"); cv.width=Math.max(1,Math.round(vp.width)); cv.height=Math.max(1,Math.round(vp.height));
+    var cx=cv.getContext("2d"); cx.fillStyle="#fff"; cx.fillRect(0,0,cv.width,cv.height);
+    pg.render({canvasContext:cx,viewport:vp}).promise.then(function(){ pronto(cv); },function(){ pronto(null); });
+  },function(){ pronto(null); });
+}
+/* Página A4 com 1240 px de largura (150 dpi). Se o campo passar de ~2,6 MB, refaz mais leve. */
+function paginasPdfEmImagens(doc,paginas,pronto){
+  var tent=[[1240,0.82],[1100,0.66],[960,0.55]], t=0;
+  (function tentar(){
+    var out=[], i=0, larg=tent[t][0], q=tent[t][1];
+    (function prox(){
+      if(i<paginas.length) return paginaPdfEmCanvas(doc,paginas[i],larg,function(cv){
+        if(!cv) return pronto(null,"Não foi possível converter a página "+paginas[i]+" do PDF.");
+        out.push(cv.toDataURL("image/jpeg",q)); i++; prox(); });
+      if(out.join("").length>PDF_LIMITE){
+        if(++t<tent.length) return tentar();
+        return pronto(null,"O PDF ficou pesado demais para guardar na obra. Escolha menos páginas.");
+      }
+      pronto(out);
+    })();
+  })();
+}
+/* Com mais de uma página, pergunta quais entram no Anexo 3 (cada uma sai numa folha). */
+function escolherPaginasPdf(doc,nome,pronto){
+  var n=doc.numPages, mostra=Math.min(n,60), ini=n<=PDF_MAX_PAG;
+  if(n===1) return pronto([1]);
+  var cel="";
+  for(var i=1;i<=mostra;i++)
+    cel+='<label style="display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;font-size:12.5px">'+
+      '<canvas data-pdf-mini="'+i+'" style="width:110px;border:1px solid var(--line);border-radius:4px;background:#fff"></canvas>'+
+      '<span><input type="checkbox" data-pdf-pag="'+i+'"'+(ini||i===1?" checked":"")+'> Página '+i+"</span></label>";
+  var bg=modal("Páginas do PDF",'<p class="note" style="margin:0 0 12px">'+esc(nome)+" tem "+n+" páginas. Marque as que entram no Anexo 3, até "+PDF_MAX_PAG+
+    ". Cada página sai numa folha do documento."+(n>mostra?" Aparecem as "+mostra+" primeiras.":"")+"</p>"+
+    '<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:14px;max-height:60vh;overflow:auto;padding:4px">'+cel+"</div>",
+    function(b){
+      var sel=[].slice.call(b.querySelectorAll("[data-pdf-pag]")).filter(function(x){ return x.checked; }).map(function(x){ return Number(x.getAttribute("data-pdf-pag")); });
+      if(!sel.length){ toast("Marque pelo menos uma página."); return false; }
+      if(sel.length>PDF_MAX_PAG){ toast("Marque no máximo "+PDF_MAX_PAG+" páginas."); return false; }
+      pronto(sel);
+    },"Usar as páginas marcadas");
+  var cvs=[].slice.call(bg.querySelectorAll("[data-pdf-mini]")), k=0;
+  (function mini(){
+    if(k>=cvs.length||!document.body.contains(bg)) return;
+    var alvo=cvs[k++];
+    paginaPdfEmCanvas(doc,Number(alvo.getAttribute("data-pdf-mini")),220,function(cv){
+      if(cv){ alvo.width=cv.width; alvo.height=cv.height; alvo.getContext("2d").drawImage(cv,0,0); }
+      mini(); });
+  })();
 }
 /* Reduz a imagem escolhida para caber em larg x alt (sem aumentar) e devolve
    em data URL: PNG, que guarda o fundo transparente; JPG se o PNG ficar grande. */
@@ -9738,20 +9833,36 @@ function ligarEventos(){
   /* Logo da folha timbrada: a imagem é reduzida e guardada na própria obra. */
   document.querySelectorAll("[data-img]").forEach(function(inp){
     inp.addEventListener("change",function(){
-      var f=inp.files&&inp.files[0], k=inp.getAttribute("data-img");
+      var f=inp.files&&inp.files[0], k=inp.getAttribute("data-img"), o0=S.rascunho;
       if(!f) return;
-      if(!/^image\//.test(f.type||"")) return toast("Escolha uma imagem PNG ou JPG.");
+      if(inp.getAttribute("data-img-pdf")&&ehPdf(f)){
+        toast("Abrindo o PDF...");
+        return abrirPdf(f,function(doc,erro){
+          if(!doc) return toast(erro);
+          escolherPaginasPdf(doc,f.name,function(pags){
+            if(pags.length>1) toast("Convertendo "+pags.length+" páginas...");
+            paginasPdfEmImagens(doc,pags,function(urls,erro2){
+              doc.destroy();
+              if(!urls) return toast(erro2);
+              var o=S.rascunho; if(!o||o!==o0) return;
+              o[k]=urls.join("\n"); o[k+"Pdf"]="PDF "+f.name+", "+(pags.length===1?"página "+pags[0]:"páginas "+pags.join(", "));
+              render();
+            });
+          });
+        });
+      }
+      if(!/^image\//.test(f.type||"")) return toast(inp.getAttribute("data-img-pdf")?"Escolha uma imagem PNG ou JPG, ou um PDF.":"Escolha uma imagem PNG ou JPG.");
       // Logo: até 900 × 300. Figuras do Anexo 3: até 1000 × 1000, em JPEG, para a obra não pesar.
       var ehLogo=k==="logoEmp";
       reduzirImagem(f,ehLogo?900:1000,ehLogo?300:1000,function(url){
         if(!url) return toast("Não foi possível ler essa imagem.");
-        var o=S.rascunho; if(!o) return;
-        o[k]=url; render();
+        var o=S.rascunho; if(!o||o!==o0) return;
+        o[k]=url; if(o[k+"Pdf"]) o[k+"Pdf"]=""; render();
       },!ehLogo);
     });
   });
   document.querySelectorAll("[data-img-tirar]").forEach(function(b){
-    b.addEventListener("click",function(){ var o=S.rascunho; if(!o) return; o[b.getAttribute("data-img-tirar")]=""; render(); });
+    b.addEventListener("click",function(){ var o=S.rascunho, k=b.getAttribute("data-img-tirar"); if(!o) return; o[k]=""; if(o[k+"Pdf"]) o[k+"Pdf"]=""; render(); });
   });
 
   /* Repete os dados da empreiteira da obra gravada mais recentemente. */
