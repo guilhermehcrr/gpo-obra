@@ -782,15 +782,23 @@ function letraSeq(n){ var s=""; n=n+1; while(n>0){ var r=(n-1)%26; s=String.from
 /* Bitola automática pela queda de tensão (pedido do João, 16/12).
    Vão com bitola "auto" tem o cabo escolhido pelo sistema; vão com bitola escolhida
    fica como está; em branco continua sendo o cabo secundário da folha.
-   Por transformador: todo vão automático começa no menor cabo multiplexado (35, 50,
-   70, 120 mm²; na Elektro, os da tabela dela). Enquanto alguma ponta passar da queda
+   Por transformador: todo vão automático começa no menor cabo multiplexado que pode
+   usar (veja 17/12 abaixo; na Elektro, os da tabela dela). Enquanto alguma ponta passar da queda
    máxima da folha, sobe uma bitola no trecho do caminho até a pior ponta que mais
    pesa na queda; o cabo nunca aumenta indo do transformador para a ponta (os trechos
    automáticos antes dele sobem junto). Depois, cada vão volta uma bitola se a queda
    continua dentro: fica o menor cabo que serve. Se nem com o maior cabo ficar dentro,
    fica o maior e a queda aparece estourada, como em qualquer vão. O roteiro de cálculo da
-   queda é o mesmo: muda só o cabo que entra nele. */
-var CABOS_AUTO_CPFL=["35","50","70","120"];
+   queda é o mesmo: muda só o cabo que entra nele.
+   17/12 (João): o cabo de 35 mm² fica para a iluminação pública. Nos vãos de rede
+   (Secundária e Primária e Secundária) a automática escolhe entre 50, 70 e 120 mm²; nos
+   vãos só de iluminação pública (IP) começa no 35. Escolhido na mão, o 35 vale em qualquer vão. */
+var CABOS_AUTO_CPFL=["35","50","70","120"], CABO_MIN_REDE=50;
+function minCaboAuto(t,cand){
+  if(t&&t.classificacao==="IP") return 0;
+  for(var i=0;i<cand.length;i++) if((parseFloat(cand[i])||0)>=CABO_MIN_REDE) return i;
+  return 0;
+}
 function candidatosCabo(obra){
   var ctx=contextoCalculo(obra);
   if(ctx.perfil==="Elektro")
@@ -801,8 +809,8 @@ function candidatosCabo(obra){
 function bitolaAutoCircuito(obra,trafoId,cand){
   var mapa={}, base=calcularCircuito(obra,trafoId,{auto:mapa}), tr=obra.trechos||[], pos={};
   cand.forEach(function(b,i){ pos[b]=i; });
-  var ehAuto=function(vi){ return !!tr[vi]&&tr[vi].bitola==="auto"; };
-  base.trechos.forEach(function(g){ (g.vi||[]).forEach(function(vi){ if(ehAuto(vi)) mapa[vi]=cand[0]; }); });
+  var ehAuto=function(vi){ return !!tr[vi]&&tr[vi].bitola==="auto"; }, minI=function(vi){ return minCaboAuto(tr[vi],cand); };
+  base.trechos.forEach(function(g){ (g.vi||[]).forEach(function(vi){ if(ehAuto(vi)) mapa[vi]=cand[minI(vi)]; }); });
   if(!Object.keys(mapa).length) return mapa;
   // Árvore dos vãos a partir do transformador: pai e filhos de cada vão.
   var pai={}, filhos={};
@@ -835,7 +843,7 @@ function bitolaAutoCircuito(obra,trafoId,cand){
   while(mudou&&giros++<50){
     mudou=false;
     Object.keys(mapa).sort(function(x,y){ return Number(y)-Number(x); }).forEach(function(vi){
-      var p=pos[mapa[vi]]; if(!(p>0)) return;
+      var p=pos[mapa[vi]]; if(!(p>minI(vi))) return;
       var maxF=-1; (filhos[vi]||[]).forEach(function(f){ if(ehAuto(f)) maxF=Math.max(maxF,pos[mapa[f]]); });
       if(p-1<maxF) return;
       var m2=Object.assign({},mapa); m2[vi]=cand[p-1];
@@ -3392,8 +3400,7 @@ function campoHTML(c,o,errs){
 var ABAS_OBRA=[{r:"folha",l:"Folha de dados"},{r:"topologia",l:"Vãos entre pontos"},{r:"queda",l:"Queda de tensão"},{r:"esforco",l:"Esforço mecânico"},{r:"cintasobra",l:"Cintas e suporte"},{r:"lista",l:"Lista de materiais"},{r:"custos",l:"Custos e resultado"},{r:"cronograma",l:"Cronograma"},{r:"tags",l:"TAGs do projeto"},{r:"documentos",l:"Documentos"},{r:"validacao",l:"Validação"}];
 function cabecalhoObra(o,desc){
   var concl=obraConcluida(o);
-  var h='<div class="phead"><div><h2>'+esc(o.empreendimento||"Nova obra")+"</h2>"+
-    '<p class="desc">'+esc(desc)+"</p></div>"+
+  var h='<div class="obra-topo'+(TOPO_PRESO?" preso":"")+'"><div class="phead"><div><h2>'+esc(o.empreendimento||"Nova obra")+"</h2></div>"+
     '<div class="actions">'+(AUD_MONTA[S.route]?'<button class="btn ghost" id="btnAuditoria">Auditoria de cálculo</button>':"")+
     ((o.trechos||[]).length||S.route==="folha"||S.route==="topologia"?'<button class="btn ghost" id="btnExcel" title="Todas as abas da obra num arquivo .xlsx">Exportar Excel</button>'+
       (S.route!=="documentos"?'<button class="btn ghost" id="btnPdfAba" title="Abre a impressão desta aba; escolha Salvar como PDF">PDF desta aba</button>':""):"")+
@@ -3420,9 +3427,30 @@ function cabecalhoObra(o,desc){
     '</div><div class="acoes">'+
     '<button class="btn ghost sm" id="btnDescartar"'+(sujo?"":" disabled")+'>Descartar</button>'+
     '<button class="btn" id="btnSalvar"'+(sujo&&podeEditarObra()?"":" disabled")+'>'+
-    (S.salvando?"Salvando…":"Salvar")+'</button></div></div>';
+    (S.salvando?"Salvando…":"Salvar")+'</button></div></div></div>'+
+    (desc?'<p class="obra-desc">'+esc(desc)+"</p>":"");
   return h;
 }
+/* Painel da obra congelado (homologação 17/12): título, botões, situação, barra de gravação
+   e abas ficam presos no alto da tela, com altura fixa (a descrição da aba fica logo abaixo
+   e rola junto com a página). Aqui só a sombra quando a página rola e a folga para o "ir
+   para o campo" não esconder o campo atrás do painel. Em tela baixa ou estreita o painel
+   rola normal (CSS). */
+var TOPO_PRESO=false, TOPO_PEDIDO=false;
+function ajustarTopo(){
+  var t=document.querySelector(".obra-topo"), raiz=document.documentElement;
+  if(!t){ raiz.style.scrollPaddingTop=""; return; }
+  var preso=window.getComputedStyle(t).position==="sticky", y=window.pageYOffset||0;
+  var sombra=preso&&y>4;
+  if(sombra!==TOPO_PRESO){ TOPO_PRESO=sombra; }
+  if(sombra) t.classList.add("preso"); else t.classList.remove("preso");
+  raiz.style.scrollPaddingTop=preso?((parseFloat(window.getComputedStyle(t).top)||0)+t.offsetHeight+10)+"px":"";
+}
+window.addEventListener("scroll",function(){
+  if(TOPO_PEDIDO) return; TOPO_PEDIDO=true;
+  (window.requestAnimationFrame||setTimeout)(function(){ TOPO_PEDIDO=false; ajustarTopo(); });
+},{passive:true});
+window.addEventListener("resize",function(){ ajustarTopo(); });
 
 function viewFolha(){
   var o=S.rascunho;
@@ -3935,7 +3963,7 @@ function viewTopologia(){
   colsTrechos.ordem=ordemTr; colsTrechos.inserir=true;
   colsTrechos.grupo=function(r){ var k=String(r.trafo||""); return posTrafo[k]===undefined?"Sem transformador":esc(k)+" · "+nPorTrafo[k]+" vão"+(nPorTrafo[k]>1?"s":""); };
   h+=grade("Trechos","Os vãos lançados nos Pontos entram aqui sozinhos, separados por transformador. Aqui se troca o transformador, a classificação e a bitola. "+
-    "Bitola automática: o sistema escolhe o menor cabo (35, 50, 70 ou 120 mm²) que deixa a queda dentro do máximo da folha, sem aumentar indo do transformador para a ponta; escolhendo um cabo, vale o escolhido. "+
+    "Bitola automática: o sistema escolhe o menor cabo (50, 70 ou 120 mm²; no vão só de iluminação pública, a partir do 35 mm²) que deixa a queda dentro do máximo da folha, sem aumentar indo do transformador para a ponta; escolhendo um cabo, vale o escolhido. "+
     "Digite a sequência de pontos para gerar vários vãos de uma vez."+(extras?" O segundo vão que chega num poste (como o poste de divisa entre dois transformadores) não aparece nos Pontos: o comprimento dele fica aqui, na célula branca.":""),"trechos",colsTrechos,o.trechos,"trecho",acoesSeq);
   h+=quadroCabosVaos(o);
 
@@ -9350,6 +9378,7 @@ function render(){
   var rol=lerRolagem();
   try{ desenhar(); } finally { desenhando=false; }
   voltarRolagem(rol);
+  ajustarTopo();
 }
 /* A tela é redesenhada a cada alteração. As tabelas com rolagem própria (Pontos,
    Vãos...) voltavam para a primeira linha; agora ficam onde estavam (homologação 11/12).
@@ -9587,7 +9616,8 @@ function ligarEventos(){
 
   // abas da obra — o rascunho segue aberto, não precisa confirmar nada
   document.querySelectorAll("[data-aba]").forEach(function(b){
-    aoAcionar(b,function(){ S.route=b.getAttribute("data-aba"); render(); });
+    // Com o painel congelado dá para trocar de aba rolado: a aba nova abre do começo.
+    aoAcionar(b,function(){ var nova=b.getAttribute("data-aba"), mudou=nova!==S.route; S.route=nova; render(); if(mudou){ window.scrollTo(0,0); ajustarTopo(); } });
   });
 
   // grades de topologia
